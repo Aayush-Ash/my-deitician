@@ -125,7 +125,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
 
         {/* Progress Tracker (Steps 1-4) */}
         {step <= 4 && (
-          <div className="px-6 pt-4 pb-2 bg-[#FAF4EC] border-b border-[#E8DECة] flex items-center justify-between text-xs font-semibold text-[#0D3B22]">
+          <div className="px-6 pt-4 pb-2 bg-[#FAF4EC] border-b border-[#E8DECE] flex items-center justify-between text-xs font-semibold text-[#0D3B22]">
             <span>Step {step} of 4: {step === 1 ? 'Primary Goal' : step === 2 ? 'Diet Type' : step === 3 ? 'Symptoms & Constraints' : 'Your Plan'}</span>
             <div className="w-32 bg-stone-200 h-2 rounded-full overflow-hidden">
               <div
@@ -383,7 +383,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                 Formulating Your Clinical Protocol...
               </h4>
               <p className="text-xs text-[#526859] max-w-sm">
-                Analyzing glycemic markers, digestive symptom flags, and matching with Dr. Jenkins&apos; clinical team.
+                Analyzing glycemic markers, digestive symptom flags, and matching with Lovneet Batra&apos;s clinical team.
               </p>
             </div>
           )}

@@ -1,21 +1,53 @@
 import type { Metadata, Viewport } from 'next';
+import { Cormorant_Garamond, Plus_Jakarta_Sans, Dancing_Script } from 'next/font/google';
 import './globals.css';
 
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const dancing = Dancing_Script({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-script',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'MyDietician — Science-Backed, Sustainable Nutrition Tailored to You',
-  description: 'Evidence-based clinical nutrition protocols for Weight Management, PCOS, Mothers-to-Be, Kids, Skin & Hair, and Gut Health. Meet Dr. Jenkins, RD.',
-  keywords: ['dietitian', 'nutritionist', 'PCOS diet', 'weight loss without starvation', 'clinical nutrition', 'healthy meal plans'],
+  title: 'Nutrition by Lovneet — Science. Soul. Sustainable Wellness.',
+  description:
+    'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out. Personalized clinical programs by Nutritionist Lovneet Batra.',
+  keywords: [
+    'Nutrition by Lovneet',
+    'Lovneet Batra',
+    'clinical nutritionist',
+    'PCOS nutrition',
+    'sustainable weight loss',
+    'holistic nutrition',
+  ],
   openGraph: {
-    title: 'MyDietician — Nourish Your Body, Transform Your Life',
-    description: 'Science-backed, sustainable nutrition tailored to your lifestyle. Book a 1:1 clinical video consultation.',
-    url: 'https://mydietician.com',
-    siteName: 'MyDietician',
+    title: 'Nutrition by Lovneet — Heal Your Relationship With Food',
+    description:
+      'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out.',
+    url: 'https://nutritionbylovneet.com',
+    siteName: 'Nutrition by Lovneet',
     images: [
       {
-        url: '/images/hero-salad-poster.png',
-        width: 1200,
-        height: 630,
-        alt: 'MyDietician fresh levitating whole foods',
+        url: '/images/cropped/hero-lovneet.png',
+        width: 606,
+        height: 700,
+        alt: 'Nutritionist Lovneet Batra',
       },
     ],
     locale: 'en_US',
@@ -24,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0D3B22',
+  themeColor: '#233F16',
   width: 'device-width',
   initialScale: 1,
 };
@@ -35,19 +67,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="antialiased min-h-screen flex flex-col bg-[#FFF8F0] text-[#132A1C]">
+    <html
+      lang="en"
+      className={`scroll-smooth ${cormorant.variable} ${jakarta.variable} ${dancing.variable}`}
+    >
+      <body className="antialiased min-h-screen flex flex-col bg-[#F7F4EC] text-[#2C3026] font-sans">
         {children}
       </body>
     </html>
   );
 }
-

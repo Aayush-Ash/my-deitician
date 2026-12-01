@@ -35,7 +35,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [activeTab, setActiveTab] = useState<'custom' | 'calcom'>('custom');
   const [selectedDayIndex, setSelectedDayIndex] = useState(1);
   const [selectedSlot, setSelectedSlot] = useState('11:30 AM');
-  const [dietitian, setDietitian] = useState('Dr. Jenkins, RD (Lead Nutritionist)');
+  const [dietitian, setDietitian] = useState('Lovneet Batra (Clinical Nutritionist & Founder)');
   const [clientName, setClientName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -109,7 +109,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         </div>
 
         {/* Integration mode switcher: Custom Calendar vs Cal.com embed */}
-        <div className="px-6 py-2.5 bg-[#FAF4EC] border-b border-[#E8DECة] flex items-center justify-between text-xs font-semibold">
+        <div className="px-6 py-2.5 bg-[#FAF4EC] border-b border-[#E8DECE] flex items-center justify-between text-xs font-semibold">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('custom')}
@@ -247,9 +247,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   onChange={(e) => setDietitian(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#D5C7B5] bg-white font-medium text-[#0D3B22] focus:outline-none focus:ring-2 focus:ring-[#0D3B22]"
                 >
-                  <option value="Dr. Jenkins, RD (Lead Nutritionist)">Dr. Jenkins, RD — Lead Clinical Nutritionist (10+ Yrs Exp)</option>
-                  <option value="Sarah Alami, MS, CNS">Sarah Alami, MS, CNS — Hormonal &amp; Thyroid Specialist</option>
-                  <option value="David Chen, RD">David Chen, RD — Metabolic Health &amp; Gut Microbiome Lead</option>
+                  <option value="Lovneet Batra (Clinical Nutritionist & Founder)">Lovneet Batra — Clinical Nutritionist &amp; Founder (14+ Yrs Exp)</option>
+                  <option value="Senior Clinical Dietitian — Hormonal & PCOS">Senior Clinical Dietitian — Hormonal &amp; PCOS Team</option>
+                  <option value="Senior Functional Nutritionist — Gut & Weight">Senior Functional Nutritionist — Gut &amp; Weight Wellness</option>
                 </select>
               </div>
 

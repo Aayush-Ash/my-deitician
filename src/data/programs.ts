@@ -1,5 +1,7 @@
 export interface Program {
   id: string;
+  number: string;
+  categoryPill: string;
   title: string;
   badge: string;
   shortDesc: string;
@@ -9,6 +11,8 @@ export interface Program {
   iconType: 'scale' | 'hormone' | 'maternity' | 'kids' | 'skin' | 'holistic';
   accentColor: string;
   bgLight: string;
+  image: string;
+  imageAlign: 'full' | 'left';
   pricing: {
     usd: number;
     inr: number;
@@ -24,208 +28,231 @@ export interface Program {
 
 export const PROGRAMS: Program[] = [
   {
-    id: 'weight-management',
-    title: 'Weight Management',
-    badge: 'Most Popular',
-    shortDesc: 'Sustainable fat loss without extreme starvation or deprivation.',
-    longDesc: 'A science-backed, metabolic-friendly approach designed to shed stubborn visceral fat while protecting lean muscle mass. No crash diets, zero hunger spikes, and long-term habits.',
-    duration: '12 Weeks',
-    consultations: '6 Bi-weekly 1:1 Video Calls',
-    iconType: 'scale',
-    accentColor: '#2F7E50',
-    bgLight: '#EBF5EF',
-    pricing: {
-      usd: 199,
-      inr: 4999,
-      cadence: 'full program',
-    },
-    highlights: [
-      'Personalized macronutrient & glycemic load mapping',
-      'Continuous metabolic tracking & weekly recipe recalibration',
-      'Daily WhatsApp accountability check-ins with your assigned dietitian',
-      'Dining out & social gatherings survival guide'
-    ],
-    sampleMenu: [
-      { meal: 'Breakfast', description: 'Warm Cinnamon Spiced Rolled Oats with Chia, Almond Butter & Berries' },
-      { meal: 'Lunch', description: 'Rainbow Quinoa Bowl with Herb Grilled Tempeh/Paneer & Tahini Drizzle' },
-      { meal: 'Snack', description: 'Roasted Makhana & Pumpkin Seeds with Green Matcha Tea' },
-      { meal: 'Dinner', description: 'Anti-inflammatory Turmeric Lentil Stew with Steamed Greens' }
-    ],
-    idealFor: [
-      'Individuals struggling with stubborn plateau weights',
-      'Those exhausted from yo-yo diets and slow metabolism',
-      'Busy professionals seeking easy meal prep'
-    ]
-  },
-  {
     id: 'hormonal-health',
-    title: 'Hormonal Health',
+    number: '01',
+    categoryPill: 'WEIGHT WELLNESS',
+    title: 'Clinical Nutrition Plans',
     badge: 'Clinical Focus',
-    shortDesc: 'Target PCOS, thyroid, and cortisol naturally with nutrient timing.',
-    longDesc: 'Comprehensive protocol targeting root causes of endocrine disruption. Balance insulin resistance, normalize menstrual cycles, reduce hirsutism, and lower systemic cortisol with clinical anti-inflammatory nutrition.',
+    shortDesc: 'Personalized nutrition for lasting health, prevention and everyday well-being.',
+    longDesc: 'Comprehensive clinical protocol targeting root causes of hormonal imbalance, PCOS, thyroid markers, diabetes, and gut wellness through real Indian whole foods.',
     duration: '16 Weeks',
     consultations: '8 Bi-weekly 1:1 Video Calls',
     iconType: 'hormone',
-    accentColor: '#D97706',
-    bgLight: '#FEF3C7',
+    accentColor: '#616B47',
+    bgLight: '#F2EFE6',
+    image: '/images/cropped/prog-1.png',
+    imageAlign: 'full',
     pricing: {
       usd: 249,
       inr: 5999,
       cadence: 'full program',
     },
     highlights: [
-      'PCOS & Thyroid blood-work analysis & lab interpretation',
-      'Seed cycling & herbal adaptogen supplementation roadmap',
-      'Inositol & magnesium glycemic balancing protocol',
-      'Non-restrictive carb-pairing techniques to prevent insulin spikes'
+      'PCOS, Thyroid & Metabolic blood-work analysis & interpretation',
+      'Seed cycling & Indian superfood nourishment roadmap',
+      'Insulin & cortisol balancing meal timing protocol',
+      'Non-restrictive everyday home-cooked meal plans',
     ],
     sampleMenu: [
-      { meal: 'Breakfast', description: 'Avocado Seed Smash on Sprouted Sourdough with Poached Pasture Eggs / Tofu' },
-      { meal: 'Lunch', description: 'Mediterranean Salmon / Chickpea Greek Salad with Extra Virgin Olive Oil' },
-      { meal: 'Snack', description: 'Flaxseed & Cacao Energy Bites with Spearmint Infusion' },
-      { meal: 'Dinner', description: 'Zucchini Ribbon Noodles with Walnut Pesto and Roasted Wild Mushrooms' }
+      { meal: 'Breakfast', description: 'Moong Dal Chilla with Mint Chutney & Soaked Almonds' },
+      { meal: 'Lunch', description: 'Ragi & Jawar Roti with Seasonal Sabzi, Dal & Curd' },
+      { meal: 'Snack', description: 'Roasted Makhana & Spearmint Herbal Infusion' },
+      { meal: 'Dinner', description: 'Light Vegetable Khichdi with Cow Ghee & Sautéed Greens' },
     ],
     idealFor: [
-      'PCOS, PCOD, or irregular cycle management',
-      'Hypothyroidism or Hashimoto’s fatigue',
-      'Adrenal burnout and persistent cortisol belly'
-    ]
+      'PCOS, PCOD, or hormonal cycle regulation',
+      'Hypothyroidism, diabetes, or fatty liver markers',
+      'Preventative metabolic & everyday vitality',
+    ],
   },
   {
     id: 'mothers-and-mothers-to-be',
-    title: 'Mothers & Mothers-to-Be',
+    number: '02',
+    categoryPill: 'INNER GLOW',
+    title: 'Women & Mother Care',
     badge: 'Specialized Care',
-    shortDesc: 'Nurturing maternal care, prenatal nourishment, and postpartum healing.',
-    longDesc: 'From preconception fertility optimization to trimester-specific nourishment and postpartum lactation recovery. We protect maternal nutrient stores while supporting optimal fetal growth.',
+    shortDesc: 'Support for every stage of womanhood, pregnancy, postpartum and beyond.',
+    longDesc: 'Nurturing maternal care from preconception fertility optimization to trimester-specific nourishment and postpartum lactation recovery.',
     duration: 'Trimester to 6 Months',
-    consultations: 'Unlimited WhatsApp + 10 Video Sessions',
+    consultations: 'Unlimited Check-ins + 10 Video Sessions',
     iconType: 'maternity',
-    accentColor: '#E11D48',
-    bgLight: '#FFE4E6',
+    accentColor: '#616B47',
+    bgLight: '#F2EFE6',
+    image: '/images/cropped/prog-2.png',
+    imageAlign: 'full',
     pricing: {
       usd: 299,
       inr: 6999,
       cadence: 'full program',
     },
     highlights: [
-      'Trimester-by-trimester folate, choline, and DHA guidance',
-      'Gentle remedies for morning sickness and acid reflux',
-      'Postpartum lactation recovery & nutrient replenishment foods',
-      'Safe, gentle weight restoration post-weaning'
+      'Trimester-by-trimester folate, iron, and DHA guidance',
+      'Gentle remedies for morning sickness and acidity',
+      'Postpartum lactation recovery & traditional healing foods',
+      'Safe, gentle strength restoration post-delivery',
     ],
     sampleMenu: [
-      { meal: 'Breakfast', description: 'Golden Milk Golden Oatmeal with Saffron, Almonds & Hemp Seeds' },
-      { meal: 'Lunch', description: 'Iron-Rich Spinach & Lentil Dahl with Finger Millet (Ragi) Flatbread' },
-      { meal: 'Snack', description: 'Bone Broth or Mineral Herbal Broth with Sesame Sesame Crackers' },
-      { meal: 'Dinner', description: 'Baked Sweet Potato stuffed with Black Beans, Guacamole & Cumin Greens' }
+      { meal: 'Breakfast', description: 'Saffron Almond Milk Oats with Chia & Figs' },
+      { meal: 'Lunch', description: 'Iron-Rich Spinach Lentil Dal with Bajra Flatbread' },
+      { meal: 'Snack', description: 'Gondh & Dry Fruit Energy Bite with Warm Fennel Tea' },
+      { meal: 'Dinner', description: 'Nourishing Vegetable Soup with Quinoa & Paneer' },
     ],
     idealFor: [
-      'Expectant mothers in 1st, 2nd, or 3rd trimesters',
-      'Preconception planning and fertility enhancement',
-      'New nursing mothers needing lactation support'
-    ]
+      'Expectant mothers across all trimesters',
+      'Preconception fertility nourishment',
+      'New mothers seeking gentle postpartum healing',
+    ],
   },
   {
     id: 'kids-nutrition',
-    title: 'Kids Nutrition',
+    number: '03',
+    categoryPill: 'TOTAL WELLNESS',
+    title: 'Child Nutrition',
     badge: 'Family Friendly',
-    shortDesc: 'Overcome picky eating and fuel cognitive and physical milestones.',
-    longDesc: 'Transform mealtime battles into joyful nutrition. We craft child-approved, color-rich recipes that foster healthy food relationships and build strong immune resilience.',
+    shortDesc: 'Healthy eating habits, better immunity and balanced growth for your little ones.',
+    longDesc: 'Build lifelong joyful eating habits with kid-friendly whole foods that strengthen gut immunity, bone growth, and focus without mealtime battles.',
     duration: '8 Weeks',
     consultations: '4 Family Consultations + Meal Guides',
     iconType: 'kids',
-    accentColor: '#059669',
-    bgLight: '#D1FAE5',
+    accentColor: '#616B47',
+    bgLight: '#F2EFE6',
+    image: '/images/cropped/prog-3.png',
+    imageAlign: 'full',
     pricing: {
       usd: 149,
       inr: 3499,
       cadence: 'full program',
     },
     highlights: [
-      'Fun sensory-based exposure therapy for picky eaters',
-      'Hidden-veggie finger foods and healthy lunchbox recipes',
-      'Growth spurts, gut health & allergy management plans',
-      'Parenting scripts for calm, zero-pressure family dinners'
+      'Practical strategies for selective and picky eaters',
+      'Creative tiffin & school lunchbox recipes',
+      'Immunity-boosting seasonal foods & growth nutrients',
+      'Calm, pressure-free family meal routines',
     ],
     sampleMenu: [
-      { meal: 'Breakfast', description: 'Monster Green Banana Pancakes (sweetened with dates, packed with spinach)' },
-      { meal: 'Lunch', description: 'Crispy Baked Tofu / Chicken Nuggets with Cauliflower Cheese Dip' },
-      { meal: 'Snack', description: 'Rainbow Fruit Skewers with Greek Yogurt Honey Dip' },
-      { meal: 'Dinner', description: 'Hidden Veggie Mac & Cheese with Butternut Squash puree' }
+      { meal: 'Breakfast', description: 'Banana Ragi Pancakes sweetened naturally with dates' },
+      { meal: 'Lunch', description: 'Crispy Paneer & Sweet Potato Cutlets with Mint Dip' },
+      { meal: 'Snack', description: 'Rainbow Fruit Skewers & Roasted Cashew Mix' },
+      { meal: 'Dinner', description: 'Creamy Hidden-Veggie Millet Pasta Bowl' },
     ],
     idealFor: [
-      'Toddlers and young children with selective or picky eating',
-      'Kids experiencing low appetite, constipation, or allergies',
-      'Parents wanting nutrient-dense school lunch ideas'
-    ]
+      'Toddlers and school-age selective eaters',
+      'Children needing stronger seasonal immunity',
+      'Parents wanting healthy tiffin ideas',
+    ],
+  },
+  {
+    id: 'weight-management',
+    number: '04',
+    categoryPill: 'WEIGHT WELLNESS',
+    title: 'Healthy Weight Loss',
+    badge: 'Most Popular',
+    shortDesc: 'Sustainable weight loss that fits your life, not restrictive diets.',
+    longDesc: 'Science-backed metabolic nourishment designed to release stubborn weight sustainably while keeping your energy, mood, and home-cooked meals intact.',
+    duration: '12 Weeks',
+    consultations: '6 Bi-weekly 1:1 Video Calls',
+    iconType: 'scale',
+    accentColor: '#616B47',
+    bgLight: '#F2EFE6',
+    image: '/images/cropped/prog-4.png',
+    imageAlign: 'left',
+    pricing: {
+      usd: 199,
+      inr: 4999,
+      cadence: 'full program',
+    },
+    highlights: [
+      'Personalized portion & glycemic balance without calorie obsession',
+      'Weekly check-ins & adaptive menu updates',
+      'Smart strategies for travel, festivals, and dining out',
+      'Sustainable fat loss with zero crash dieting',
+    ],
+    sampleMenu: [
+      { meal: 'Breakfast', description: 'Besan Chilla with Stuffed Paneer & Coriander Chutney' },
+      { meal: 'Lunch', description: 'Hand-pounded Rice with Toor Dal, Bhindi & Cucumber Raita' },
+      { meal: 'Snack', description: 'Hibiscus & Rosemary Detox Elixir with Roasted Chana' },
+      { meal: 'Dinner', description: 'Grilled Tofu / Fish with Steamed Broccoli & Millet Soup' },
+    ],
+    idealFor: [
+      'Individuals stuck in yo-yo dieting cycles',
+      'Busy professionals seeking practical home food plans',
+      'Anyone seeking sustainable weight balance',
+    ],
   },
   {
     id: 'skin-and-hair-care',
-    title: 'Skin & Hair Care',
+    number: '05',
+    categoryPill: 'INNER GLOW',
+    title: 'Skin, Hair & Anti-Aging',
     badge: 'Inner Beauty',
-    shortDesc: 'Cellular rejuvenation for anti-inflammatory glow and hair strength.',
-    longDesc: 'Real skincare begins from the inside out. Clear cystic acne, soothe eczema, and rebuild keratin & collagen from cellular amino acids, zinc, and bio-available vitamins.',
+    shortDesc: 'Nourish from within for healthy skin, strong hair and natural radiance.',
+    longDesc: 'Target inflammation, gut triggers, and cellular micronutrient gaps to restore clear skin, resilient hair growth, and natural radiance from the inside out.',
     duration: '10 Weeks',
     consultations: '5 Bi-weekly 1:1 Video Calls',
     iconType: 'skin',
-    accentColor: '#7C3AED',
-    bgLight: '#EDE9FE',
+    accentColor: '#616B47',
+    bgLight: '#F2EFE6',
+    image: '/images/cropped/prog-5.png',
+    imageAlign: 'left',
     pricing: {
       usd: 179,
       inr: 4499,
       cadence: 'full program',
     },
     highlights: [
-      'Root-cause acne mapping: gut barrier vs. androgenic triggers',
-      'Collagen co-factors: Vitamin C, silica, and copper dietary sources',
-      'Hydration electrolyte balance and cellular water retention',
-      'Elimination & reintroduction protocol for eczema/rosacea'
+      'Root-cause acne, pigmentation & hair-fall mapping',
+      'Collagen-supporting amino acids, Vitamin C & zinc foods',
+      'Gut-skin axis restoration & hydration elixirs',
+      'Anti-inflammatory Indian spices & antioxidant protocol',
     ],
     sampleMenu: [
-      { meal: 'Breakfast', description: 'Berry Antioxidant Smoothie with Marine Collagen / Pea Protein & Spinach' },
-      { meal: 'Lunch', description: 'Avocado Citrus Wild Green Salad with Pumpkin Seeds & Extra Virgin Olive Oil' },
-      { meal: 'Snack', description: 'Brazil Nuts (2) & Hibiscus Rose Glow Infusion' },
-      { meal: 'Dinner', description: 'Steamed Wild Cod / Marinated Tempeh with Roasted Asparagus & Sweet Yam' }
+      { meal: 'Breakfast', description: 'Amla & Aloe Glow Shot followed by Berry Chia Pudding' },
+      { meal: 'Lunch', description: 'Avocado & Sprouted Moong Salad with Pumpkin Seeds' },
+      { meal: 'Snack', description: 'Soaked Walnuts, Brazil Nuts & Rosehip Tea' },
+      { meal: 'Dinner', description: 'Turmeric & Coconut Lentil Stew with Sautéed Spinach' },
     ],
     idealFor: [
-      'Chronic adult acne, rosacea, or eczema flare-ups',
-      'Post-telogen effluvium hair shedding and brittle nails',
-      'Anyone seeking radiant, youth-preserving glow'
-    ]
+      'Hormonal acne, dullness, or inflammatory flare-ups',
+      'Hair thinning and brittle nails',
+      'Long-term cellular glow & graceful aging',
+    ],
   },
   {
     id: 'holistic-health',
-    title: 'Holistic Health',
+    number: '06',
+    categoryPill: 'TOTAL WELLNESS',
+    title: 'Immunity & Lifestyle Reset',
     badge: 'Longevity',
-    shortDesc: 'Gut microbiome repair, metabolic longevity, and sustained vitality.',
-    longDesc: 'Designed for optimal longevity, circadian rhythm optimization, and gut dysbiosis resolution. Heal leaky gut, eliminate chronic brain fog, and elevate all-day natural energy.',
+    shortDesc: 'Reset your body and mind with better immunity, energy and daily balance.',
+    longDesc: 'A calm, restorative reset focused on gut microbiome repair, circadian rhythm alignment, stress resilience, and effortless everyday vitality.',
     duration: '12 Weeks',
     consultations: '6 Bi-weekly 1:1 Video Calls',
     iconType: 'holistic',
-    accentColor: '#0D9488',
-    bgLight: '#CCFBF1',
+    accentColor: '#616B47',
+    bgLight: '#F2EFE6',
+    image: '/images/cropped/prog-6.png',
+    imageAlign: 'left',
     pricing: {
       usd: 219,
       inr: 5299,
       cadence: 'full program',
     },
     highlights: [
-      '5R Gut Restoration Protocol (Remove, Replace, Reinoculate, Repair, Rebalance)',
-      'Circadian nutrient timing for restorative sleep & waking alertness',
-      'Mitochondrial support foods rich in CoQ10 and polyphenols',
-      'Continuous blood glucose spike mitigation strategies'
+      '5R Gut Restoration Protocol for bloating & acidity relief',
+      'Circadian meal timing for deep sleep & morning clarity',
+      'Traditional fermented probiotics & polyphenol-rich herbs',
+      'Stress & adrenal recovery nutrition support',
     ],
     sampleMenu: [
-      { meal: 'Breakfast', description: 'Warm Bone Broth / Fermented Miso Broth followed by Scrambled Eggs with Chives' },
-      { meal: 'Lunch', description: 'Kimchi & Ancient Grain Bowl with Roasted Shiitake & Steamed Broccoli' },
-      { meal: 'Snack', description: 'Raw Sauerkraut Forkfuls with Walnuts & Chamomile Tea' },
-      { meal: 'Dinner', description: 'Slow-cooked Herb Braised Grass-fed Stew / Root Veggie Casserole' }
+      { meal: 'Breakfast', description: 'Avocado & Poached Egg on Multigrain Toast with Herbs' },
+      { meal: 'Lunch', description: 'Fermented Rice & Kanji with Seasonal Greens' },
+      { meal: 'Snack', description: 'Tulsi Ginger Infusion with Soaked Pistachios' },
+      { meal: 'Dinner', description: 'Warm Carrot, Ginger & Red Lentil Healing Broth' },
     ],
     idealFor: [
-      'Persistent bloating, IBS, or dysbiosis',
-      'Chronic 3 PM afternoon energy crashes and brain fog',
-      'Health enthusiasts seeking longevity & inflammation control'
-    ]
-  }
+      'Persistent bloating, IBS, or low energy',
+      'Afternoon crashes and disrupted sleep',
+      'Anyone seeking a calm holistic lifestyle reset',
+    ],
+  },
 ];
-

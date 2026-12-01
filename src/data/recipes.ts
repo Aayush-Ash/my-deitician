@@ -15,43 +15,43 @@ export interface Recipe {
 export const RECIPES: Recipe[] = [
   {
     id: 'r1',
-    title: 'Avocado & Hemp Green Goddess Bowl',
-    category: 'Breakfast',
-    time: '12 mins',
-    calories: 380,
-    protein: '18g',
-    carbs: '28g',
-    fats: '22g',
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',
-    description: 'Creamy Hass avocado blended with baby spinach, hemp hearts, and lime over warm organic quinoa.',
-    dietTags: ['Vegan', 'Gluten-Free', 'High-Fiber']
+    title: 'Amla, Ginger & Tulsi Desi Super Drink',
+    category: 'Smoothies',
+    time: '5 mins',
+    calories: 45,
+    protein: '1g',
+    carbs: '9g',
+    fats: '0g',
+    image: '/images/cropped/prog-4.png',
+    description: 'Vitamin-C rich Indian gooseberry blended with fresh ginger and tulsi for morning gut immunity.',
+    dietTags: ['Vegan', 'Gut-Friendly', 'Immunity'],
   },
   {
     id: 'r2',
-    title: 'Golden Turmeric Lentil Dahl with Wilted Kale',
-    category: 'Dinner',
-    time: '25 mins',
-    calories: 410,
-    protein: '24g',
-    carbs: '52g',
-    fats: '11g',
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
-    description: 'Slow-simmered red lentils infused with fresh root turmeric, ginger, black pepper, and antioxidant coconut broth.',
-    dietTags: ['Anti-Inflammatory', 'High-Protein', 'PCOS-Friendly']
+    title: 'Quinoa & Herb Clinical Nourish Bowl',
+    category: 'Lunch',
+    time: '15 mins',
+    calories: 380,
+    protein: '18g',
+    carbs: '38g',
+    fats: '14g',
+    image: '/images/cropped/prog-1.png',
+    description: 'Balanced macronutrient bowl with seasonal sautéed greens, lentils, and cold-pressed olive oil.',
+    dietTags: ['PCOS-Friendly', 'High-Fiber', 'Anti-Inflammatory'],
   },
   {
     id: 'r3',
-    title: 'Wild Berry Chia Seed Collagen Pudding',
-    category: 'Snacks',
-    time: '5 mins',
-    calories: 220,
-    protein: '14g',
-    carbs: '18g',
-    fats: '9g',
-    image: 'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=600&q=80',
-    description: 'Omega-3 rich chia seeds soaked in almond milk, topped with antioxidant raspberries and pumpkin seeds.',
-    dietTags: ['Skin Glow', 'Low GI', 'Keto-Friendly']
-  }
+    title: 'Sourdough Avocado & Pasture Egg Toast',
+    category: 'Breakfast',
+    time: '8 mins',
+    calories: 340,
+    protein: '16g',
+    carbs: '26g',
+    fats: '19g',
+    image: '/images/cropped/prog-6.png',
+    description: 'Slow-fermented toast topped with healthy fats, clean protein, and micro-greens.',
+    dietTags: ['Hormone Balance', 'Clean Protein'],
+  },
 ];
 
 export interface BlogPost {
@@ -72,19 +72,58 @@ export const BLOGS: BlogPost[] = [
     category: 'Hormones',
     readTime: '6 min read',
     date: 'Nov 12, 2026',
-    author: 'Dr. Jenkins, RD',
-    summary: 'Discover how insulin resistance and cortisol sabotage metabolic rate, and why glucose flattening works 3x better than caloric restriction.',
-    image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80'
+    author: 'Lovneet Batra',
+    summary: 'Discover how insulin resistance and cortisol respond to nourishment rather than restriction, and how Indian whole foods restore balance.',
+    image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: 'b2',
-    title: 'The 5-Step Gut Microbiome Protocol for Eradicating Bloating',
+    title: 'The Gentle Gut Microbiome Protocol for Everyday Bloating',
     category: 'Gut Health',
-    readTime: '8 min read',
+    readTime: '7 min read',
     date: 'Nov 04, 2026',
-    author: 'Clinical Team',
-    summary: 'A clinical deep-dive into small intestinal bacterial overgrowth (SIBO), resistant starches, and polyphenol-dense nutrition.',
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80'
-  }
+    author: 'Nutrition by Lovneet Team',
+    summary: 'Simple traditional fermented foods, digestive spices, and calm eating habits that heal gut lining naturally.',
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
+  },
 ];
 
+export interface KnowledgeCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: 'reels' | 'podcast' | 'recipes' | 'hormones' | 'gut';
+}
+
+export const KNOWLEDGE_CATEGORIES: KnowledgeCategory[] = [
+  {
+    id: 'reels',
+    title: 'Nutrition Reels',
+    subtitle: 'Quick tips for a healthier you.',
+    icon: 'reels',
+  },
+  {
+    id: 'podcast',
+    title: 'Podcast Conversations',
+    subtitle: 'Real conversations on health and healing.',
+    icon: 'podcast',
+  },
+  {
+    id: 'recipes',
+    title: 'Recipes & Guides',
+    subtitle: 'Nourishing ideas for everyday life.',
+    icon: 'recipes',
+  },
+  {
+    id: 'hormones',
+    title: 'PCOS & Hormonal Health',
+    subtitle: "Education for women's wellness.",
+    icon: 'hormones',
+  },
+  {
+    id: 'gut',
+    title: 'Gut Health Education',
+    subtitle: 'Simple science-backed guidance.',
+    icon: 'gut',
+  },
+];

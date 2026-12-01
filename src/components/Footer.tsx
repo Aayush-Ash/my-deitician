@@ -1,116 +1,295 @@
 'use client';
 
-import React from 'react';
-import { Sparkles, Heart, Shield, Code, Server, ArrowUp } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Mail, Leaf, Check } from 'lucide-react';
+import { Program, PROGRAMS } from '@/data/programs';
 
 interface FooterProps {
   onOpenBooking: () => void;
   onOpenQuiz: () => void;
   onOpenArchitecture: () => void;
+  onNavigateSection?: (sectionId: string) => void;
+  onSelectProgram?: (program: Program) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenBooking,
   onOpenQuiz,
   onOpenArchitecture,
+  onNavigateSection,
+  onSelectProgram,
 }) => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
+  const scrollTo = (id: string) => {
+    if (onNavigateSection) {
+      onNavigateSection(id);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
-    <footer className="w-full bg-[#0D3B22] text-[#FFF8F0] pt-12 pb-8 px-4 sm:px-6 lg:px-8 border-t border-emerald-900">
-      <div className="max-w-[1520px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-emerald-800/60">
-          {/* Col 1: Brand & Credo */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-emerald-400/20 flex items-center justify-center border border-emerald-400/30">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-4 h-4 text-emerald-300"
-                >
-                  <path d="M11 20A7 7 0 0 1 4 13C4 9.13 7.13 6 11 6c.9 0 1.76.17 2.56.49M11 20c3.87 0 7-3.13 7-7 0-.9-.17-1.76-.49-2.56M11 20v-9" />
-                  <path d="M20 4c-3.5 0-6.5 2-8 5 3 0 6 1 8 4 0-3 1-6 4-8-1.33-.67-2.67-1-4-1z" fill="#4ADE80" stroke="#34D399" />
-                </svg>
-              </div>
-              <span className="text-2xl font-serif font-bold text-white tracking-tight">
-                MyDietician
-              </span>
+    <footer className="w-full bg-[#233F16] text-[#F2EFE6] pt-16 pb-10">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Top 5-Column Grid matching MainFooter.png */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#375528]">
+          {/* Col 1: Brand Emblem & Credo */}
+          <div className="lg:col-span-4 lg:pr-8 lg:border-r lg:border-[#375528] space-y-5">
+            <div className="w-9 h-9 rounded-full border border-[#8BA179]/60 flex items-center justify-center text-[#B8C7A8]">
+              <Leaf className="w-4 h-4" />
             </div>
 
-            <p className="text-xs sm:text-sm text-emerald-100/80 max-w-sm leading-relaxed">
-              Evidence-based, personalized clinical nutrition designed to heal metabolic disorders, balance endocrine hormones, and foster lifelong vitality without starvation.
+            <div>
+              <span className="block text-[9px] uppercase tracking-[0.28em] text-[#B8C7A8] font-semibold">
+                Nutrition By
+              </span>
+              <span className="block font-serif text-3xl tracking-[0.18em] text-[#FAF7F0] mt-1">
+                LOVNEET
+              </span>
+              <div className="w-10 h-[1px] bg-[#6E7855] mt-3" />
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#D5DEC9] leading-relaxed max-w-xs">
+              Personalized nutrition rooted in science, empathy and{' '}
+              <span className="text-[#A4BD8F]">real-life healing.</span>
             </p>
 
-            <div className="flex items-center gap-3 pt-1">
-              <button
-                onClick={onOpenArchitecture}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-900/60 hover:bg-emerald-800 text-[11px] font-semibold text-emerald-200 border border-emerald-700/60 transition-colors"
-              >
-                <Server className="w-3.5 h-3.5 text-emerald-300" />
-                <span>View Tech Architecture Blueprint (Steps 1–6)</span>
-              </button>
+            <div className="flex items-center gap-2 text-[#8BA179]">
+              <Leaf className="w-3.5 h-3.5" />
+              <Leaf className="w-3.5 h-3.5 rotate-45" />
             </div>
+
+            <p className="text-[11px] text-[#9FB08F] leading-relaxed">
+              Nourish your body without <br />
+              fear, pressure or restriction.
+            </p>
           </div>
 
-          {/* Col 2: Clinical Programs */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase font-bold tracking-wider text-emerald-300 font-sans">
-              Clinical Programs
+          {/* Col 2: EXPLORE */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
+              Explore
             </h4>
-            <ul className="space-y-2 text-xs text-emerald-100/80">
-              <li>Weight Management Protocol</li>
-              <li>PCOS &amp; Hormonal Balance</li>
-              <li>Maternal &amp; Postpartum Care</li>
-              <li>Kids &amp; Family Nutrition</li>
-              <li>Anti-Inflammatory Skin Glow</li>
-              <li>5R Gut Microbiome Reboot</li>
+            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
+            <ul className="space-y-2.5 text-xs text-[#D5DEC9]">
+              <li>
+                <button onClick={() => scrollTo('hero')} className="hover:text-white transition-colors">
+                  Home
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('founder-note')} className="hover:text-white transition-colors">
+                  About
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('programs-grid')} className="hover:text-white transition-colors">
+                  Programs
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('community-stories')} className="hover:text-white transition-colors">
+                  Success Stories
+                </button>
+              </li>
+              <li>
+                <button onClick={onOpenBooking} className="hover:text-white transition-colors">
+                  Consultation
+                </button>
+              </li>
             </ul>
           </div>
 
-          {/* Col 3: Quick Navigation & CTAs */}
-          <div className="md:col-span-4 space-y-3">
-            <h4 className="text-xs uppercase font-bold tracking-wider text-emerald-300 font-sans">
-              Take Action
+          {/* Col 3: PROGRAMS */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
+              Programs
             </h4>
-            <div className="space-y-2.5">
-              <button
-                onClick={onOpenBooking}
-                className="w-full py-2.5 rounded-full bg-[#FFF8F0] text-[#0D3B22] font-semibold text-xs hover:bg-white transition-colors"
-              >
-                Book 1:1 Video Consultation
-              </button>
-              <button
-                onClick={onOpenQuiz}
-                className="w-full py-2.5 rounded-full border border-emerald-400 text-emerald-100 font-semibold text-xs hover:bg-emerald-900/40 transition-colors"
-              >
-                Take Free Health Diagnostic Quiz
-              </button>
+            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
+            <ul className="space-y-2.5 text-xs text-[#D5DEC9] text-left">
+              <li>
+                <button
+                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[0]) : scrollTo('programs-grid')}
+                  className="text-left hover:text-white transition-colors"
+                >
+                  PCOS &amp; Hormonal Health
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[3]) : scrollTo('programs-grid')}
+                  className="text-left hover:text-white transition-colors"
+                >
+                  Weight Wellness
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[5]) : scrollTo('programs-grid')}
+                  className="text-left hover:text-white transition-colors"
+                >
+                  Gut Health
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[1]) : scrollTo('programs-grid')}
+                  className="text-left hover:text-white transition-colors"
+                >
+                  Mother &amp; Child Nutrition
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[4]) : scrollTo('programs-grid')}
+                  className="text-left hover:text-white transition-colors"
+                >
+                  Skin, Hair &amp; Anti-Aging
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: RESOURCES */}
+          <div className="lg:col-span-1 space-y-4">
+            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
+              Resources
+            </h4>
+            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
+            <ul className="space-y-2.5 text-xs text-[#D5DEC9]">
+              <li>
+                <button onClick={() => scrollTo('wellness-knowledge')} className="hover:text-white transition-colors">
+                  Blog
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('wellness-knowledge')} className="hover:text-white transition-colors">
+                  Nutrition Reels
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('wellness-knowledge')} className="hover:text-white transition-colors">
+                  Podcast
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('community-stories')} className="hover:text-white transition-colors">
+                  Media Features
+                </button>
+              </li>
+              <li>
+                <button onClick={onOpenQuiz} className="hover:text-white transition-colors">
+                  Books
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 5: Begin with clarity CTA */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="font-serif text-2xl text-[#FAF7F0] font-normal">
+              Begin with <span className="italic text-[#A4BD8F]">clarity</span>
+            </h4>
+            <div className="w-6 h-[1px] bg-[#4E6B3D]" />
+
+            <p className="text-xs text-[#C5D2B7] leading-relaxed">
+              Book a personalized consultation and take the first calm step toward sustainable wellness.
+            </p>
+
+            <button
+              onClick={onOpenBooking}
+              className="w-full py-3.5 px-6 rounded-full bg-[#F2EFE6] text-[#233F16] text-xs font-semibold hover:bg-white transition-all shadow-sm inline-flex items-center justify-center gap-2"
+            >
+              <span>Book Consultation</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+
+            <div className="pt-3 border-t border-[#375528] flex items-center gap-2 text-xs text-[#D5DEC9]">
+              <Mail className="w-3.5 h-3.5 text-[#A4BD8F]" />
+              <span>hello@nutritionbylovneet.com</span>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/70">
-          <p>© {new Date().getFullYear()} MyDietician Inc. All medical and nutrition protocols are evidence-based.</p>
-          <div className="flex items-center gap-4">
-            <button
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-1 hover:text-white transition-colors"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
+        {/* Middle Row: Socials, Newsletter Pill & Legal Links */}
+        <div className="py-8 border-b border-[#375528] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Social Links */}
+          <div className="lg:col-span-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-[10px] uppercase tracking-[0.18em] text-[#C5D2B7]">
+            <a href="#hero" className="hover:text-white transition-colors">Instagram</a>
+            <span className="text-[#5C734B]">&bull;</span>
+            <a href="#hero" className="hover:text-white transition-colors">YouTube</a>
+            <span className="text-[#5C734B]">&bull;</span>
+            <a href="#hero" className="hover:text-white transition-colors">LinkedIn</a>
+            <span className="text-[#5C734B]">&bull;</span>
+            <a href="#hero" className="hover:text-white transition-colors">Podcast</a>
+          </div>
+
+          {/* Newsletter Pill */}
+          <div className="lg:col-span-4 lg:border-x lg:border-[#375528] lg:px-6 text-center space-y-3">
+            <p className="text-[11px] text-[#C5D2B7] leading-snug">
+              Stay nourished with wellness notes <br />
+              and practical guidance.
+            </p>
+            {subscribed ? (
+              <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#314B22] text-xs text-[#DCE5D2]">
+                <Check className="w-3.5 h-3.5" /> Thank you for subscribing!
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubscribe}
+                className="flex items-center bg-[#1D3513] border border-[#456235] rounded-full p-1 max-w-xs mx-auto"
+              >
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  className="flex-1 bg-transparent px-3.5 py-1.5 text-xs text-white placeholder:text-[#7E966C] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label="Subscribe to newsletter"
+                  className="w-8 h-8 rounded-full bg-[#616B47] hover:bg-[#7C875F] text-white flex items-center justify-center shrink-0 transition-colors"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* Legal Links */}
+          <div className="lg:col-span-4 flex flex-wrap items-center justify-center lg:justify-end gap-3 text-[10px] uppercase tracking-[0.18em] text-[#C5D2B7]">
+            <button onClick={onOpenArchitecture} className="hover:text-white transition-colors">
+              Privacy Policy
+            </button>
+            <span className="text-[#5C734B]">&bull;</span>
+            <button onClick={onOpenArchitecture} className="hover:text-white transition-colors">
+              Terms
+            </button>
+            <span className="text-[#5C734B]">&bull;</span>
+            <button onClick={onOpenArchitecture} className="hover:text-white transition-colors">
+              Disclaimer
             </button>
           </div>
+        </div>
+
+        {/* Bottom Copyright */}
+        <div className="pt-7 text-center">
+          <p className="text-[10px] uppercase tracking-[0.22em] text-[#8DA07E]">
+            &copy; {new Date().getFullYear()} Nutrition by Lovneet. All Rights Reserved.
+          </p>
         </div>
       </div>
     </footer>
   );
 };
-

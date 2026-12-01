@@ -3,31 +3,27 @@
 import React, { useState } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
-import { TrustStats } from '@/components/TrustStats';
-import { ArchedCarousel } from '@/components/ArchedCarousel';
-import { SidebarHowItWorks } from '@/components/SidebarHowItWorks';
-import { RecipesBlogSection } from '@/components/RecipesBlogSection';
+import { PressBar } from '@/components/PressBar';
+import { ProgramsGridSection } from '@/components/ProgramsGridSection';
+import { ProcessTrustSection } from '@/components/ProcessTrustSection';
+import { ExpertiseSection } from '@/components/ExpertiseSection';
+import { FounderNoteSection } from '@/components/FounderNoteSection';
+import { CommunityAndStoriesSection } from '@/components/CommunityAndStoriesSection';
+import { WellnessKnowledgeSection } from '@/components/WellnessKnowledgeSection';
+import { BeginWithClaritySection } from '@/components/BeginWithClaritySection';
 import { Footer } from '@/components/Footer';
 import { BookingModal } from '@/components/BookingModal';
 import { QuizModal } from '@/components/QuizModal';
 import { ProgramDetailModal } from '@/components/ProgramDetailModal';
 import { ArchitectureModal } from '@/components/ArchitectureModal';
-import { Program, PROGRAMS } from '@/data/programs';
+import { Program } from '@/data/programs';
 
 export default function HomePage() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [architectureOpen, setArchitectureOpen] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
-
-  const handleOpenBookingWithProgram = (program?: Program) => {
-    setSelectedProgram(null);
-    setBookingOpen(true);
-  };
-
-  const handleSelectProgram = (program: Program) => {
-    setSelectedProgram(program);
-  };
+  const [bookingProgramName, setBookingProgramName] = useState<string | undefined>(undefined);
 
   const handleNavigateSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -36,70 +32,78 @@ export default function HomePage() {
     }
   };
 
+  const handleOpenBooking = (programTitle?: string) => {
+    setBookingProgramName(programTitle);
+    setBookingOpen(true);
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF8F0] selection:bg-[#0D3B22] selection:text-[#FFF8F0]">
-      {/* 1. Global Navigation Bar */}
+    <div className="min-h-screen flex flex-col bg-[#F7F4EC] text-[#2C3026] selection:bg-[#233F16] selection:text-[#F7F4EC]">
+      {/* 1. Header matching MainHeader.png */}
       <Navbar
-        onOpenBooking={() => setBookingOpen(true)}
+        onOpenBooking={() => handleOpenBooking()}
         onOpenQuiz={() => setQuizOpen(true)}
+        onOpenArchitecture={() => setArchitectureOpen(true)}
         onNavigateSection={handleNavigateSection}
       />
 
-      {/* 2. Main Content Layout mirroring the user's reference mockup */}
-      <main className="flex-1 max-w-[1520px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Main Left Section: Hero, Stats Bar, Arched Program Carousel (Col 1-8) */}
-          <div className="lg:col-span-8 flex flex-col space-y-4 rounded-3xl overflow-hidden border border-[#EDE1D1] bg-[#FFF8F0] shadow-sm">
-            {/* Hero Section */}
-            <HeroSection
-              onChooseProgram={() => handleNavigateSection('programs-carousel')}
-              onTakeQuiz={() => setQuizOpen(true)}
-            />
+      {/* 2. Hero + As Featured In Press Strip matching Main.png */}
+      <main className="flex-1">
+        <HeroSection
+          onBookConsultation={() => handleOpenBooking()}
+          onExplorePrograms={() => handleNavigateSection('programs-grid')}
+        />
 
-            {/* Trust Proof Stats Bar */}
-            <TrustStats />
+        <PressBar />
 
-            {/* Arched Plan Carousel (Step 3) */}
-            <ArchedCarousel
-              onSelectProgram={handleSelectProgram}
-            />
-          </div>
+        {/* 3. Personalized Wellness Programs + The Process + Trust Banner matching Html -> Body-1.png */}
+        <ProgramsGridSection
+          onSelectProgram={(program) => setSelectedProgram(program)}
+          onOpenQuiz={() => setQuizOpen(true)}
+        />
 
-          {/* Right Sidebar Column: How It Works, Founder's Note, Happy Customers, Collaborations, FAQ (Col 9-12) */}
-          <div className="lg:col-span-4 sticky top-24">
-            <SidebarHowItWorks
-              onOpenBooking={() => setBookingOpen(true)}
-              onOpenAbout={() => handleNavigateSection('founder')}
-              onOpenCollaboration={() => setBookingOpen(true)}
-            />
-          </div>
-        </div>
+        <ProcessTrustSection onOpenBooking={() => handleOpenBooking()} />
 
-        {/* 3. Recipes & CMS Blog Section */}
-        <div className="mt-8">
-          <RecipesBlogSection />
-        </div>
+        {/* 4. Expertise Botanical Banner + Quote + 6 Pillars matching Html -> Body.png */}
+        <ExpertiseSection />
+
+        {/* 5. A Note From Nutritionist Lovneet Batra + Community + Story/Book + Knowledge + Begin With Clarity matching Html -> Body-2.png */}
+        <FounderNoteSection />
+
+        <CommunityAndStoriesSection
+          onOpenBooking={() => handleOpenBooking()}
+          onOpenQuiz={() => setQuizOpen(true)}
+        />
+
+        <WellnessKnowledgeSection />
+
+        <BeginWithClaritySection
+          onOpenBooking={() => handleOpenBooking()}
+          onExplorePrograms={() => handleNavigateSection('programs-grid')}
+        />
       </main>
 
-      {/* 4. Footer */}
+      {/* 6. Deep Forest Green Footer matching MainFooter.png */}
       <Footer
-        onOpenBooking={() => setBookingOpen(true)}
+        onOpenBooking={() => handleOpenBooking()}
         onOpenQuiz={() => setQuizOpen(true)}
         onOpenArchitecture={() => setArchitectureOpen(true)}
+        onNavigateSection={handleNavigateSection}
+        onSelectProgram={(program) => setSelectedProgram(program)}
       />
 
-      {/* 5. Interactive Modals */}
+      {/* Interactive Modals */}
       <BookingModal
         isOpen={bookingOpen}
         onClose={() => setBookingOpen(false)}
-        defaultProgramName={selectedProgram?.title}
+        defaultProgramName={bookingProgramName}
       />
 
       <QuizModal
         isOpen={quizOpen}
         onClose={() => setQuizOpen(false)}
-        onOpenBooking={() => setBookingOpen(true)}
-        onSelectProgram={handleSelectProgram}
+        onOpenBooking={() => handleOpenBooking()}
+        onSelectProgram={(program) => setSelectedProgram(program)}
       />
 
       <ProgramDetailModal
@@ -107,7 +111,7 @@ export default function HomePage() {
         onClose={() => setSelectedProgram(null)}
         onEnroll={(prog) => {
           setSelectedProgram(null);
-          setBookingOpen(true);
+          handleOpenBooking(prog.title);
         }}
       />
 
@@ -118,4 +122,3 @@ export default function HomePage() {
     </div>
   );
 }
-

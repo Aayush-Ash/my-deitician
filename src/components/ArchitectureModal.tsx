@@ -39,7 +39,7 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ isOpen, on
         </div>
 
         {/* Step Tabs Navigation */}
-        <div className="px-4 py-2 bg-[#FAF4EC] border-b border-[#E8DECة] flex items-center gap-1.5 overflow-x-auto text-xs font-semibold">
+        <div className="px-4 py-2 bg-[#FAF4EC] border-b border-[#E8DECE] flex items-center gap-1.5 overflow-x-auto text-xs font-semibold">
           {[
             { id: 1, label: 'Step 1: Stack & Arch' },
             { id: 2, label: 'Step 2: Video Pipeline' },
