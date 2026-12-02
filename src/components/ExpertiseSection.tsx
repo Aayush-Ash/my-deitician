@@ -48,7 +48,9 @@ export const ExpertiseSection: React.FC = () => {
             <div className="w-full max-w-[340px] rounded-tl-[24px] rounded-tr-[72px] rounded-bl-[72px] rounded-br-[24px] overflow-hidden shadow-soft">
               <img
                 src="/images/cropped/expertise-lovneet.png"
-                alt="Lovneet Batra, Clinical Nutritionist"
+                alt="Clinical Nutritionist Lovneet Batra smiling in an olive green shirt"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover block"
               />
             </div>

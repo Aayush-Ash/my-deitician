@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { X, Sparkles, Check, ArrowRight, ArrowLeft, Loader2, Award, Calendar, Heart } from 'lucide-react';
 import { PROGRAMS, Program } from '@/data/programs';
+import { trackEvent } from '@/lib/analytics';
 
 interface QuizModalProps {
   isOpen: boolean;
@@ -53,6 +54,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
+  const [quizError, setQuizError] = useState<string | null>(null);
   const [result, setResult] = useState<any>(null);
 
   if (!isOpen) return null;
@@ -72,6 +74,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   const handleSubmitQuiz = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setQuizError(null);
     setStep(5); // Show evaluating animation
 
     try {
@@ -89,13 +92,18 @@ export const QuizModal: React.FC<QuizModalProps> = ({
       });
 
       const resData = await response.json();
+      if (!response.ok) {
+        throw new Error(resData.error || 'Please verify your name and email address.');
+      }
+
+      trackEvent('quiz_completed', { goal: selectedGoal, diet: selectedDiet });
       setTimeout(() => {
         setResult(resData);
         setLoading(false);
         setStep(6); // Show final results
-      }, 1400);
-    } catch (err) {
-      console.error(err);
+      }, 900);
+    } catch (err: any) {
+      setQuizError(err?.message || 'Unable to submit quiz right now. Please try again.');
       setLoading(false);
       setStep(4);
     }
@@ -104,7 +112,12 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   const matchedProgram = PROGRAMS.find((p) => p.id === result?.recommendation?.programId) || PROGRAMS[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Personalized Nutrition Diagnostic Quiz"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
+    >
       <div className="relative w-full max-w-2xl bg-[#FFF8F0] rounded-3xl shadow-2xl border border-[#E3D3C1] overflow-hidden flex flex-col max-h-[92vh]">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#0D3B22] text-[#FFF8F0]">
@@ -352,6 +365,12 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                   />
                 </div>
               </div>
+
+              {quizError && (
+                <div role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">
+                  {quizError}
+                </div>
+              )}
 
               <div className="pt-4 flex items-center justify-between">
                 <button

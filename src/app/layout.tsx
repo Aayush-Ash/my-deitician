@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans, Dancing_Script } from 'next/font/google';
+import { AnalyticsAndConsent } from '@/components/AnalyticsAndConsent';
 import './globals.css';
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://nutritionbylovneet.vercel.app';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -25,9 +29,13 @@ const dancing = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: 'Nutrition by Lovneet — Science. Soul. Sustainable Wellness.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Nutrition by Lovneet — Science. Soul. Sustainable Wellness.',
+    template: '%s | Nutrition by Lovneet',
+  },
   description:
-    'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out. Personalized clinical programs by Nutritionist Lovneet Batra.',
+    'Science-backed clinical nutrition rooted in Indian wisdom. Personalized plans for Weight Loss, PCOS, Hormonal Health, Mothers & Kids by Nutritionist Lovneet Batra.',
   keywords: [
     'Nutrition by Lovneet',
     'Lovneet Batra',
@@ -35,23 +43,42 @@ export const metadata: Metadata = {
     'PCOS nutrition',
     'sustainable weight loss',
     'holistic nutrition',
+    'gut health dietitian',
   ],
+  alternates: {
+    canonical: '/',
+  },
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     title: 'Nutrition by Lovneet — Heal Your Relationship With Food',
     description:
-      'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out.',
-    url: 'https://nutritionbylovneet.com',
+      'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out. Book a 1:1 clinical consultation.',
+    url: '/',
     siteName: 'Nutrition by Lovneet',
     images: [
       {
         url: '/images/cropped/hero-lovneet.png',
         width: 606,
         height: 700,
-        alt: 'Nutritionist Lovneet Batra',
+        alt: 'Nutritionist Lovneet Batra in clinical lab coat with fresh greens',
       },
     ],
     locale: 'en_US',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nutrition by Lovneet — Heal Your Relationship With Food',
+    description:
+      'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out.',
+    images: ['/images/cropped/hero-lovneet.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -72,7 +99,14 @@ export default function RootLayout({
       className={`scroll-smooth ${cormorant.variable} ${jakarta.variable} ${dancing.variable}`}
     >
       <body className="antialiased min-h-screen flex flex-col bg-[#F7F4EC] text-[#2C3026] font-sans">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#233F16] focus:text-white focus:text-xs focus:font-semibold"
+        >
+          Skip to main content
+        </a>
         {children}
+        <AnalyticsAndConsent />
       </body>
     </html>
   );

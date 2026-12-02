@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, Sparkles, Check, ArrowRight, Loader2, Award, Calendar } from 'lucide-react';
 import { PROGRAMS } from '@/data/programs';
 import { BookingModal } from '@/components/BookingModal';
+import { trackEvent } from '@/lib/analytics';
 
 const GOALS = [
   { id: 'weight', title: 'Sustainable Weight Loss', desc: 'Shed stubborn fat without starving' },
@@ -74,11 +75,15 @@ export default function QuizPage() {
       });
 
       const resData = await response.json();
+      if (!response.ok) {
+        throw new Error(resData.error || 'Could not evaluate quiz');
+      }
+      trackEvent('quiz_completed', { goal: selectedGoal, diet: selectedDiet });
       setTimeout(() => {
         setResult(resData);
         setLoading(false);
         setStep(6);
-      }, 1200);
+      }, 900);
     } catch (err) {
       console.error(err);
       setLoading(false);

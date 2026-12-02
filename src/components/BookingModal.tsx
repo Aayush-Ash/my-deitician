@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, Calendar, Clock, Video, CheckCircle2, ShieldCheck, ArrowRight, MessageSquare, Download, CreditCard, Sparkles } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -43,6 +44,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [paymentGateway, setPaymentGateway] = useState<'stripe' | 'razorpay'>('stripe');
   const [whatsAppAlert, setWhatsAppAlert] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
   const [bookingResult, setBookingResult] = useState<any>(null);
 
   if (!isOpen) return null;
@@ -50,6 +52,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setBookingError(null);
 
     const chosenDay = AVAILABLE_DAYS[selectedDayIndex];
 
@@ -73,18 +76,28 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       });
 
       const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not confirm booking. Please check your details.');
+      }
+
+      trackEvent('book_consultation', { currency, gateway: paymentGateway });
       setTimeout(() => {
         setBookingResult(data);
         setIsSubmitting(false);
-      }, 900);
-    } catch (err) {
-      console.error(err);
+      }, 600);
+    } catch (err: any) {
+      setBookingError(err?.message || 'Unable to confirm booking right now. Please try again.');
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Virtual Dietitian Video Consultation Booking"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
+    >
       <div className="relative w-full max-w-2xl bg-[#FFF8F0] rounded-3xl shadow-2xl border border-[#E3D3C1] overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#0D3B22] text-[#FFF8F0]">
@@ -407,6 +420,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 />
                 <span>Send instant WhatsApp appointment confirmations &amp; pre-call reminders</span>
               </label>
+
+              {bookingError && (
+                <div role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">
+                  {bookingError}
+                </div>
+              )}
 
               {/* Submit CTA */}
               <div className="pt-2 flex items-center justify-between">

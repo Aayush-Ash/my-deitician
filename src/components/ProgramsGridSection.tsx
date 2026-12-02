@@ -83,7 +83,9 @@ export const ProgramsGridSection: React.FC<ProgramsGridSectionProps> = ({
                 >
                   <img
                     src={program.image}
-                    alt={program.title}
+                    alt={`${program.title} — ${program.categoryPill.toLowerCase()} nutrition program`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
@@ -122,7 +124,9 @@ export const ProgramsGridSection: React.FC<ProgramsGridSectionProps> = ({
           <div className="flex items-center gap-3 shrink-0">
             <img
               src="/images/cropped/avatars-3.png"
-              alt="25K+ women transformed"
+              alt="Portraits of three clients transformed through Nutrition by Lovneet programs"
+              loading="lazy"
+              decoding="async"
               className="h-9 w-auto object-contain"
             />
             <div className="text-[11px] leading-tight text-[#5E6459]">

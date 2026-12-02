@@ -43,7 +43,9 @@ export const BeginWithClaritySection: React.FC<BeginWithClaritySectionProps> = (
             <div className="w-full max-w-[274px] rounded-tl-[24px] rounded-tr-[72px] rounded-bl-[72px] rounded-br-[24px] overflow-hidden shadow-soft">
               <img
                 src="/images/cropped/writing-lovneet.png"
-                alt="Nutritionist writing personalized wellness plan"
+                alt="Nutritionist Lovneet Batra smiling while writing a personalized nutrition plan at a wooden desk"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block"
               />
             </div>

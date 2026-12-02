@@ -106,15 +106,23 @@ export interface FAQItem {
 
 export const FAQS: FAQItem[] = [
   {
-    question: 'How are consultations conducted?',
-    answer: 'All consultations happen 1-on-1 via video call directly with Nutritionist Lovneet Batra or her senior clinical team.',
+    question: 'How are 1-on-1 consultations conducted?',
+    answer: 'All consultations happen privately via HD video call (or phone) directly with Nutritionist Lovneet Batra or her senior clinical nutrition team from anywhere in the world.',
   },
   {
     question: 'Will I have to starve or give up Indian home-cooked meals?',
-    answer: 'Never. Our philosophy is nourishing your body without fear, pressure, or restriction—working with your real pantry and family meals.',
+    answer: 'Never. Our philosophy is nourishing your body without fear, pressure, or restriction—working with your real Indian pantry, family meals, and cultural food preferences.',
   },
   {
-    question: 'How does ongoing support work?',
-    answer: 'You receive personalized weekly meal guidance, habit adjustments, and compassionate accountability tailored to your routine.',
+    question: 'Do these plans work for PCOS, thyroid, and hormonal imbalances?',
+    answer: 'Yes. We review your recent bloodwork and hormonal markers to build targeted, anti-inflammatory meal timings, seed cycling protocols, and insulin-sensitizing whole-food plans.',
+  },
+  {
+    question: 'How does ongoing meal tracking and support work?',
+    answer: 'You receive weekly personalized meal adjustments, simple daily check-ins, and direct accountability from your nutritionist so your progress stays calm and consistent.',
+  },
+  {
+    question: 'Can I pause my program if I am travelling or unwell?',
+    answer: 'Yes. Programs include flexible pause options for vacations, family events, or travel so you never lose momentum or feel pressured.',
   },
 ];

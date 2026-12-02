@@ -24,7 +24,9 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
               <div className="col-span-6 rounded-2xl overflow-hidden bg-[#E5E0D3]">
                 <img
                   src="/images/cropped/comm-1.png"
-                  alt="Lovneet Batra community wellness event"
+                  alt="Lovneet Batra speaking at a Pinkathon and Prevention wellness community event"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -33,14 +35,18 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
                 <div className="rounded-2xl overflow-hidden bg-[#E5E0D3]">
                   <img
                     src="/images/cropped/comm-2.png"
-                    alt="Lovneet Batra seminar"
+                    alt="Lovneet Batra hosting an interactive nutrition seminar"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="rounded-2xl overflow-hidden bg-[#E5E0D3]">
                   <img
                     src="/images/cropped/comm-3.png"
-                    alt="Community health group"
+                    alt="Clients and families celebrating their health journey with Lovneet Batra"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -63,7 +69,9 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
 
               <img
                 src="/images/cropped/comm-botanical.png"
-                alt="Botanical nutrition illustration"
+                alt="Hand-drawn botanical herbs, citrus, and pomegranate line illustration"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block"
               />
             </div>
@@ -125,7 +133,9 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
                 <div className="w-full max-w-[270px] rounded-2xl overflow-hidden shadow-card">
                   <img
                     src="/images/cropped/story-lovneet.png"
-                    alt="Lovneet Batra Founder Story"
+                    alt="Clinical Nutritionist Lovneet Batra seated with fresh salads and green smoothies"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto block"
                   />
                 </div>
@@ -153,7 +163,9 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
               <div className="max-w-[340px] mx-auto rounded-2xl overflow-hidden shadow-soft">
                 <img
                   src="/images/cropped/book-drinks.png"
-                  alt="50 Desi Super Drinks Book by Lovneet Batra"
+                  alt="50 Desi Super Drinks book by Lovneet Batra photographed on textured linen"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block"
                 />
               </div>
@@ -192,7 +204,9 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
                   </div>
                   <img
                     src={item.avatar}
-                    alt={item.name}
+                    alt={`${item.name} — ${item.role}`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-24 h-32 rounded-xl object-cover shrink-0 border border-[#EAE4D7]"
                   />
                 </div>

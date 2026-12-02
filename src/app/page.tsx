@@ -10,6 +10,7 @@ import { ExpertiseSection } from '@/components/ExpertiseSection';
 import { FounderNoteSection } from '@/components/FounderNoteSection';
 import { CommunityAndStoriesSection } from '@/components/CommunityAndStoriesSection';
 import { WellnessKnowledgeSection } from '@/components/WellnessKnowledgeSection';
+import { FaqSection } from '@/components/FaqSection';
 import { BeginWithClaritySection } from '@/components/BeginWithClaritySection';
 import { Footer } from '@/components/Footer';
 import { BookingModal } from '@/components/BookingModal';
@@ -39,7 +40,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F4EC] text-[#2C3026] selection:bg-[#233F16] selection:text-[#F7F4EC]">
-      {/* 1. Header matching MainHeader.png */}
+      {/* 1. Header */}
       <Navbar
         onOpenBooking={() => handleOpenBooking()}
         onOpenQuiz={() => setQuizOpen(true)}
@@ -47,8 +48,8 @@ export default function HomePage() {
         onNavigateSection={handleNavigateSection}
       />
 
-      {/* 2. Hero + As Featured In Press Strip matching Main.png */}
-      <main className="flex-1">
+      {/* 2. Hero + Press Strip */}
+      <main id="main-content" className="flex-1">
         <HeroSection
           onBookConsultation={() => handleOpenBooking()}
           onExplorePrograms={() => handleNavigateSection('programs-grid')}
@@ -56,7 +57,7 @@ export default function HomePage() {
 
         <PressBar />
 
-        {/* 3. Personalized Wellness Programs + The Process + Trust Banner matching Html -> Body-1.png */}
+        {/* 3. Personalized Wellness Programs + The Process + Trust Banner */}
         <ProgramsGridSection
           onSelectProgram={(program) => setSelectedProgram(program)}
           onOpenQuiz={() => setQuizOpen(true)}
@@ -64,10 +65,10 @@ export default function HomePage() {
 
         <ProcessTrustSection onOpenBooking={() => handleOpenBooking()} />
 
-        {/* 4. Expertise Botanical Banner + Quote + 6 Pillars matching Html -> Body.png */}
+        {/* 4. Expertise Botanical Banner + Quote + 6 Pillars */}
         <ExpertiseSection />
 
-        {/* 5. A Note From Nutritionist Lovneet Batra + Community + Story/Book + Knowledge + Begin With Clarity matching Html -> Body-2.png */}
+        {/* 5. A Note From Nutritionist Lovneet Batra + Community + Story/Book */}
         <FounderNoteSection />
 
         <CommunityAndStoriesSection
@@ -75,15 +76,20 @@ export default function HomePage() {
           onOpenQuiz={() => setQuizOpen(true)}
         />
 
+        {/* 6. Wellness Knowledge Hub */}
         <WellnessKnowledgeSection />
 
+        {/* 7. FAQ Section */}
+        <FaqSection onOpenBooking={() => handleOpenBooking()} />
+
+        {/* 8. Begin With Clarity Pre-Footer CTA */}
         <BeginWithClaritySection
           onOpenBooking={() => handleOpenBooking()}
           onExplorePrograms={() => handleNavigateSection('programs-grid')}
         />
       </main>
 
-      {/* 6. Deep Forest Green Footer matching MainFooter.png */}
+      {/* 9. Deep Forest Green Footer */}
       <Footer
         onOpenBooking={() => handleOpenBooking()}
         onOpenQuiz={() => setQuizOpen(true)}

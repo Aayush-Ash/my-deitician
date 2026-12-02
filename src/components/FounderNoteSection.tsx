@@ -59,7 +59,9 @@ export const FounderNoteSection: React.FC = () => {
             <div className="relative w-full max-w-[460px]">
               <img
                 src="/images/cropped/note-lovneet.png"
-                alt="Nutritionist Lovneet Batra arched portrait"
+                alt="Arched portrait of Nutritionist Lovneet Batra with quote: Nutrition is not about perfection"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block"
               />
             </div>
