@@ -1,14 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { ChevronDown, ArrowRight, HelpCircle } from 'lucide-react';
 import { FAQS } from '@/data/testimonials';
 
-interface FaqSectionProps {
-  onOpenBooking: () => void;
-}
-
-export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenBooking }) => {
+export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -49,7 +46,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenBooking }) => {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full px-6 py-4.5 py-4 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16] focus-visible:ring-inset"
+                  className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16] focus-visible:ring-inset"
                 >
                   <span className="font-serif text-lg sm:text-xl text-[#2C3026] font-medium">
                     {item.question}
@@ -76,15 +73,14 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenBooking }) => {
         </div>
 
         <div className="mt-10 text-center">
-          <button
-            type="button"
-            onClick={onOpenBooking}
+          <Link
+            href="/enquire"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1F441E] text-white text-xs font-semibold hover:bg-[#163115] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16] focus-visible:ring-offset-2"
           >
             <HelpCircle className="w-3.5 h-3.5 text-[#A4BD8F]" aria-hidden="true" />
-            <span>Still have a question? Book a Discovery Call</span>
+            <span>Still have a question? Enquire Now</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

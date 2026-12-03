@@ -1,25 +1,15 @@
-'use client';
-
 import React from 'react';
+import Link from 'next/link';
 import { ArrowRight, Sprout } from 'lucide-react';
 import { TESTIMONIALS } from '@/data/testimonials';
 
-interface CommunityAndStoriesSectionProps {
-  onOpenBooking: () => void;
-  onOpenQuiz: () => void;
-}
-
-export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProps> = ({
-  onOpenBooking,
-  onOpenQuiz,
-}) => {
+export const CommunityAndStoriesSection: React.FC = () => {
   return (
     <section id="community-stories" className="w-full bg-[#F7F4EC] py-16">
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* 1. Community Mosaic + Botanical Real Change Card */}
         <div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* Left Photo Collage matching Html -> Body-2.png */}
             <div className="lg:col-span-6 grid grid-cols-12 gap-3.5">
               <div className="col-span-6 rounded-2xl overflow-hidden bg-[#E5E0D3]">
                 <img
@@ -53,10 +43,9 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
               </div>
             </div>
 
-            {/* Right Botanical "Real people. Real stories. Real change." Card */}
             <div className="lg:col-span-6 rounded-2xl bg-[#E1DFD2] border border-[#D8D4C5] overflow-hidden flex flex-col justify-between">
               <div className="p-8 sm:p-10 pb-5 space-y-4">
-                <Sprout className="w-4 h-4 text-[#616B47]" />
+                <Sprout className="w-4 h-4 text-[#616B47]" aria-hidden="true" />
                 <h3 className="font-serif text-3xl sm:text-4xl text-[#2C3026] leading-[1.1]">
                   Real people. <br />
                   <span className="italic">Real stories.</span> <br />
@@ -77,11 +66,10 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
             </div>
           </div>
 
-          {/* Bottom Quote & Signature Bar */}
           <div className="mt-4 bg-[#EAE7DC] border border-[#E0DCCD] rounded-xl px-6 py-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="md:col-span-6 flex items-center gap-3.5 md:border-r md:border-[#D4CFC0] md:pr-6">
               <span className="w-7 h-7 rounded-full bg-[#3A4D27] text-white flex items-center justify-center shrink-0">
-                <Sprout className="w-3.5 h-3.5" />
+                <Sprout className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
               <p className="text-[11px] text-[#5E6459] leading-relaxed">
                 My deepest purpose is to help you feel good in your body, calm in your mind and confident in your choices &ndash; every single day.
@@ -109,9 +97,7 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
             </p>
           </div>
 
-          {/* Two Large Sand Cards: Founder Story + Book */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Left Card: Founder Story */}
             <div className="lg:col-span-6 rounded-[28px] bg-[#F2EFE6] border border-[#E8E2D4] p-7 sm:p-10 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-[#7A8073] font-semibold">
@@ -123,9 +109,6 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
                 </h3>
                 <p className="text-xs text-[#5E6459] leading-relaxed">
                   Lovneet Batra&apos;s journey began with a simple belief&mdash;that real healing happens when nutrition is personalized, sustainable, and built on understanding, not restriction.
-                </p>
-                <p className="text-xs text-[#5E6459] leading-relaxed">
-                  From helping one person at a time to becoming a trusted name in holistic nutrition, her mission remains the same: to transform lives through science, empathy, and real food.
                 </p>
               </div>
 
@@ -139,17 +122,24 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
                     className="w-full h-auto block"
                   />
                 </div>
-                <div>
-                  <p className="font-serif text-xl text-[#2C3026]">Lovneet Batra</p>
-                  <p className="text-[9px] uppercase tracking-[0.16em] text-[#5E6459] font-bold">
-                    Clinical Nutritionist &amp; Founder
-                  </p>
-                  <p className="text-[10px] text-[#7A8073]">Nutrition by Lovneet</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-serif text-xl text-[#2C3026]">Lovneet Batra</p>
+                    <p className="text-[9px] uppercase tracking-[0.16em] text-[#5E6459] font-bold">
+                      Clinical Nutritionist &amp; Founder
+                    </p>
+                  </div>
+                  <Link
+                    href="/about"
+                    className="text-xs font-semibold text-[#233F16] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>Meet Care Team</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </div>
 
-            {/* Right Card: My Book (50 desi super drinks) */}
             <div className="lg:col-span-6 rounded-[28px] bg-[#F2EFE6] border border-[#E8E2D4] p-7 sm:p-10 flex flex-col justify-between space-y-6">
               <div className="space-y-1 text-center">
                 <p className="text-[9px] uppercase tracking-[0.2em] text-[#7A8073] font-semibold">
@@ -174,13 +164,13 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
                 <p className="text-xs text-[#5E6459] leading-relaxed">
                   A practical guide to building a healthy relationship with food, your body, and yourself.
                 </p>
-                <button
-                  onClick={onOpenQuiz}
+                <Link
+                  href="/learn#ebooks"
                   className="px-6 py-3 rounded-full bg-[#1F441E] text-white text-[11px] font-semibold hover:bg-[#163115] transition-colors inline-flex items-center gap-2"
                 >
-                  <span>Explore the Book</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                  <span>Explore 5 Free eBooks</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
@@ -221,18 +211,17 @@ export const CommunityAndStoriesSection: React.FC<CommunityAndStoriesSectionProp
             ))}
           </div>
 
-          {/* Full-width Dark Olive Endorsement Strip */}
           <div className="rounded-xl bg-[#243E1A] text-white px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-soft">
             <p className="font-serif text-base sm:text-lg text-[#F2EFE6]">
               Trusted by celebrities, professionals and families seeking sustainable wellness.
             </p>
-            <button
-              onClick={onOpenBooking}
+            <Link
+              href="/enquire"
               className="shrink-0 px-5 py-2.5 rounded-full bg-white text-[#233F16] text-[11px] font-semibold hover:bg-[#F7F4EC] transition-colors inline-flex items-center gap-1.5"
             >
               <span>Begin Your Wellness Journey</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

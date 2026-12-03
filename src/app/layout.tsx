@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans, Dancing_Script } from 'next/font/google';
+import { TopBar } from '@/components/TopBar';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { WhatsAppDock } from '@/components/WhatsAppDock';
 import { AnalyticsAndConsent } from '@/components/AnalyticsAndConsent';
 import './globals.css';
 
@@ -35,15 +39,15 @@ export const metadata: Metadata = {
     template: '%s | Nutrition by Lovneet',
   },
   description:
-    'Science-backed clinical nutrition rooted in Indian wisdom. Personalized plans for Weight Loss, PCOS, Hormonal Health, Mothers & Kids by Nutritionist Lovneet Batra.',
+    'Science-backed clinical nutrition rooted in Indian wisdom. Explore Care Programs, Care Finder, Health Hubs, Recipes, and 1:1 consultations.',
   keywords: [
     'Nutrition by Lovneet',
     'Lovneet Batra',
     'clinical nutritionist',
     'PCOS nutrition',
-    'sustainable weight loss',
-    'holistic nutrition',
+    'thyroid nutrition',
     'gut health dietitian',
+    'sustainable weight loss',
   ],
   alternates: {
     canonical: '/',
@@ -55,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Nutrition by Lovneet — Heal Your Relationship With Food',
     description:
-      'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out. Book a 1:1 clinical consultation.',
+      'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out.',
     url: '/',
     siteName: 'Nutrition by Lovneet',
     images: [
@@ -63,7 +67,7 @@ export const metadata: Metadata = {
         url: '/images/cropped/hero-lovneet.png',
         width: 606,
         height: 700,
-        alt: 'Nutritionist Lovneet Batra in clinical lab coat with fresh greens',
+        alt: 'Clinical Nutritionist Lovneet Batra in white lab coat with fresh greens',
       },
     ],
     locale: 'en_US',
@@ -98,14 +102,22 @@ export default function RootLayout({
       lang="en"
       className={`scroll-smooth ${cormorant.variable} ${jakarta.variable} ${dancing.variable}`}
     >
-      <body className="antialiased min-h-screen flex flex-col bg-[#F7F4EC] text-[#2C3026] font-sans">
+      <body className="antialiased min-h-screen flex flex-col bg-[#F7F4EC] text-[#2C3026] font-sans selection:bg-[#233F16] selection:text-[#F7F4EC]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#233F16] focus:text-white focus:text-xs focus:font-semibold"
         >
           Skip to main content
         </a>
-        {children}
+
+        {/* Global Shell: Top bar, Nav, Main content, Footer, WhatsApp dock */}
+        <TopBar />
+        <Navbar />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <WhatsAppDock />
         <AnalyticsAndConsent />
       </body>
     </html>

@@ -3,24 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Mail, Leaf, Check, Share2 } from 'lucide-react';
-import { Program, PROGRAMS } from '@/data/programs';
+import { PROGRAMS } from '@/data/programs';
+import { HEALTH_HUBS } from '@/data/healthHubs';
 import { trackEvent } from '@/lib/analytics';
 
-interface FooterProps {
-  onOpenBooking: () => void;
-  onOpenQuiz: () => void;
-  onOpenArchitecture: () => void;
-  onNavigateSection?: (sectionId: string) => void;
-  onSelectProgram?: (program: Program) => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({
-  onOpenBooking,
-  onOpenQuiz,
-  onOpenArchitecture,
-  onNavigateSection,
-  onSelectProgram,
-}) => {
+export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [shared, setShared] = useState(false);
@@ -56,18 +43,10 @@ export const Footer: React.FC<FooterProps> = ({
     }
   };
 
-  const scrollTo = (id: string) => {
-    if (onNavigateSection) {
-      onNavigateSection(id);
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <footer className="w-full bg-[#233F16] text-[#F2EFE6] pt-16 pb-10">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Top 5-Column Grid */}
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Top 5-Column Grid covering all architecture hubs */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#375528]">
           {/* Col 1: Brand Emblem & Credo */}
           <div className="lg:col-span-4 lg:pr-8 lg:border-r lg:border-[#375528] space-y-5">
@@ -90,148 +69,93 @@ export const Footer: React.FC<FooterProps> = ({
               <span className="text-[#A4BD8F]">real-life healing.</span>
             </p>
 
-            <div className="flex items-center gap-2 text-[#8BA179]" aria-hidden="true">
-              <Leaf className="w-3.5 h-3.5" />
-              <Leaf className="w-3.5 h-3.5 rotate-45" />
-            </div>
-
             <p className="text-[11px] text-[#B8C7A8] leading-relaxed">
               Nourish your body without <br />
               fear, pressure or restriction.
             </p>
           </div>
 
-          {/* Col 2: EXPLORE */}
-          <nav aria-label="Footer explore links" className="lg:col-span-2 space-y-4">
+          {/* Col 2: CARE PROGRAMS */}
+          <nav aria-label="Care programs links" className="lg:col-span-2 space-y-4">
+            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
+              Care Programs
+            </h4>
+            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
+            <ul className="space-y-2 text-xs text-[#D5DEC9]">
+              <li>
+                <Link href="/programs" className="hover:text-white transition-colors font-semibold">
+                  All Programs
+                </Link>
+              </li>
+              {PROGRAMS.map((prog) => (
+                <li key={prog.slug}>
+                  <Link
+                    href={`/programs/${prog.slug}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {prog.shortLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Col 3: HEALTH HUBS */}
+          <nav aria-label="Health hubs links" className="lg:col-span-2 space-y-4">
+            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
+              Health Hubs
+            </h4>
+            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
+            <ul className="space-y-2 text-xs text-[#D5DEC9]">
+              {HEALTH_HUBS.map((hub) => (
+                <li key={hub.slug}>
+                  <Link
+                    href={`/health-hubs/${hub.slug}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {hub.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Col 4: EXPLORE */}
+          <nav aria-label="Explore links" className="lg:col-span-1 space-y-4">
             <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
               Explore
             </h4>
             <div className="w-5 h-[1px] bg-[#4E6B3D]" />
-            <ul className="space-y-2.5 text-xs text-[#D5DEC9]">
+            <ul className="space-y-2 text-xs text-[#D5DEC9]">
               <li>
-                <button type="button" onClick={() => scrollTo('hero')} className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-white transition-colors">
                   Home
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => scrollTo('founder-note')} className="hover:text-white transition-colors">
-                  About
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => scrollTo('programs-grid')} className="hover:text-white transition-colors">
-                  Programs
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => scrollTo('community-stories')} className="hover:text-white transition-colors">
-                  Success Stories
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => scrollTo('faq')} className="hover:text-white transition-colors">
-                  FAQ
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={onOpenBooking} className="hover:text-white transition-colors">
-                  Consultation
-                </button>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Col 3: PROGRAMS */}
-          <nav aria-label="Footer program links" className="lg:col-span-2 space-y-4">
-            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
-              Programs
-            </h4>
-            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
-            <ul className="space-y-2.5 text-xs text-[#D5DEC9] text-left">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[0]) : scrollTo('programs-grid')}
-                  className="text-left hover:text-white transition-colors"
-                >
-                  PCOS &amp; Hormonal Health
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[3]) : scrollTo('programs-grid')}
-                  className="text-left hover:text-white transition-colors"
-                >
-                  Weight Wellness
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[5]) : scrollTo('programs-grid')}
-                  className="text-left hover:text-white transition-colors"
-                >
-                  Gut Health
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[1]) : scrollTo('programs-grid')}
-                  className="text-left hover:text-white transition-colors"
-                >
-                  Mother &amp; Child Nutrition
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectProgram ? onSelectProgram(PROGRAMS[4]) : scrollTo('programs-grid')}
-                  className="text-left hover:text-white transition-colors"
-                >
-                  Skin, Hair &amp; Anti-Aging
-                </button>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Col 4: RESOURCES */}
-          <nav aria-label="Footer resource links" className="lg:col-span-1 space-y-4">
-            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
-              Resources
-            </h4>
-            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
-            <ul className="space-y-2.5 text-xs text-[#D5DEC9]">
-              <li>
-                <button type="button" onClick={() => scrollTo('wellness-knowledge')} className="hover:text-white transition-colors">
-                  Blog
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => scrollTo('wellness-knowledge')} className="hover:text-white transition-colors">
-                  Recipes
-                </button>
-              </li>
-              <li>
-                <Link href="/quiz" className="hover:text-white transition-colors">
-                  Health Quiz
                 </Link>
               </li>
               <li>
-                <button type="button" onClick={() => scrollTo('community-stories')} className="hover:text-white transition-colors">
-                  Media Features
-                </button>
+                <Link href="/care-finder" className="hover:text-white transition-colors">
+                  Care Finder
+                </Link>
               </li>
               <li>
-                <button type="button" onClick={onOpenQuiz} className="hover:text-white transition-colors">
-                  Books
-                </button>
+                <Link href="/recipes" className="hover:text-white transition-colors">
+                  Recipes
+                </Link>
+              </li>
+              <li>
+                <Link href="/learn" className="hover:text-white transition-colors">
+                  Learn &amp; eBooks
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About
+                </Link>
               </li>
             </ul>
           </nav>
 
-          {/* Col 5: Begin with clarity CTA */}
+          {/* Col 5: ENQUIRE (Conversion Hub) */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="font-serif text-2xl text-[#FAF7F0] font-normal">
               Begin with <span className="italic text-[#A4BD8F]">clarity</span>
@@ -239,20 +163,17 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="w-6 h-[1px] bg-[#4E6B3D]" />
 
             <p className="text-xs text-[#C5D2B7] leading-relaxed">
-              Book a personalized consultation and take the first calm step toward sustainable wellness.
+              Ready for personalized guidance? Every path leads to a calm 1:1 conversation with our care team.
             </p>
 
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent('book_consultation', { source: 'footer_cta' });
-                onOpenBooking();
-              }}
+            <Link
+              href="/enquire"
+              onClick={() => trackEvent('book_consultation', { source: 'footer_cta' })}
               className="w-full py-3.5 px-6 rounded-full bg-[#F2EFE6] text-[#233F16] text-xs font-semibold hover:bg-white transition-all shadow-sm inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <span>Book Consultation</span>
+              <span>Enquire Now</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
+            </Link>
 
             <div className="pt-3 border-t border-[#375528] flex items-center gap-2 text-xs text-[#D5DEC9]">
               <Mail className="w-3.5 h-3.5 text-[#A4BD8F]" aria-hidden="true" />
@@ -266,9 +187,8 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Middle Row: Share & Socials, Newsletter Pill & Legal Links */}
+        {/* Middle Row: Share, Newsletter Pill & Utility Links */}
         <div className="py-8 border-b border-[#375528] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Social & Share Links */}
           <div className="lg:col-span-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-[10px] uppercase tracking-[0.18em] text-[#C5D2B7]">
             <button
               type="button"
@@ -279,17 +199,17 @@ export const Footer: React.FC<FooterProps> = ({
               <span>{shared ? 'Link Copied' : 'Share Site'}</span>
             </button>
             <span className="text-[#5C734B]">&bull;</span>
-            <button type="button" onClick={() => scrollTo('wellness-knowledge')} className="hover:text-white transition-colors">
-              Reels
-            </button>
+            <Link href="/learn" className="hover:text-white transition-colors">
+              Journal
+            </Link>
             <span className="text-[#5C734B]">&bull;</span>
-            <button type="button" onClick={() => scrollTo('wellness-knowledge')} className="hover:text-white transition-colors">
-              Podcast
-            </button>
+            <Link href="/learn#ebooks" className="hover:text-white transition-colors">
+              5 Free eBooks
+            </Link>
             <span className="text-[#5C734B]">&bull;</span>
-            <button type="button" onClick={onOpenArchitecture} className="hover:text-white transition-colors">
-              Blueprint
-            </button>
+            <Link href="/about#faq" className="hover:text-white transition-colors">
+              FAQ
+            </Link>
           </div>
 
           {/* Newsletter Pill */}
@@ -330,10 +250,10 @@ export const Footer: React.FC<FooterProps> = ({
             )}
           </div>
 
-          {/* Legal Links */}
+          {/* Utility & Legal Links */}
           <div className="lg:col-span-4 flex flex-wrap items-center justify-center lg:justify-end gap-3 text-[10px] uppercase tracking-[0.18em] text-[#C5D2B7]">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
-              Privacy Policy
+              Privacy
             </Link>
             <span className="text-[#5C734B]">&bull;</span>
             <Link href="/terms" className="hover:text-white transition-colors">
@@ -342,6 +262,10 @@ export const Footer: React.FC<FooterProps> = ({
             <span className="text-[#5C734B]">&bull;</span>
             <Link href="/disclaimer" className="hover:text-white transition-colors">
               Disclaimer
+            </Link>
+            <span className="text-[#5C734B]">&bull;</span>
+            <Link href="/offline" className="hover:text-white transition-colors">
+              Offline
             </Link>
           </div>
         </div>
