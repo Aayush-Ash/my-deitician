@@ -2,278 +2,229 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Mail, Leaf, Check, Share2 } from 'lucide-react';
-import { PROGRAMS } from '@/data/programs';
-import { HEALTH_HUBS } from '@/data/healthHubs';
+import { Plus, Minus, CheckCircle2 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
+
+const FOOTER_GROUPS: {
+  title: string;
+  links: { label: string; href: string; external?: boolean }[];
+}[] = [
+  {
+    title: 'Care',
+    links: [
+      { label: 'Care programs', href: '/programs' },
+      { label: 'Weight & Metabolic Health', href: '/programs/weight-metabolic' },
+      { label: 'Hormonal Health', href: '/programs/hormonal' },
+      { label: 'Mothers & Mothers-to-be', href: '/programs/mothers' },
+      { label: 'Gut & Holistic Health', href: '/programs/gut-holistic' },
+      { label: 'Care Finder', href: '/care-finder' },
+    ],
+  },
+  {
+    title: 'Learn',
+    links: [
+      { label: 'Journal articles', href: '/learn' },
+      { label: 'Recipes', href: '/recipes' },
+      { label: 'PCOS & Hormones Hub', href: '/health-hubs/pcos-hormones' },
+      { label: 'Thyroid Care Hub', href: '/health-hubs/thyroid' },
+      { label: 'Gut Health Hub', href: '/health-hubs/gut-health' },
+    ],
+  },
+  {
+    title: 'Practice',
+    links: [
+      { label: 'About Lovneet', href: '/about' },
+      { label: 'Request a consultation', href: '/enquire' },
+      { label: 'Privacy policy', href: '/privacy-policy' },
+      { label: 'Terms of use', href: '/terms' },
+      { label: 'Medical disclaimer', href: '/disclaimer' },
+    ],
+  },
+  {
+    title: 'Connect',
+    links: [
+      {
+        label: 'WhatsApp care team',
+        href: 'https://wa.me/919811000000?text=Hello%20Nutrition%20by%20Lovneet',
+        external: true,
+      },
+      {
+        label: 'lb@nutritionbylovneet.com',
+        href: 'mailto:lb@nutritionbylovneet.com',
+        external: true,
+      },
+      { label: 'Instagram', href: 'https://instagram.com', external: true },
+      { label: 'YouTube', href: 'https://youtube.com', external: true },
+    ],
+  },
+];
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
-  const [shared, setShared] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>('Care');
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email.trim()) return;
     trackEvent('newsletter_subscribe', { location: 'footer' });
     setSubscribed(true);
     setEmail('');
   };
 
-  const handleShareSite = async () => {
-    trackEvent('social_share', { location: 'footer' });
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Nutrition by Lovneet',
-          text: 'Personalized clinical nutrition rooted in science and Indian wisdom.',
-          url: window.location.href,
-        });
-        return;
-      } catch {
-        // Fallback to copy
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setShared(true);
-      setTimeout(() => setShared(false), 2500);
-    } catch {
-      // Ignore clipboard failure
-    }
-  };
-
   return (
-    <footer className="w-full bg-[#233F16] text-[#F2EFE6] pt-16 pb-10">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/* Top 5-Column Grid covering all architecture hubs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#375528]">
-          {/* Col 1: Brand Emblem & Credo */}
-          <div className="lg:col-span-4 lg:pr-8 lg:border-r lg:border-[#375528] space-y-5">
-            <div className="w-9 h-9 rounded-full border border-[#8BA179]/60 flex items-center justify-center text-[#B8C7A8]">
-              <Leaf className="w-4 h-4" aria-hidden="true" />
-            </div>
-
-            <div>
-              <span className="block text-[9px] uppercase tracking-[0.28em] text-[#B8C7A8] font-semibold">
-                Nutrition By
+    <footer className="bg-[#1C3358] text-[#FAF8F3] border-t border-white/10">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Brand + Monthly Note */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="w-9 h-9 rounded-full bg-[#197A6B] text-white font-serif text-sm font-medium inline-flex items-center justify-center border border-[#C6A24A]/60">
+                LB
               </span>
-              <span className="block font-serif text-3xl tracking-[0.18em] text-[#FAF7F0] mt-1">
-                LOVNEET
+              <span className="font-serif text-2xl font-light text-white tracking-tight">
+                Nutrition by <span className="italic">Lovneet</span>
               </span>
-              <div className="w-10 h-[1px] bg-[#6E7855] mt-3" />
-            </div>
+            </Link>
 
-            <p className="text-xs sm:text-sm text-[#D5DEC9] leading-relaxed max-w-xs">
-              Personalized nutrition rooted in science, empathy and{' '}
-              <span className="text-[#A4BD8F]">real-life healing.</span>
+            <p className="text-sm text-[#FAF8F3]/75 font-light leading-relaxed max-w-sm">
+              Clinical nutrition, personally led. Grounded in medical science and
+              built around real Indian kitchens for clients in India and worldwide.
             </p>
 
-            <p className="text-[11px] text-[#B8C7A8] leading-relaxed">
-              Nourish your body without <br />
-              fear, pressure or restriction.
-            </p>
-          </div>
+            <div className="pt-2">
+              <p className="text-xs uppercase tracking-[0.22em] text-[#C6A24A] mb-2.5">
+                One note a month. Nothing daily.
+              </p>
 
-          {/* Col 2: CARE PROGRAMS */}
-          <nav aria-label="Care programs links" className="lg:col-span-2 space-y-4">
-            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
-              Care Programs
-            </h4>
-            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
-            <ul className="space-y-2 text-xs text-[#D5DEC9]">
-              <li>
-                <Link href="/programs" className="hover:text-white transition-colors font-semibold">
-                  All Programs
-                </Link>
-              </li>
-              {PROGRAMS.map((prog) => (
-                <li key={prog.slug}>
-                  <Link
-                    href={`/programs/${prog.slug}`}
-                    className="hover:text-white transition-colors"
-                  >
-                    {prog.shortLabel}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Col 3: HEALTH HUBS */}
-          <nav aria-label="Health hubs links" className="lg:col-span-2 space-y-4">
-            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
-              Health Hubs
-            </h4>
-            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
-            <ul className="space-y-2 text-xs text-[#D5DEC9]">
-              {HEALTH_HUBS.map((hub) => (
-                <li key={hub.slug}>
-                  <Link
-                    href={`/health-hubs/${hub.slug}`}
-                    className="hover:text-white transition-colors"
-                  >
-                    {hub.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Col 4: EXPLORE */}
-          <nav aria-label="Explore links" className="lg:col-span-1 space-y-4">
-            <h4 className="text-[10px] uppercase tracking-[0.2em] text-[#A4BD8F] font-semibold">
-              Explore
-            </h4>
-            <div className="w-5 h-[1px] bg-[#4E6B3D]" />
-            <ul className="space-y-2 text-xs text-[#D5DEC9]">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/care-finder" className="hover:text-white transition-colors">
-                  Care Finder
-                </Link>
-              </li>
-              <li>
-                <Link href="/recipes" className="hover:text-white transition-colors">
-                  Recipes
-                </Link>
-              </li>
-              <li>
-                <Link href="/learn" className="hover:text-white transition-colors">
-                  Learn &amp; eBooks
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Col 5: ENQUIRE (Conversion Hub) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="font-serif text-2xl text-[#FAF7F0] font-normal">
-              Begin with <span className="italic text-[#A4BD8F]">clarity</span>
-            </h4>
-            <div className="w-6 h-[1px] bg-[#4E6B3D]" />
-
-            <p className="text-xs text-[#C5D2B7] leading-relaxed">
-              Ready for personalized guidance? Every path leads to a calm 1:1 conversation with our care team.
-            </p>
-
-            <Link
-              href="/enquire"
-              onClick={() => trackEvent('book_consultation', { source: 'footer_cta' })}
-              className="w-full py-3.5 px-6 rounded-full bg-[#F2EFE6] text-[#233F16] text-xs font-semibold hover:bg-white transition-all shadow-sm inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <span>Enquire Now</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
-
-            <div className="pt-3 border-t border-[#375528] flex items-center gap-2 text-xs text-[#D5DEC9]">
-              <Mail className="w-3.5 h-3.5 text-[#A4BD8F]" aria-hidden="true" />
-              <a
-                href="mailto:hello@nutritionbylovneet.com"
-                className="hover:text-white hover:underline"
-              >
-                hello@nutritionbylovneet.com
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Middle Row: Share, Newsletter Pill & Utility Links */}
-        <div className="py-8 border-b border-[#375528] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-[10px] uppercase tracking-[0.18em] text-[#C5D2B7]">
-            <button
-              type="button"
-              onClick={handleShareSite}
-              className="inline-flex items-center gap-1 hover:text-white transition-colors"
-            >
-              <Share2 className="w-3 h-3" aria-hidden="true" />
-              <span>{shared ? 'Link Copied' : 'Share Site'}</span>
-            </button>
-            <span className="text-[#5C734B]">&bull;</span>
-            <Link href="/learn" className="hover:text-white transition-colors">
-              Journal
-            </Link>
-            <span className="text-[#5C734B]">&bull;</span>
-            <Link href="/learn#ebooks" className="hover:text-white transition-colors">
-              5 Free eBooks
-            </Link>
-            <span className="text-[#5C734B]">&bull;</span>
-            <Link href="/about#faq" className="hover:text-white transition-colors">
-              FAQ
-            </Link>
-          </div>
-
-          {/* Newsletter Pill */}
-          <div className="lg:col-span-4 lg:border-x lg:border-[#375528] lg:px-6 text-center space-y-3">
-            <label htmlFor="footer-newsletter-email" className="block text-[11px] text-[#C5D2B7] leading-snug">
-              Stay nourished with wellness notes <br />
-              and practical guidance.
-            </label>
-            {subscribed ? (
-              <div
-                role="status"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#314B22] text-xs text-[#DCE5D2]"
-              >
-                <Check className="w-3.5 h-3.5" aria-hidden="true" /> Thank you for subscribing!
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                className="flex items-center bg-[#1D3513] border border-[#456235] rounded-full p-1 max-w-xs mx-auto"
-              >
-                <input
-                  id="footer-newsletter-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="flex-1 bg-transparent px-3.5 py-1.5 text-xs text-white placeholder:text-[#98AF86] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe to newsletter"
-                  className="w-8 h-8 rounded-full bg-[#616B47] hover:bg-[#7C875F] text-white flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              {subscribed ? (
+                <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#197A6B]/30 border border-[#DCEBE4]/30 text-sm text-[#DCEBE4]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>You&apos;re on Lovneet&apos;s monthly list.</span>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex flex-col sm:flex-row gap-2 max-w-sm"
                 >
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </form>
-            )}
+                  <label htmlFor="footer-email" className="sr-only">
+                    Email address for monthly note
+                  </label>
+                  <input
+                    id="footer-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Your email address"
+                    className="flex-1 rounded-full bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#C6A24A]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors shrink-0"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
 
-          {/* Utility & Legal Links */}
-          <div className="lg:col-span-4 flex flex-wrap items-center justify-center lg:justify-end gap-3 text-[10px] uppercase tracking-[0.18em] text-[#C5D2B7]">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
-              Privacy
-            </Link>
-            <span className="text-[#5C734B]">&bull;</span>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms
-            </Link>
-            <span className="text-[#5C734B]">&bull;</span>
-            <Link href="/disclaimer" className="hover:text-white transition-colors">
-              Disclaimer
-            </Link>
-            <span className="text-[#5C734B]">&bull;</span>
-            <Link href="/offline" className="hover:text-white transition-colors">
-              Offline
-            </Link>
+          {/* Desktop 4 Columns */}
+          <div className="hidden md:grid md:col-span-8 md:grid-cols-4 gap-8">
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h2 className="text-[11px] uppercase tracking-[0.24em] text-[#C6A24A] font-medium mb-4">
+                  {group.title}
+                </h2>
+                <ul className="space-y-2.5">
+                  {group.links.map((item) => (
+                    <li key={item.label}>
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-[#FAF8F3]/80 hover:text-white transition-colors font-light"
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="text-sm text-[#FAF8F3]/80 hover:text-white transition-colors font-light"
+                        >
+                          {item.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Mobile Accordion Columns */}
+          <div className="md:hidden divide-y divide-white/10 border-y border-white/10">
+            {FOOTER_GROUPS.map((group) => {
+              const isOpen = openGroup === group.title;
+              return (
+                <div key={group.title} className="py-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenGroup(isOpen ? null : group.title)
+                    }
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between py-1 text-left"
+                  >
+                    <span className="text-xs uppercase tracking-[0.24em] text-[#C6A24A] font-medium">
+                      {group.title}
+                    </span>
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-white/70" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-white/70" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <ul className="pt-2.5 pb-1 space-y-2">
+                      {group.links.map((item) => (
+                        <li key={item.label}>
+                          {item.external ? (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block py-1 text-sm text-[#FAF8F3]/80"
+                            >
+                              {item.label}
+                            </a>
+                          ) : (
+                            <Link
+                              href={item.href}
+                              className="block py-1 text-sm text-[#FAF8F3]/80"
+                            >
+                              {item.label}
+                            </Link>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-7 text-center">
-          <p className="text-[10px] uppercase tracking-[0.22em] text-[#A4BD8F]">
-            &copy; {new Date().getFullYear()} Nutrition by Lovneet. All Rights Reserved.
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FAF8F3]/60 font-light">
+          <p>
+            © {new Date().getFullYear()} Nutrition by Lovneet. Personal clinical
+            nutrition, not an automated substitute for medical care.
+          </p>
+          <p className="font-script text-xl text-[#C6A24A] leading-none">
+            Lovneet Batra
           </p>
         </div>
       </div>

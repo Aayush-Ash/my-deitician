@@ -2,255 +2,302 @@ export interface HealthHub {
   slug: string;
   title: string;
   eyebrow: string;
-  summary: string;
+  headline: string;
   heroDescription: string;
-  symptoms: string[];
-  nutritionPillars: {
-    title: string;
-    detail: string;
-  }[];
-  recommendedFoods: string[];
-  relatedProgramSlug: string;
-  seoTitle: string;
-  seoDescription: string;
+  topics: string[];
+  startHereSlugs: string[];
   faqs: {
     q: string;
     a: string;
   }[];
+  recipeSlugs: string[];
+  relatedProgramSlug: string;
+  programBannerTitle: string;
+  programBannerSubtitle: string;
+  seoTitle: string;
+  seoDescription: string;
 }
 
 export const HEALTH_HUBS: HealthHub[] = [
   {
     slug: 'pcos-hormones',
-    title: 'PCOS & Hormones',
-    eyebrow: 'Endocrine & Cycle Health Hub',
-    summary: 'Root-cause nutritional guidance for insulin resistance, irregular cycles, and androgen balance.',
+    title: 'PCOS & hormones',
+    eyebrow: 'PCOS AND HORMONAL HEALTH',
+    headline: 'PCOS and hormonal health, explained clearly.',
     heroDescription:
-      'PCOS is a metabolic and endocrine pattern—not just an ovarian condition. By stabilizing post-meal blood glucose, lowering cortisol, and nourishing liver detoxification pathways, cycles and energy restore naturally.',
-    symptoms: [
-      'Irregular or delayed menstrual cycles',
-      'Afternoon energy crashes and stubborn midsection weight',
-      'Hormonal jawline acne or excess facial hair',
-      'Cravings for sweets shortly after meals',
+      'Practical, science-backed reading on insulin signaling, irregular cycles, mood shifts, and Indian meals that calm symptoms without extreme restriction.',
+    topics: ['PCOS', 'Insulin balance', 'Cycle & fertility', 'Hormone recipes'],
+    startHereSlugs: [
+      'pcos-diet-normal-indian-day',
+      'what-pcos-actually-is',
+      'insulin-link-pcos-plans-miss',
     ],
-    nutritionPillars: [
-      {
-        title: 'Glycemic Pairing Over Restriction',
-        detail: 'Pair complex Indian grains like jowar, bajra, and hand-pounded rice with fiber and clean protein to blunt insulin spikes.',
-      },
-      {
-        title: 'Traditional Seed Cycling',
-        detail: 'Rotate soaked flax, pumpkin, sesame, and sunflower seeds across follicular and luteal phases for gentle hormone support.',
-      },
-      {
-        title: 'Anti-Inflammatory Spices',
-        detail: 'Use cinnamon, fenugreek (methi), turmeric, and spearmint infusions to naturally assist insulin sensitivity.',
-      },
-    ],
-    recommendedFoods: ['Spearmint Tea', 'Soaked Fenugreek Seeds', 'Ragi & Jowar', 'Amla', 'Pumpkin Seeds', 'Moong Dal'],
-    relatedProgramSlug: 'hormonal',
-    seoTitle: 'PCOS & Hormonal Health Nutrition Guide',
-    seoDescription:
-      'Evidence-based PCOS and hormone balancing nutrition guide by Lovneet Batra: insulin sensitivity, seed cycling, and real Indian whole foods.',
     faqs: [
       {
-        q: 'Can PCOS be managed without birth control pills?',
-        a: 'Targeted nutrition, sleep hygiene, and resistance movement address underlying insulin and inflammatory drivers naturally alongside your doctor’s guidance.',
+        q: 'Do I have to quit rice, dairy, and gluten completely for PCOS?',
+        a: 'Not by default. Most women respond far better to food sequencing, fiber-protein pairings, and calming post-meal blood glucose than aggressive blanket bans.',
+      },
+      {
+        q: 'Why do I crave sweets right after lunch with PCOS?',
+        a: 'When lunch lacks sufficient protein or soluble fiber, blood insulin spikes and drops quickly—triggering a biological search for fast sugar.',
+      },
+      {
+        q: 'How does seed cycling actually support menstrual regularity?',
+        a: 'Soaked flax, pumpkin, sesame, and sunflower seeds supply lignans, zinc, vitamin E, and omega fatty acids that gently aid estrogen clearance and progesterone balance.',
+      },
+      {
+        q: 'Can clinical nutrition help alongside prescribed medication or IVF prep?',
+        a: 'Yes. Targeted nutrition works alongside your gynecologist or endocrinologist to improve ovulatory markers and insulin sensitivity.',
       },
     ],
+    recipeSlugs: [
+      'rajma-tikki',
+      'quinoa-herb-clinical-bowl',
+      'amla-ginger-tulsi-elixir',
+      'roasted-makhana-mint-trail',
+    ],
+    relatedProgramSlug: 'hormonal',
+    programBannerTitle: 'Want help applying this to your cycles and labs?',
+    programBannerSubtitle:
+      'Explore the Hormonal Health program for 1:1 clinical care built around Indian food.',
+    seoTitle: 'PCOS and Hormonal Health Hub | Nutrition by Lovneet',
+    seoDescription:
+      'Clear clinical nutrition guides, FAQs, and everyday Indian recipes for PCOS, insulin resistance, and hormonal balance.',
   },
   {
     slug: 'thyroid',
-    title: 'Thyroid Health',
-    eyebrow: 'Metabolism & Thyroid Hub',
-    summary: 'Support T4-to-T3 conversion, steady metabolism, and relief from hypothyroidism fatigue.',
+    title: 'Thyroid care',
+    eyebrow: 'THYROID & METABOLIC ENERGY',
+    headline: 'Thyroid care, built for steady daytime energy.',
     heroDescription:
-      'Optimal thyroid function relies on key micronutrients—selenium, zinc, iodine, iron, and tyrosine—paired with calm adrenal rhythm and gut absorption.',
-    symptoms: [
-      'Persistent morning fatigue despite 8 hours of sleep',
-      'Unexplained weight gain or sluggish digestion',
-      'Hair thinning, dry skin, and cold sensitivity',
-      'Brain fog and low afternoon motivation',
+      'Clear answers on T4-to-T3 conversion, morning medication timing, selenium & zinc nourishment, and managing weight sluggishness gently.',
+    topics: ['Hypothyroidism', 'Hashimoto’s', 'Morning routine', 'Energy'],
+    startHereSlugs: [
+      'indian-superfoods-for-thyroid-and-energy',
+      'why-counting-calories-fails-hormonal-imbalance',
+      'gentle-gut-microbiome-protocol-bloating',
     ],
-    nutritionPillars: [
-      {
-        title: 'Cofactor Micronutrients',
-        detail: 'Include selenium-rich Brazil nuts, pumpkin seeds, and sprouted lentils to assist T4-to-T3 hormone conversion.',
-      },
-      {
-        title: 'Smart Preparation of Crucifers',
-        detail: 'Lightly steam or cook cruciferous vegetables with warming spices rather than avoiding nutrient-dense greens altogether.',
-      },
-      {
-        title: 'Medication Spacing',
-        detail: 'Maintain a calm 45–60 minute buffer between morning thyroid medication, caffeine, and calcium-rich foods.',
-      },
-    ],
-    recommendedFoods: ['Brazil Nuts (1–2/day)', 'Cooked Palak & Methi', 'Coconut Oil', 'Moong Sprouts', 'Coriander Seed Water'],
-    relatedProgramSlug: 'hormonal',
-    seoTitle: 'Thyroid & Hypothyroidism Nutrition Hub',
-    seoDescription:
-      'Practical clinical nutrition strategies for hypothyroidism, Hashimoto’s fatigue, and thyroid hormone conversion.',
     faqs: [
       {
-        q: 'Should I eliminate gluten completely for thyroid health?',
-        a: 'We assess autoimmune markers and digestive response individually before removing entire food groups.',
+        q: 'How long should I wait after my morning thyroid tablet to drink tea or breakfast?',
+        a: 'Ideally 45 to 60 minutes with plain water only—tea, coffee, calcium, or iron supplements taken too soon reduce medication absorption.',
+      },
+      {
+        q: 'Do I need to avoid cooked broccoli, cauliflower, or cabbage?',
+        a: 'No. Thorough cooking breaks down goitrogenic compounds cleanly while keeping cruciferous fiber and sulforaphane intact.',
+      },
+      {
+        q: 'Why does fatigue persist even when my TSH looks normal?',
+        a: 'Suboptimal ferritin, low vitamin D or B12, sluggish T4-to-T3 conversion, and chronic calorie under-eating often explain lingering tiredness.',
+      },
+      {
+        q: 'Which kitchen staples support natural thyroid conversion?',
+        a: 'Soaked coriander seeds, Brazil nuts or pumpkin seeds for selenium & zinc, and small amounts of traditional cow ghee help steady endocrine function.',
       },
     ],
+    recipeSlugs: [
+      'golden-turmeric-moong-khichdi',
+      'amla-ginger-tulsi-elixir',
+      'sourdough-avocado-egg-toast',
+      'rajma-tikki',
+    ],
+    relatedProgramSlug: 'hormonal',
+    programBannerTitle: 'Tired of sluggish mornings despite normal TSH?',
+    programBannerSubtitle:
+      'Work 1:1 with Lovneet’s team on our Hormonal Health program tailored to thyroid function.',
+    seoTitle: 'Thyroid Nutrition Hub | Hypothyroidism & Hashimoto’s Care',
+    seoDescription:
+      'Practical nutrition strategies for thyroid health, T3 conversion, medication spacing, and steady daily energy.',
   },
   {
     slug: 'gut-health',
-    title: 'Gut Health',
-    eyebrow: 'Microbiome & Digestion Hub',
-    summary: 'Eliminate bloating, acid reflux, and sluggish digestion using the 5R gut restoration approach.',
+    title: 'Gut health',
+    eyebrow: 'GUT & DIGESTIVE HEALTH',
+    headline: 'Gut health, without living in fear of food.',
     heroDescription:
-      'Over 70% of your immune system and key mood neurotransmitters reside in your gut. Restoring digestive fire and microbial diversity transforms energy, skin, and mental clarity.',
-    symptoms: [
-      'Post-meal bloating, heaviness, or gas',
-      'Morning acidity or heartburn',
-      'Irregular bowel habits or food sensitivities',
-      'Dull skin and afternoon sluggishness',
+      'Understand bloating, acidity, sluggish motility, and why calming your gut lining starts with meal rhythm, warmth, and simple fermented staples.',
+    topics: ['Bloating & acidity', 'IBS support', 'Microbiome', 'Fermented foods'],
+    startHereSlugs: [
+      'gentle-gut-microbiome-protocol-bloating',
+      'indian-superfoods-for-thyroid-and-energy',
+      'pcos-diet-normal-indian-day',
     ],
-    nutritionPillars: [
-      {
-        title: 'Traditional Indian Probiotics',
-        detail: 'Fermented beetroot kanji, homemade dahi, and naturally fermented rice provide gentle live bacterial diversity.',
-      },
-      {
-        title: 'Soothing Digestive Spices',
-        detail: 'Ajwain, roasted jeera, saunf, and fresh ginger stimulate digestive enzymes gently without harsh laxatives.',
-      },
-      {
-        title: 'Mindful Chewing & Meal Spacing',
-        detail: 'Allow 3.5–4 hours between meals so the migrating motor complex sweeps the gut cleanly.',
-      },
-    ],
-    recommendedFoods: ['Beetroot Kanji', 'Fennel & Ajwain Water', 'Stewed Apples', 'Moong Dal Khichdi', 'Homemade Curd'],
-    relatedProgramSlug: 'gut-holistic',
-    seoTitle: 'Gut Health & Microbiome Restoration Guide',
-    seoDescription:
-      'Heal bloating, acidity, and gut dysbiosis naturally with Indian fermented foods, digestive spices, and clinical nutrition.',
     faqs: [
       {
-        q: 'Are raw salads good for a bloated gut?',
-        a: 'During active gut healing, lightly steamed or sautéed vegetables are far gentler to digest than cold raw bowls.',
+        q: 'Why does bloating get progressively worse by evening?',
+        a: 'Rushed lunches, erratic water timing, low digestive enzyme tone, and fermented residue buildup through the day frequently peak after 5 PM.',
+      },
+      {
+        q: 'Are curd and buttermilk safe if I experience gas?',
+        a: 'Fresh spiced chaas with roasted cumin and ajwain at lunch is often far gentler than cold packaged yogurt at night.',
+      },
+      {
+        q: 'Should I start taking daily probiotic capsules?',
+        a: 'Food-based ferments like homemade kanji, soaked grains, and gentle fiber diversity come first; clinical strains are chosen only for specific patterns.',
+      },
+      {
+        q: 'What does a calming gut dinner look like?',
+        a: 'Warm, cooked, well-spiced foods eaten 2–3 hours before sleep—such as yellow moong dal khichdi with ghee and jeera—help overnight gut repair.',
       },
     ],
+    recipeSlugs: [
+      'golden-turmeric-moong-khichdi',
+      'amla-ginger-tulsi-elixir',
+      'rajma-tikki',
+      'roasted-makhana-mint-trail',
+    ],
+    relatedProgramSlug: 'gut-holistic',
+    programBannerTitle: 'Ready to settle daily bloating for good?',
+    programBannerSubtitle:
+      'Discover structured root-cause relief inside our Gut & Holistic Health program.',
+    seoTitle: 'Gut Health Hub | Bloating, Acidity & Microbiome Care',
+    seoDescription:
+      'Clinical nutrition guides and soothing Indian recipes for bloating, reflux, IBS relief, and microbiome balance.',
   },
   {
     slug: 'weight',
-    title: 'Weight & Metabolism',
-    eyebrow: 'Sustainable Fat Loss Hub',
-    summary: 'Release stubborn weight calmly without starvation, rebound gain, or macro obsession.',
+    title: 'Weight & metabolic',
+    eyebrow: 'WEIGHT & METABOLIC HEALTH',
+    headline: 'Sustainable weight care, free from rebound.',
     heroDescription:
-      'Lasting weight balance is a byproduct of metabolic health—not extreme caloric deprivation. When hormones, sleep, and muscle nutrition align, weight releases sustainably.',
-    symptoms: [
-      'Weight rebounding after every crash diet',
-      'Constant hunger and evening snacking urges',
-      'Slowed metabolism from chronic under-eating',
-      'Fatigue during workouts',
+      'Why severe calorie deficits slow metabolic rate, and how stabilizing post-meal glucose, sleep recovery, and protein builds lasting composition change.',
+    topics: ['Metabolism', 'Blood sugar', 'Sustainable fat loss', 'Home meals'],
+    startHereSlugs: [
+      'why-counting-calories-fails-hormonal-imbalance',
+      'insulin-link-pcos-plans-miss',
+      'pcos-diet-normal-indian-day',
     ],
-    nutritionPillars: [
-      {
-        title: 'Protein & Fiber Anchors',
-        detail: 'Start every meal with fiber-rich vegetables and bio-available protein to preserve lean mass and satiety.',
-      },
-      {
-        title: 'Circadian Early Dinners',
-        detail: 'Lighter, earlier dinners aligned with sunset dramatically improve overnight insulin sensitivity.',
-      },
-      {
-        title: 'Zero Food Guilt',
-        detail: 'Include celebratory family meals mindfully so consistency spans months and years, not just 10 days.',
-      },
-    ],
-    recommendedFoods: ['Roasted Makhana', 'Besan & Moong Chilla', 'Seasonal Whole Fruit', 'Buttermilk (Chaas)', 'Millets'],
-    relatedProgramSlug: 'weight-metabolic',
-    seoTitle: 'Sustainable Weight Loss & Metabolic Nutrition Guide',
-    seoDescription:
-      'Achieve lasting weight management without restrictive diets through metabolic pairing and mindful Indian meals.',
     faqs: [
       {
-        q: 'How fast should healthy weight loss happen?',
-        a: 'Steady fat loss of 0.5–1 kg per week protects muscle, hormones, and skin elasticity without rebound.',
+        q: 'Why do I plateau even on a 1,200-calorie diet?',
+        a: 'Chronic under-fueling raises cortisol and signals the body to conserve energy while shedding muscle mass instead of visceral fat.',
+      },
+      {
+        q: 'What helps stubborn belly weight without endless cardio?',
+        a: 'Evening meal timing, strength resistance twice a week, adequate protein at breakfast, and stabilizing cortisol sleep rhythms drive real change.',
+      },
+      {
+        q: 'How much protein should I aim for in vegetarian Indian meals?',
+        a: 'Anchoring every meal around soaked dals, besan, paneer, dahi, tofu, or sprouted legumes builds comfortable fullness and protects lean muscle.',
+      },
+      {
+        q: 'Can social dinners or weddings still fit inside a weight program?',
+        a: 'Yes—we plan simple buffer meals before and after social events so progress survives real life.',
       },
     ],
+    recipeSlugs: [
+      'rajma-tikki',
+      'quinoa-herb-clinical-bowl',
+      'roasted-makhana-mint-trail',
+      'sourdough-avocado-egg-toast',
+    ],
+    relatedProgramSlug: 'weight-metabolic',
+    programBannerTitle: 'Want a weight plan that respects your real schedule?',
+    programBannerSubtitle:
+      'Explore Weight & Metabolic Health for calm, clinician-led guidance.',
+    seoTitle: 'Weight & Metabolic Health Hub | Nutrition by Lovneet',
+    seoDescription:
+      'Evidence-based weight care rooted in Indian kitchens, metabolic stability, and sustainable nutrition.',
   },
   {
     slug: 'motherhood',
-    title: 'Motherhood',
-    eyebrow: 'Pregnancy & Postpartum Hub',
-    summary: 'Nourish fertility, every pregnancy trimester, lactation supply, and postpartum strength.',
+    title: 'Motherhood & fertility',
+    eyebrow: 'MOTHERHOOD & FERTILITY',
+    headline: 'Nourishing motherhood, one gentle phase at a time.',
     heroDescription:
-      'From preconception to the fourth trimester and beyond, maternal nutrition builds two generations of vitality—replenishing iron, folate, calcium, and emotional resilience.',
-    symptoms: [
-      'First-trimester nausea or food aversions',
-      'Low iron, B12, or Vitamin D stores during pregnancy',
-      'Postpartum exhaustion and recovery fatigue',
-      'Concerns around breast milk supply & nutrition',
+      'Practical nutrition for egg quality, gestational blood sugar, trimester cravings, postpartum tissue repair, and calm early lactation.',
+    topics: ['Conception', 'Pregnancy', 'Gestational care', 'Postpartum'],
+    startHereSlugs: [
+      'what-pcos-actually-is',
+      'indian-superfoods-for-thyroid-and-energy',
+      'gentle-gut-microbiome-protocol-bloating',
     ],
-    nutritionPillars: [
-      {
-        title: 'Trimester-Specific Focus',
-        detail: 'Gentle hydration and folate in Trimester 1; iron, protein, and bone-building calcium in Trimesters 2 and 3.',
-      },
-      {
-        title: 'Traditional Postpartum Healing',
-        detail: 'Warm, easy-to-digest foods like ajwain water, gondh, soaked nuts, and nourishing dals rebuild tissue.',
-      },
-      {
-        title: 'Galactagogue Whole Foods',
-        detail: 'Shatavari, oats, fenugreek, and fennel naturally nourish maternal energy and lactation.',
-      },
-    ],
-    recommendedFoods: ['Saffron & Almond Milk', 'Ragi Porridge', 'Soaked Dates & Figs', 'Ajwain & Fennel Water', 'Spinach Dal'],
-    relatedProgramSlug: 'mothers',
-    seoTitle: 'Pregnancy, Lactation & Postpartum Nutrition Hub',
-    seoDescription:
-      'Comprehensive trimester-by-trimester and postpartum maternal nutrition guidance rooted in science and Indian wisdom.',
     faqs: [
       {
-        q: 'When can I start postpartum nutrition care?',
-        a: 'Right from the first week postpartum—our early focus is gentle warmth, gut healing, and lactation support.',
+        q: 'When should preconception nutrition ideally start?',
+        a: 'Ideally 3–4 months prior to trying to conceive, giving folate, iron stores, and blood sugar stability time to support egg and sperm quality.',
+      },
+      {
+        q: 'What helps morning sickness when warm cooked meals feel overwhelming?',
+        a: 'Small dry morning bites like lightly spiced roasted makhana, soaked almonds, lemon-ginger sips, and cool fruit yogurt often stay down better.',
+      },
+      {
+        q: 'Are traditional gondh and ajwain postpartum foods actually helpful?',
+        a: 'When properly portioned with protein and hydration, warming ajwain infusions and nut-seed laddoos support digestion and postpartum recovery.',
+      },
+      {
+        q: 'Can I safely balance gestational diabetes on vegetarian home meals?',
+        a: 'Yes—food ordering (vegetables and protein before carbs) keeps post-meal glucose stable without depriving growing babies.',
       },
     ],
+    recipeSlugs: [
+      'golden-turmeric-moong-khichdi',
+      'ragi-banana-kids-pancakes',
+      'rajma-tikki',
+      'amla-ginger-tulsi-elixir',
+    ],
+    relatedProgramSlug: 'mothers',
+    programBannerTitle: 'Looking for reassuring trimester-by-trimester guidance?',
+    programBannerSubtitle:
+      'See how Mothers & Mothers-to-be supports pregnancy, gestational care, and postpartum recovery.',
+    seoTitle: 'Motherhood, Fertility & Postpartum Hub | Nutrition by Lovneet',
+    seoDescription:
+      'Clinical nutrition for fertility, pregnancy, gestational sugar balance, and restorative postpartum care.',
   },
   {
-    slug: 'articles',
-    title: 'Clinical Articles',
-    eyebrow: 'Evidence-Based Library',
-    summary: 'Deep-dive guides across hormones, gut health, weight science, and family longevity.',
+    slug: 'skin-hair',
+    title: 'Skin & hair',
+    eyebrow: 'SKIN & HAIR NOURISHMENT',
+    headline: 'Clear skin and resilient hair start below the surface.',
     heroDescription:
-      'Browse our full library of peer-reviewed clinical insights written to turn complex biochemistry into calm everyday kitchen decisions.',
-    symptoms: [
-      'Conflicting wellness trends on social media',
-      'Uncertainty around lab test markers',
-      'Seeking practical science-backed kitchen habits',
+      'Understand how iron ferritin, insulin surges, gut absorption, and antioxidant spices shape breakout cycles and hair follicle strength.',
+    topics: ['Adult acne', 'Hair thinning', 'Ferritin & zinc', 'Skin barrier'],
+    startHereSlugs: [
+      'what-pcos-actually-is',
+      'gentle-gut-microbiome-protocol-bloating',
+      'indian-superfoods-for-thyroid-and-energy',
     ],
-    nutritionPillars: [
-      {
-        title: 'Root-Cause Clarity',
-        detail: 'Understand the why behind cravings, energy dips, and hormone signals.',
-      },
-      {
-        title: 'Indian Pantry Wisdom',
-        detail: 'Bridge modern clinical nutrition with time-tested traditional ingredients.',
-      },
-    ],
-    recommendedFoods: ['Seasonal Local Produce', 'Cold-Pressed Oils', 'Whole Spices', 'Cultured Dairy', 'Sprouted Pulses'],
-    relatedProgramSlug: 'gut-holistic',
-    seoTitle: 'Clinical Nutrition Articles & Wellness Library',
-    seoDescription:
-      'Read science-backed articles on PCOS, thyroid, gut healing, and sustainable nutrition by Lovneet Batra.',
     faqs: [
       {
-        q: 'How often are new guides published?',
-        a: 'Our clinical team publishes fresh evidence-backed articles and seasonal kitchen guides weekly.',
+        q: 'Why do chin and jawline breakouts flare right before my period?',
+        a: 'Late-luteal progesterone drops paired with post-meal insulin peaks elevate sebum production—targeted glycemic pairing and zinc calm flare intensity.',
+      },
+      {
+        q: 'Does low serum ferritin cause diffuse hair shedding even without anemia?',
+        a: 'Yes. Hemoglobin can appear borderline normal while stored iron (ferritin) sits too low to sustain active hair growth phases.',
+      },
+      {
+        q: 'Which kitchen foods support natural collagen formation?',
+        a: 'Fresh amla, seasonal berries, hibiscus tea, clean protein sources, and copper/zinc-rich pumpkin & sesame seeds work together naturally.',
+      },
+      {
+        q: 'How soon do dietary shifts reflect on skin?',
+        a: 'Inflammatory redness often softens in 3–5 weeks as glycemic spikes calm; deeper hair follicle recovery unfolds across 2–3 months.',
       },
     ],
+    recipeSlugs: [
+      'amla-ginger-tulsi-elixir',
+      'quinoa-herb-clinical-bowl',
+      'rajma-tikki',
+      'roasted-makhana-mint-trail',
+    ],
+    relatedProgramSlug: 'skin-hair',
+    programBannerTitle: 'Want to treat breakouts or hair shedding internally?',
+    programBannerSubtitle:
+      'Explore Skin & Hair care for personalized lab-guided nourishment.',
+    seoTitle: 'Skin & Hair Nutrition Hub | Nutrition by Lovneet',
+    seoDescription:
+      'Clinical nutrition for hormonal acne, hair thinning, ferritin restoration, and skin barrier health.',
   },
 ];
 
+const HUB_ALIASES: Record<string, string> = {
+  'weight-metabolic': 'weight',
+  'motherhood-fertility': 'motherhood',
+  articles: 'pcos-hormones',
+};
+
 export function getHealthHubBySlug(slug: string): HealthHub | undefined {
-  return HEALTH_HUBS.find((h) => h.slug === slug);
+  const canonical = HUB_ALIASES[slug] || slug;
+  return HEALTH_HUBS.find((h) => h.slug === canonical);
 }

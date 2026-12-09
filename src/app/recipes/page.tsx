@@ -1,213 +1,375 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Clock, Search, ArrowRight, Utensils } from 'lucide-react';
+import Image from 'next/image';
+import { useSearchParams } from 'next/navigation';
+import {
+  ArrowRight,
+  Clock,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
 import { RECIPES } from '@/data/recipes';
 
-const CATEGORIES = ['All', 'Breakfast', 'Lunch', 'Snacks', 'Dinner', 'Elixirs & Smoothies'] as const;
-const DIET_FILTERS = ['All Tags', 'PCOS-Friendly', 'Gut-Friendly', 'Vegan', 'Vegetarian', 'Anti-Inflammatory'] as const;
+const GOAL_FILTERS = [
+  'PCOS & Hormones',
+  'Gut health',
+  'Weight & Metabolic',
+  'Thyroid',
+  'Skin & Hair',
+  'Motherhood & Fertility',
+];
+const MEAL_FILTERS = ['Breakfast', 'Lunch', 'Snacks', 'Dinner', 'Drinks'];
+const TIME_FILTERS = ['Under 15 mins', '15-30 mins', '30+ mins'];
+const DIET_FILTERS = ['Vegetarian', 'Vegan', 'High protein', 'Gluten free', 'Egg-based'];
 
-export default function RecipesLibraryPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [selectedTag, setSelectedTag] = useState<string>('All Tags');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+function RecipeSearchSync({
+  onQuery,
+}: {
+  onQuery: (q: string) => void;
+}) {
+  const searchParams = useSearchParams();
+  const q = searchParams.get('q') || '';
+  useEffect(() => {
+    onQuery(q);
+  }, [q, onQuery]);
+  return null;
+}
 
-  const filteredRecipes = useMemo(() => {
-    return RECIPES.filter((recipe) => {
-      const matchCat = selectedCategory === 'All' || recipe.category === selectedCategory;
-      const matchTag =
-        selectedTag === 'All Tags' || recipe.dietTags.includes(selectedTag);
-      const q = searchQuery.trim().toLowerCase();
-      const matchQuery =
+export default function RecipesPage() {
+  const [query, setQuery] = useState('');
+  const [goals, setGoals] = useState<string[]>([]);
+  const [meals, setMeals] = useState<string[]>([]);
+  const [times, setTimes] = useState<string[]>([]);
+  const [diets, setDiets] = useState<string[]>([]);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(6);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  const handleQuerySync = React.useCallback((q: string) => {
+    setQuery(q);
+  }, []);
+
+  const toggleItem = (
+    item: string,
+    setter: React.Dispatch<React.SetStateAction<string[]>>
+  ) => {
+    setIsUpdating(true);
+    setter((prev) =>
+      prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
+    );
+    setTimeout(() => setIsUpdating(false), 180);
+  };
+
+  const clearAll = () => {
+    setQuery('');
+    setGoals([]);
+    setMeals([]);
+    setTimes([]);
+    setDiets([]);
+  };
+
+  const activeChips = [
+    ...goals.map((v) => ({ group: 'Goal', value: v })),
+    ...meals.map((v) => ({ group: 'Meal', value: v })),
+    ...times.map((v) => ({ group: 'Time', value: v })),
+    ...diets.map((v) => ({ group: 'Diet', value: v })),
+  ];
+
+  const removeChip = (group: string, value: string) => {
+    if (group === 'Goal') toggleItem(value, setGoals);
+    if (group === 'Meal') toggleItem(value, setMeals);
+    if (group === 'Time') toggleItem(value, setTimes);
+    if (group === 'Diet') toggleItem(value, setDiets);
+  };
+
+  const filtered = useMemo(() => {
+    return RECIPES.filter((r) => {
+      const q = query.trim().toLowerCase();
+      const qMatch =
         !q ||
-        recipe.title.toLowerCase().includes(q) ||
-        recipe.description.toLowerCase().includes(q) ||
-        recipe.dietTags.some((t) => t.toLowerCase().includes(q));
-      return matchCat && matchTag && matchQuery;
+        r.title.toLowerCase().includes(q) ||
+        r.description.toLowerCase().includes(q) ||
+        r.ingredients.some((ing) => ing.toLowerCase().includes(q));
+
+      const gMatch =
+        goals.length === 0 || goals.some((g) => r.goals.includes(g));
+      const mMatch = meals.length === 0 || meals.includes(r.category);
+      const tMatch = times.length === 0 || times.includes(r.timeBucket);
+      const dMatch =
+        diets.length === 0 || diets.some((d) => r.dietTypes.includes(d));
+
+      return qMatch && gMatch && mMatch && tMatch && dMatch;
     });
-  }, [selectedCategory, selectedTag, searchQuery]);
+  }, [query, goals, meals, times, diets]);
+
+  const renderCheckboxGroup = (
+    title: string,
+    options: string[],
+    selected: string[],
+    setter: React.Dispatch<React.SetStateAction<string[]>>
+  ) => (
+    <div className="space-y-2.5">
+      <h3 className="text-xs uppercase tracking-[0.2em] text-[#6D5A28] font-medium">
+        {title}
+      </h3>
+      <div className="space-y-1.5">
+        {options.map((opt) => {
+          const checked = selected.includes(opt);
+          return (
+            <label
+              key={opt}
+              className="flex items-center gap-2.5 cursor-pointer py-1 text-sm text-[#1C3358]"
+            >
+              <input
+                type="checkbox"
+                checked={checked}
+                onChange={() => toggleItem(opt, setter)}
+                className="w-4 h-4 rounded accent-[#197A6B]"
+              />
+              <span className={checked ? 'font-medium text-[#0F3D35]' : 'font-light'}>
+                {opt}
+              </span>
+            </label>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
-    <div className="bg-[#FBF9F4]">
-      <section className="py-12 lg:py-16 border-b border-[#E7E2D5]">
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#7A8073] font-semibold">
-            Recipes &bull; Filterable Kitchen Library
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#2C3026] leading-[1.08] font-normal">
-            Nourishing recipes for <span className="italic text-[#616B47]">everyday life.</span>
-          </h1>
-          <p className="text-sm text-[#5E6459] max-w-lg mx-auto">
-            Filter by meal time, clinical tag, or ingredient—each recipe includes full macro breakdowns and nutritionist notes.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#FAF8F3] py-14 sm:py-18">
+      <Suspense fallback={null}>
+        <RecipeSearchSync onQuery={handleQuerySync} />
+      </Suspense>
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
+        {/* Page Header + Search */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#1C3358]/10 pb-8">
+          <div className="max-w-2xl space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="eyebrow-hairline" />
+              <p className="eyebrow-tracked">Clinical Kitchen</p>
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl font-light text-[#1C3358] leading-tight">
+              Recipes that work{' '}
+              <span className="italic text-[#197A6B]">for your body.</span>
+            </h1>
+            <p className="text-base text-[#4B5E7B] font-light">
+              Tested in real Indian kitchens for hormone steadiness, lighter
+              digestion, and calm everyday nutrition.
+            </p>
+          </div>
 
-      <section className="py-10 lg:py-14">
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* Filter Controls Bar */}
-          <div className="bg-white rounded-3xl border border-[#EAE4D7] p-5 space-y-4 shadow-card">
-            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-              {/* Category Pills */}
-              <div className="flex flex-wrap items-center gap-2">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
-                      selectedCategory === cat
-                        ? 'bg-[#233F16] text-white'
-                        : 'bg-[#F2EFE6] text-[#2C3026] hover:bg-[#E7E2D5]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
+          <div className="flex items-center gap-2.5 w-full lg:w-auto">
+            <div className="relative flex-1 lg:w-80">
+              <Search
+                className="w-4 h-4 text-[#6A7B93] absolute left-4 top-1/2 -translate-y-1/2"
+                aria-hidden="true"
+              />
+              <label htmlFor="recipe-search" className="sr-only">
+                Search recipes by dish or ingredient
+              </label>
+              <input
+                id="recipe-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search rajma, amla, khichdi..."
+                className="w-full rounded-full border border-[#1C3358]/20 bg-white pl-10 pr-4 py-2.5 text-sm text-[#1C3358] focus:outline-none focus:border-[#197A6B]"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileSheetOpen(true)}
+              className="lg:hidden px-4 py-2.5 rounded-full border border-[#1C3358]/20 bg-white text-sm text-[#1C3358] inline-flex items-center gap-1.5 shrink-0"
+            >
+              <SlidersHorizontal className="w-4 h-4 text-[#197A6B]" />
+              <span>Filter recipes</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Active Chips */}
+        {(activeChips.length > 0 || query.trim()) && (
+          <div className="flex flex-wrap items-center gap-2">
+            {activeChips.map((chip) => (
+              <button
+                key={`${chip.group}-${chip.value}`}
+                type="button"
+                onClick={() => removeChip(chip.group, chip.value)}
+                className="px-3.5 py-1.5 rounded-full bg-[#DCEBE4] text-[#0F3D35] text-xs font-medium inline-flex items-center gap-1.5"
+              >
+                <span>{chip.value}</span>
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={clearAll}
+              className="text-xs font-medium text-[#197A6B] underline ml-2"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
+
+        {/* Sidebar + 3-Col Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Desktop Left Filter Rail */}
+          <aside className="hidden lg:block lg:col-span-3 rounded-[22px] bg-white border border-[#1C3358]/10 p-6 space-y-6 shadow-card">
+            {renderCheckboxGroup('Goal', GOAL_FILTERS, goals, setGoals)}
+            <div className="border-t border-[#1C3358]/10 pt-5">
+              {renderCheckboxGroup('Meal', MEAL_FILTERS, meals, setMeals)}
+            </div>
+            <div className="border-t border-[#1C3358]/10 pt-5">
+              {renderCheckboxGroup('Time', TIME_FILTERS, times, setTimes)}
+            </div>
+            <div className="border-t border-[#1C3358]/10 pt-5">
+              {renderCheckboxGroup('Diet', DIET_FILTERS, diets, setDiets)}
+            </div>
+          </aside>
+
+          {/* Recipes Grid */}
+          <div className="lg:col-span-9 space-y-6">
+            {isUpdating ? (
+              <div
+                aria-label="Loading recipes"
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
+              >
+                {[1, 2, 3].map((n) => (
+                  <div
+                    key={n}
+                    className="h-80 rounded-[22px] bg-[#E8EEF2]/70 animate-pulse border border-[#1C3358]/10"
+                  />
                 ))}
               </div>
-
-              {/* Search Input */}
-              <div className="relative min-w-[240px]">
-                <Search
-                  className="w-4 h-4 text-[#7A8073] absolute left-3.5 top-1/2 -translate-y-1/2"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  aria-label="Search recipes"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search ingredients or goals..."
-                  className="w-full pl-10 pr-4 py-2 rounded-full border border-[#DFD9C9] bg-[#FBF9F4] text-xs text-[#2C3026] focus:outline-none focus:ring-2 focus:ring-[#233F16]"
-                />
-              </div>
-            </div>
-
-            {/* Diet Tag Chips */}
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EFECE2]">
-              <span className="text-[10px] uppercase tracking-[0.16em] text-[#7A8073] font-semibold mr-1">
-                Filter Tag:
-              </span>
-              {DIET_FILTERS.map((tag) => (
+            ) : filtered.length === 0 ? (
+              <div className="rounded-[22px] bg-white border border-[#1C3358]/10 p-10 text-center space-y-4">
+                <h2 className="font-serif text-3xl text-[#1C3358]">
+                  Nothing matches yet.
+                </h2>
+                <p className="text-sm text-[#4B5E7B] font-light max-w-md mx-auto">
+                  Try removing one dietary filter or clearing your search to
+                  browse our everyday kitchen recipes.
+                </p>
                 <button
-                  key={tag}
                   type="button"
-                  onClick={() => setSelectedTag(tag)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-medium border transition-colors ${
-                    selectedTag === tag
-                      ? 'border-[#233F16] bg-[#E4EBDD] text-[#233F16] font-semibold'
-                      : 'border-[#E5E0D3] text-[#5E6459] hover:border-[#616B47]'
-                  }`}
+                  onClick={clearAll}
+                  className="px-6 py-2.5 rounded-full bg-[#197A6B] text-white text-sm font-medium"
                 >
-                  {tag}
+                  Clear all filters
                 </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Recipe Grid */}
-          {filteredRecipes.length === 0 ? (
-            <div className="bg-[#F2EFE6] rounded-3xl p-12 text-center space-y-3">
-              <Utensils className="w-7 h-7 mx-auto text-[#616B47]" aria-hidden="true" />
-              <p className="font-serif text-2xl text-[#2C3026]">No recipes matched those filters.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory('All');
-                  setSelectedTag('All Tags');
-                  setSearchQuery('');
-                }}
-                className="px-5 py-2.5 rounded-full bg-[#233F16] text-white text-xs font-semibold"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredRecipes.map((recipe) => (
-                <article
-                  key={recipe.slug}
-                  className="bg-white rounded-3xl border border-[#EAE4D7] overflow-hidden flex flex-col justify-between shadow-card hover:shadow-lift transition-all group"
-                >
-                  <Link href={`/recipes/${recipe.slug}`} className="block relative aspect-[16/10] bg-[#E5E0D3] overflow-hidden">
-                    <img
-                      src={recipe.image}
-                      alt={recipe.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-3 left-3 bg-[#233F16]/85 text-white px-2.5 py-1 rounded-full text-[10px] inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3" aria-hidden="true" /> {recipe.time}
-                    </span>
-                    <span className="absolute top-3 right-3 bg-white/95 text-[#2C3026] px-2.5 py-1 rounded-full text-[10px] font-bold">
-                      {recipe.calories} kcal
-                    </span>
-                  </Link>
-
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap gap-1.5">
-                        {recipe.dietTags.map((t) => (
-                          <span
-                            key={t}
-                            className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#F2EFE6] text-[#233F16] font-medium"
-                          >
-                            {t}
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {filtered.slice(0, visibleCount).map((recipe) => (
+                    <Link
+                      key={recipe.id}
+                      href={`/recipes/${recipe.slug}`}
+                      className="group rounded-[22px] bg-white border border-[#1C3358]/10 overflow-hidden shadow-card hover:shadow-soft transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="relative h-48 bg-[#EFE6C8]">
+                          <Image
+                            src={recipe.image}
+                            alt={recipe.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 350px"
+                            className="object-cover"
+                          />
+                          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#1C3358] text-[11px] font-medium inline-flex items-center gap-1">
+                            <Clock className="w-3 h-3 text-[#197A6B]" />
+                            {recipe.time}
                           </span>
-                        ))}
+                        </div>
+                        <div className="p-5 space-y-2">
+                          <span className="text-[11px] uppercase tracking-[0.18em] text-[#6D5A28]">
+                            {recipe.category} · Serves {recipe.servings}
+                          </span>
+                          <h2 className="font-serif text-2xl font-normal text-[#1C3358] group-hover:text-[#197A6B]">
+                            {recipe.title}
+                          </h2>
+                          <p className="text-sm text-[#4B5E7B] font-light line-clamp-2">
+                            {recipe.description}
+                          </p>
+                        </div>
                       </div>
-                      <h2 className="font-serif text-xl text-[#2C3026] leading-snug">
-                        <Link href={`/recipes/${recipe.slug}`} className="hover:text-[#616B47]">
-                          {recipe.title}
-                        </Link>
-                      </h2>
-                      <p className="text-xs text-[#5E6459] leading-relaxed">
-                        {recipe.description}
-                      </p>
-                    </div>
+                      <div className="px-5 pb-5 pt-2 flex items-center gap-1.5 text-sm font-medium text-[#197A6B]">
+                        <span>See recipe</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
 
-                    <div className="pt-3 border-t border-[#EFECE2] flex items-center justify-between">
-                      <div className="flex gap-3 text-[11px] font-semibold text-[#233F16]">
-                        <span>P: {recipe.protein}</span>
-                        <span>C: {recipe.carbs}</span>
-                        <span>F: {recipe.fats}</span>
-                      </div>
-                      <Link
-                        href={`/recipes/${recipe.slug}`}
-                        className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#616B47] hover:text-[#233F16] inline-flex items-center gap-1"
-                      >
-                        <span>Recipe</span>
-                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                      </Link>
-                    </div>
+                {filtered.length > visibleCount && (
+                  <div className="text-center pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((v) => v + 6)}
+                      className="px-6 py-2.5 rounded-full border border-[#1C3358]/20 bg-white text-sm text-[#1C3358]"
+                    >
+                      Show more recipes
+                    </button>
                   </div>
-                </article>
-              ))}
-            </div>
-          )}
-
-          {/* Enquiry Callout */}
-          <div className="bg-[#233F16] text-white rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="space-y-1">
-              <h3 className="font-serif text-2xl sm:text-3xl">
-                Want a custom weekly menu built for your kitchen?
-              </h3>
-              <p className="text-xs text-[#D5DEC9]">
-                Our clinical plans personalize every breakfast, lunch, snack, and dinner around your schedule.
-              </p>
-            </div>
-            <Link
-              href="/enquire"
-              className="shrink-0 px-6 py-3 rounded-full bg-[#F2EFE6] text-[#233F16] text-xs font-semibold hover:bg-white transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>Enquire Now</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+                )}
+              </>
+            )}
           </div>
         </div>
-      </section>
+      </div>
+
+      {/* Mobile Bottom Sheet Filters */}
+      {mobileSheetOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Filter recipes"
+          className="fixed inset-0 z-50 bg-[#1C3358]/60 backdrop-blur-sm flex items-end lg:hidden"
+        >
+          <div className="w-full max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-white p-6 space-y-6 animate-fadeIn">
+            <div className="flex items-center justify-between border-b border-[#1C3358]/10 pb-3">
+              <h2 className="font-serif text-2xl text-[#1C3358]">
+                Filter recipes
+              </h2>
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(false)}
+                aria-label="Close filters"
+                className="p-2 rounded-full bg-[#FAF8F3]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {renderCheckboxGroup('Goal', GOAL_FILTERS, goals, setGoals)}
+            {renderCheckboxGroup('Meal', MEAL_FILTERS, meals, setMeals)}
+            {renderCheckboxGroup('Time', TIME_FILTERS, times, setTimes)}
+            {renderCheckboxGroup('Diet', DIET_FILTERS, diets, setDiets)}
+
+            <div className="flex gap-3 pt-2 sticky bottom-0 bg-white py-3 border-t border-[#1C3358]/10">
+              <button
+                type="button"
+                onClick={clearAll}
+                className="flex-1 py-3 rounded-full border border-[#1C3358]/20 text-sm text-[#1C3358]"
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(false)}
+                className="flex-1 py-3 rounded-full bg-[#197A6B] text-white text-sm font-medium"
+              >
+                Apply ({filtered.length})
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -2,297 +2,446 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowLeft, Sparkles, Check, Video, RotateCcw } from 'lucide-react';
-import { PROGRAMS, getProgramBySlug } from '@/data/programs';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Sparkles,
+  RotateCcw,
+} from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 
-const TAP_GOALS = [
-  { label: 'Sustainable Weight & Metabolism', programSlug: 'weight-metabolic', sub: 'Release weight without restriction' },
-  { label: 'PCOS, Thyroid & Hormonal Balance', programSlug: 'hormonal', sub: 'Cycle harmony & insulin care' },
-  { label: 'Pregnancy, Postpartum & Motherhood', programSlug: 'mothers', sub: 'Trimester & recovery nourishment' },
-  { label: 'Gut Healing, Bloating & Energy', programSlug: 'gut-holistic', sub: 'Microbiome & daily vitality' },
-  { label: 'Clear Skin, Hair & Anti-Aging', programSlug: 'skin-hair', sub: 'Nourish cellular radiance' },
-  { label: 'Child Nutrition & Immunity', programSlug: 'children', sub: 'Healthy habits for little ones' },
+interface GoalOption {
+  id: string;
+  label: string;
+  subtitle: string;
+  programSlug: string;
+  programTitle: string;
+  hubSlug: string;
+  isUnsure?: boolean;
+  bullets: string[];
+  todayTip: string;
+}
+
+const GOAL_OPTIONS: GoalOption[] = [
+  {
+    id: 'weight',
+    label: 'Steady weight & effortless metabolism',
+    subtitle: 'Drop stubborn weight without starvation or rebounding',
+    programSlug: 'weight-metabolic',
+    programTitle: 'Weight & Metabolic Health',
+    hubSlug: 'weight',
+    bullets: [
+      'Stabilize afternoon blood glucose and curb 5 PM sugar crashes',
+      'Protect muscle mass while building around Indian dal, sabzi, rice, or roti',
+      'Clear weekly adjustments for travel, dining out, and busy workdays',
+    ],
+    todayTip:
+      'Eat your sabzi and protein portion before your grain at lunch today—small order shifts flatten post-meal insulin spikes cleanly.',
+  },
+  {
+    id: 'pcos',
+    label: 'Balanced hormones & regular cycles',
+    subtitle: 'PCOS, cycle irregularity, mood, or ovulation support',
+    programSlug: 'hormonal',
+    programTitle: 'Hormonal Health',
+    hubSlug: 'pcos-hormones',
+    bullets: [
+      'Identify whether insulin, cortisol, or inflammation is driving your PCOS pattern',
+      'Cycle-aligned seed and Indian spice pairings rather than strict food bans',
+      'Structured review of ovarian, thyroid, ferritin, and vitamin D markers',
+    ],
+    todayTip:
+      'Swap empty-stomach black coffee for soaked methi water plus 5 soaked almonds before caffeine today to steady morning cortisol.',
+  },
+  {
+    id: 'thyroid',
+    label: 'Clear thyroid & steady daytime energy',
+    subtitle: 'Hypothyroidism, Hashimoto’s fatigue, or sluggish mornings',
+    programSlug: 'hormonal',
+    programTitle: 'Hormonal Health',
+    hubSlug: 'thyroid',
+    bullets: [
+      'Align morning thyroid tablet timing so nutrient absorption stays uninterrupted',
+      'Support active T4-to-T3 conversion with selenium, zinc, and gentle gut meals',
+      'Address hidden nutrient fatigue (ferritin, B12, vitamin D) behind brain fog',
+    ],
+    todayTip:
+      'Leave a calm 45-to-60 minute window after your morning thyroid tablet with only plain water before tea or breakfast.',
+  },
+  {
+    id: 'gut',
+    label: 'Calm digestion without bloating',
+    subtitle: 'Reflux, sluggish bowels, IBS flares, or post-meal heaviness',
+    programSlug: 'gut-holistic',
+    programTitle: 'Gut & Holistic Health',
+    hubSlug: 'gut-health',
+    bullets: [
+      'Map triggers calmly without living on a tiny permanent elimination list',
+      'Rebuild microbiome tolerance via fermented buttermilk, kanji, and soothing herbs',
+      'Ease evening bloating through meal warmth, spacing, and digestion timing',
+    ],
+    todayTip:
+      'Sip lukewarm roasted jeera + saunf infusion 20 minutes after lunch today instead of cold beverages with meals.',
+  },
+  {
+    id: 'mothers',
+    label: 'Fertility, pregnancy, or postpartum care',
+    subtitle: 'Preconception nourishment, trimester support, or lactation',
+    programSlug: 'mothers',
+    programTitle: 'Mothers & Mothers-to-be',
+    hubSlug: 'motherhood',
+    bullets: [
+      'Trimester-specific nourishment tailored around nausea, aversions, and lab panels',
+      'Steady gestational blood sugar pairings that nourish baby growth gently',
+      'Warming traditional Indian postpartum recovery and lactation food support',
+    ],
+    todayTip:
+      'Keep lightly roasted makhana and 2 dates near your desk or bedside so blood sugar never dips hard between meals.',
+  },
+  {
+    id: 'skin',
+    label: 'Clearer skin & stronger hair growth',
+    subtitle: 'Hormonal jawline acne, pigmentation, or diffuse shedding',
+    programSlug: 'skin-hair',
+    programTitle: 'Skin & Hair',
+    hubSlug: 'skin-hair',
+    bullets: [
+      'Audit ferritin iron stores, zinc, collagen amino acids, and insulin triggers',
+      'Calming anti-inflammatory Indian spices and polyphenols from whole foods',
+      'Support dermatological care internally with patient 8–12 week nourishment',
+    ],
+    todayTip:
+      'Pair iron-rich greens or dals with fresh amla or lemon juice today—vitamin C boosts plant iron absorption meaningfully.',
+  },
+  {
+    id: 'kids',
+    label: 'Confident nutrition for growing kids',
+    subtitle: 'Picky eating, frequent colds, or nutrient-dense school tiffins',
+    programSlug: 'children',
+    programTitle: "Children's Nutrition",
+    hubSlug: 'gut-health',
+    bullets: [
+      'Low-pressure texture bridges that turn mealtimes calm for parents and children',
+      '15-minute school tiffins children genuinely finish without ultra-processed snacks',
+      'Growth curve and immunity support built on one shared family kitchen',
+    ],
+    todayTip:
+      'Serve one deeply familiar favorite beside just a spoonful of one new texture—zero coaxing or bite-counting needed.',
+  },
+  {
+    id: 'unsure',
+    label: 'Something else — I’m not quite sure yet',
+    subtitle: 'Multiple overlapping symptoms or preventative general health',
+    programSlug: 'weight-metabolic',
+    programTitle: "Let's work it out together",
+    hubSlug: 'pcos-hormones',
+    isUnsure: true,
+    bullets: [
+      'Begin with a clinical listening session rather than squeezing yourself into a rigid box',
+      'Our clinicians look across energy, digestion, bloodwork, and hormones as one system',
+      'Leave your first conversation knowing clearly which scope of care fits best',
+    ],
+    todayTip:
+      'Finish dinner at least two hours before sleep tonight—single-habit circadian alignment settles digestion and morning hunger signals together.',
+  },
 ];
 
-const TAP_DIETS = [
-  'Vegetarian (Home-Cooked Indian)',
-  'Eggetarian',
-  'Non-Vegetarian',
-  '100% Vegan / Plant-Based',
-  'Jain / Satvic',
+const STARTING_POINTS = [
+  {
+    id: 'labs',
+    label: 'I have a diagnosis or recent bloodwork',
+    note: 'PCOS, thyroid, HbA1c, ferritin, lipid panel, etc.',
+  },
+  {
+    id: 'symptoms',
+    label: 'I feel off and want clear root-cause answers',
+    note: 'Energy dips, bloating, hair fall, or stubborn weight.',
+  },
+  {
+    id: 'structure',
+    label: 'I want calm everyday structure around Indian food',
+    note: 'Preventative health without complicated meal prep.',
+  },
 ];
 
-const TAP_CHALLENGES = [
-  'Bloating, acidity, or sluggish digestion',
-  'Afternoon fatigue & sugar cravings',
-  'Stubborn plateaus despite eating less',
-  'Irregular cycles or hormonal breakouts',
-  'Postpartum depletion or picky family meals',
+const LIFESTYLE_CHIPS = [
+  'Vegetarian home meals',
+  'Fast 15-min workday lunches',
+  'Frequent travel & dining out',
+  'No calorie counting',
+  'Family eats together',
 ];
 
 export default function CareFinderPage() {
-  const [tapStep, setTapStep] = useState<1 | 2 | 3 | 4>(1);
-  const [goalChoice, setGoalChoice] = useState<(typeof TAP_GOALS)[number] | null>(null);
-  const [dietChoice, setDietChoice] = useState<string>('');
-  const [challengeChoice, setChallengeChoice] = useState<string>('');
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [selectedGoal, setSelectedGoal] = useState<GoalOption | null>(null);
+  const [startingPoint, setStartingPoint] = useState<string>('');
+  const [lifestyleChips, setLifestyleChips] = useState<string[]>([]);
 
-  const handleGoalTap = (goal: (typeof TAP_GOALS)[number]) => {
-    setGoalChoice(goal);
-    setTapStep(2);
+  const toggleChip = (chip: string) => {
+    setLifestyleChips((prev) =>
+      prev.includes(chip) ? prev.filter((c) => c !== chip) : [...prev, chip]
+    );
   };
 
-  const handleDietTap = (diet: string) => {
-    setDietChoice(diet);
-    setTapStep(3);
-  };
-
-  const handleChallengeTap = (challenge: string) => {
-    setChallengeChoice(challenge);
+  const finishFinder = () => {
     trackEvent('quiz_completed', {
-      goal: goalChoice?.label || '',
-      diet: dietChoice,
+      goal: selectedGoal?.id || 'unknown',
+      starting_point: startingPoint || 'unspecified',
     });
-    setTapStep(4);
+    setStep(4);
   };
 
   const resetFinder = () => {
-    setTapStep(1);
-    setGoalChoice(null);
-    setDietChoice('');
-    setChallengeChoice('');
+    setStep(1);
+    setSelectedGoal(null);
+    setStartingPoint('');
+    setLifestyleChips([]);
   };
 
-  const matchedProgram =
-    getProgramBySlug(goalChoice?.programSlug || 'weight-metabolic') || PROGRAMS[0];
-
-  const prefilledEnquiryHref = `/enquire?program=${encodeURIComponent(
-    matchedProgram.slug
-  )}&goal=${encodeURIComponent(goalChoice?.label || '')}&diet=${encodeURIComponent(
-    dietChoice
-  )}&challenge=${encodeURIComponent(challengeChoice)}`;
+  const enquireHref = selectedGoal
+    ? `/enquire?program=${encodeURIComponent(
+        selectedGoal.programSlug
+      )}&goal=${encodeURIComponent(selectedGoal.label)}&lifestyle=${encodeURIComponent(
+        [startingPoint, ...lifestyleChips].filter(Boolean).join(' · ')
+      )}`
+    : '/enquire';
 
   return (
-    <div className="bg-[#FBF9F4] py-12 lg:py-20">
-      <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Header */}
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFECE2] border border-[#DFD9C9] text-[10px] uppercase tracking-[0.2em] font-semibold text-[#616B47]">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Care Finder &bull; Goal-Led &amp; Motivating</span>
-          </div>
-
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#2C3026] font-normal">
-            {tapStep < 4 ? (
-              <>
-                Find your plan in <span className="italic text-[#616B47]">3 quick taps.</span>
-              </>
-            ) : (
-              <>
-                Your personalized <span className="italic text-[#616B47]">Care Match.</span>
-              </>
-            )}
-          </h1>
-
-          {tapStep < 4 && (
-            <div className="flex items-center justify-center gap-2 pt-2">
-              {[1, 2, 3].map((n) => (
-                <div
-                  key={n}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    n === tapStep
-                      ? 'w-12 bg-[#233F16]'
-                      : n < tapStep
-                      ? 'w-8 bg-[#616B47]'
-                      : 'w-8 bg-[#DFD9C9]'
-                  }`}
-                />
-              ))}
+    <div className="min-h-[82vh] bg-[#FAF8F3] py-12 sm:py-16">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+        {/* Top Progress Header */}
+        {step < 4 && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="eyebrow-hairline" />
+                <p className="eyebrow-tracked">Care Finder</p>
+              </div>
+              <span className="text-xs font-medium text-[#1C3358]/70 bg-[#E8EEF2] px-3 py-1 rounded-full">
+                Step {step} of 3
+              </span>
             </div>
-          )}
-        </div>
 
-        {/* Interactive 3-Tap Card */}
-        {tapStep === 1 && (
-          <div className="bg-white rounded-3xl border border-[#EAE4D7] shadow-soft p-6 sm:p-10 space-y-6 animate-fadeIn">
-            <div className="space-y-1">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#7A8073] font-semibold">
-                Tap 1 of 3
+            <div className="w-full h-1.5 rounded-full bg-[#E8EEF2] overflow-hidden">
+              <div
+                className="h-full bg-[#197A6B] transition-all duration-300"
+                style={{ width: `${(step / 3) * 100}%` }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* STEP 1: Goal (8 options incl. Something else) */}
+        {step === 1 && (
+          <div className="space-y-6 animate-fadeIn">
+            <div className="space-y-2">
+              <h1 className="font-serif text-3xl sm:text-5xl font-light text-[#1C3358] leading-tight">
+                What would feeling better look like for you?
+              </h1>
+              <p className="text-base text-[#4B5E7B] font-light">
+                Pick the focus closest to what you&apos;re navigating right now.
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#2C3026]">
-                What brings you here today?
-              </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {TAP_GOALS.map((g) => (
+              {GOAL_OPTIONS.map((opt) => (
                 <button
-                  key={g.programSlug}
+                  key={opt.id}
                   type="button"
-                  onClick={() => handleGoalTap(g)}
-                  className="text-left p-5 rounded-2xl border border-[#E5E0D3] bg-[#FBF9F4] hover:bg-[#F2EFE6] hover:border-[#233F16] transition-all group flex items-center justify-between gap-3"
+                  onClick={() => {
+                    setSelectedGoal(opt);
+                    setStep(2);
+                  }}
+                  className="text-left rounded-[22px] bg-white border border-[#1C3358]/10 p-5 sm:p-6 hover:border-[#197A6B] hover:shadow-soft transition-all group"
                 >
-                  <div>
-                    <p className="font-serif text-xl text-[#2C3026] group-hover:text-[#233F16]">
-                      {g.label}
-                    </p>
-                    <p className="text-xs text-[#666B5F] mt-1">{g.sub}</p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#616B47] shrink-0 group-hover:translate-x-1 transition-transform" />
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {tapStep === 2 && (
-          <div className="bg-white rounded-3xl border border-[#EAE4D7] shadow-soft p-6 sm:p-10 space-y-6 animate-fadeIn">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#7A8073] font-semibold">
-                  Tap 2 of 3
-                </p>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#2C3026]">
-                  How do you prefer to eat?
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setTapStep(1)}
-                className="text-xs font-medium text-[#616B47] hover:text-[#233F16] inline-flex items-center gap-1"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" /> Back
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {TAP_DIETS.map((diet) => (
-                <button
-                  key={diet}
-                  type="button"
-                  onClick={() => handleDietTap(diet)}
-                  className="text-left p-5 rounded-2xl border border-[#E5E0D3] bg-[#FBF9F4] hover:bg-[#F2EFE6] hover:border-[#233F16] transition-all group flex items-center justify-between"
-                >
-                  <span className="font-serif text-xl text-[#2C3026]">{diet}</span>
-                  <ArrowRight className="w-4 h-4 text-[#616B47] shrink-0 group-hover:translate-x-1 transition-transform" />
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {tapStep === 3 && (
-          <div className="bg-white rounded-3xl border border-[#EAE4D7] shadow-soft p-6 sm:p-10 space-y-6 animate-fadeIn">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#7A8073] font-semibold">
-                  Tap 3 of 3
-                </p>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#2C3026]">
-                  What feels most frustrating right now?
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setTapStep(2)}
-                className="text-xs font-medium text-[#616B47] hover:text-[#233F16] inline-flex items-center gap-1"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" /> Back
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              {TAP_CHALLENGES.map((challenge) => (
-                <button
-                  key={challenge}
-                  type="button"
-                  onClick={() => handleChallengeTap(challenge)}
-                  className="w-full text-left p-4 sm:p-5 rounded-2xl border border-[#E5E0D3] bg-[#FBF9F4] hover:bg-[#F2EFE6] hover:border-[#233F16] transition-all group flex items-center justify-between"
-                >
-                  <span className="text-sm font-medium text-[#2C3026]">{challenge}</span>
-                  <ArrowRight className="w-4 h-4 text-[#616B47] shrink-0 group-hover:translate-x-1 transition-transform" />
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* STEP 4: Result + Video + Prefills Enquiry */}
-        {tapStep === 4 && (
-          <div className="space-y-8 animate-fadeIn">
-            <div className="bg-[#233F16] text-[#F2EFE6] rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lift">
-              <div className="lg:col-span-7 space-y-4">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#375528] text-[#DCE5D2] text-[10px] uppercase tracking-[0.16em] font-semibold">
-                  Recommended Care Program
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-white leading-tight">
-                  {matchedProgram.title}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#D5DEC9] leading-relaxed">
-                  {matchedProgram.longDesc}
-                </p>
-
-                <div className="bg-[#1B3311] border border-[#375528] rounded-2xl p-4 space-y-1.5 text-xs">
-                  <p className="text-[#A4BD8F] font-semibold uppercase tracking-wider text-[10px]">
-                    Your 3-Tap Summary (Prefilled for Enquiry)
+                  <p className="font-serif text-xl text-[#1C3358] group-hover:text-[#197A6B] transition-colors">
+                    {opt.label}
                   </p>
-                  <p>Goal: <span className="text-white font-medium">{goalChoice?.label}</span></p>
-                  <p>Preference: <span className="text-white font-medium">{dietChoice}</span></p>
-                  <p>Focus: <span className="text-white font-medium">{challengeChoice}</span></p>
-                </div>
+                  <p className="text-sm text-[#4B5E7B] font-light mt-1">
+                    {opt.subtitle}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <Link
-                    href={prefilledEnquiryHref}
-                    className="px-7 py-3.5 rounded-full bg-[#F2EFE6] text-[#233F16] text-xs font-semibold hover:bg-white transition-all inline-flex items-center gap-2 shadow-sm"
-                  >
-                    <span>Continue to Prefilled Enquiry</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+        {/* STEP 2: Where you're starting from */}
+        {step === 2 && (
+          <div className="space-y-6 animate-fadeIn">
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="inline-flex items-center gap-1.5 text-sm text-[#4B5E7B] hover:text-[#1C3358]"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Back</span>
+            </button>
 
-                  <Link
-                    href={`/programs/${matchedProgram.slug}`}
-                    className="px-6 py-3.5 rounded-full border border-[#5C734B] text-[#DCE5D2] text-xs font-medium hover:bg-[#314B22] transition-colors"
+            <div className="space-y-2">
+              <h1 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
+                Where are you starting from?
+              </h1>
+              <p className="text-base text-[#4B5E7B] font-light">
+                This helps Lovneet&apos;s clinicians shape your first conversation.
+              </p>
+            </div>
+
+            <div className="space-y-3.5">
+              {STARTING_POINTS.map((sp) => (
+                <button
+                  key={sp.id}
+                  type="button"
+                  onClick={() => {
+                    setStartingPoint(sp.label);
+                    setStep(3);
+                  }}
+                  className="w-full text-left rounded-[22px] bg-white border border-[#1C3358]/10 p-5 sm:p-6 hover:border-[#197A6B] hover:shadow-soft transition-all"
+                >
+                  <p className="font-serif text-xl text-[#1C3358]">{sp.label}</p>
+                  <p className="text-sm text-[#4B5E7B] font-light mt-1">
+                    {sp.note}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* STEP 3: Multi-select lifestyle chips */}
+        {step === 3 && (
+          <div className="space-y-6 animate-fadeIn">
+            <button
+              type="button"
+              onClick={() => setStep(2)}
+              className="inline-flex items-center gap-1.5 text-sm text-[#4B5E7B] hover:text-[#1C3358]"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Back</span>
+            </button>
+
+            <div className="space-y-2">
+              <h1 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
+                What would make this easy for you?
+              </h1>
+              <p className="text-base text-[#4B5E7B] font-light">
+                Choose any that matter to your daily routine (optional).
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              {LIFESTYLE_CHIPS.map((chip) => {
+                const active = lifestyleChips.includes(chip);
+                return (
+                  <button
+                    key={chip}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleChip(chip)}
+                    className={`px-5 py-3 rounded-full text-sm transition-all inline-flex items-center gap-2 border ${
+                      active
+                        ? 'bg-[#0F3D35] text-white border-[#0F3D35]'
+                        : 'bg-white text-[#1C3358] border-[#1C3358]/15 hover:border-[#197A6B]'
+                    }`}
                   >
-                    Read Full Program Details
-                  </Link>
-                </div>
+                    {active && <Check className="w-4 h-4" aria-hidden="true" />}
+                    <span>{chip}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-4">
+              <button
+                type="button"
+                onClick={finishFinder}
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors shadow-sm"
+              >
+                <span>See your starting point</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* STEP 4: Result View */}
+        {step === 4 && selectedGoal && (
+          <div className="space-y-6 animate-fadeIn">
+            <div className="rounded-[22px] bg-white border border-[#1C3358]/10 p-7 sm:p-10 space-y-6 shadow-soft">
+              <div className="space-y-2">
+                <p className="eyebrow-tracked text-[#6D5A28]">
+                  Your Starting Point
+                </p>
+                <h1 className="font-serif text-3xl sm:text-5xl font-light text-[#1C3358]">
+                  {selectedGoal.programTitle}
+                </h1>
+                <p className="text-sm text-[#197A6B] font-medium">
+                  Focused on: {selectedGoal.label}
+                </p>
               </div>
 
-              {/* Video Preview inside Result */}
-              <div className="lg:col-span-5 space-y-3">
-                <div className="relative rounded-2xl overflow-hidden border border-[#456235] bg-black aspect-[4/4.2]">
-                  <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    controls
-                    className="w-full h-full object-cover object-top"
+              <ul className="space-y-3 border-t border-[#1C3358]/10 pt-5">
+                {selectedGoal.bullets.map((b) => (
+                  <li
+                    key={b}
+                    className="flex items-start gap-3 text-base text-[#4B5E7B] font-light"
                   >
-                    <source src="/videos/consultation-app-loop.mp4" type="video/mp4" />
-                  </video>
-                  <div className="absolute top-3 left-3 bg-[#233F16]/85 text-white px-2.5 py-1 rounded-full text-[10px] font-medium inline-flex items-center gap-1.5 pointer-events-none">
-                    <Video className="w-3 h-3 text-[#A4BD8F]" />
-                    <span>See 1:1 Care in Action</span>
-                  </div>
+                    <Check
+                      className="w-5 h-5 text-[#197A6B] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Warm Cream One Thing to Try Today Box */}
+              <div className="rounded-[22px] bg-[#EFE6C8] border border-[#C6A24A]/40 p-6 space-y-2">
+                <div className="flex items-center gap-2 text-[#6D5A28]">
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  <p className="eyebrow-tracked text-[#6D5A28]">
+                    One thing to try today
+                  </p>
                 </div>
+                <p className="text-base text-[#1C3358] font-normal leading-relaxed">
+                  {selectedGoal.todayTip}
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <Link
+                  href={enquireHref}
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors"
+                >
+                  <span>Start my conversation</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={`/health-hubs/${selectedGoal.hubSlug}`}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-[#1C3358]/20 text-[#1C3358] text-sm hover:border-[#197A6B]"
+                >
+                  <span>Get more ideas like this</span>
+                </Link>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#666B5F]">
+            <div className="flex items-center justify-between text-xs text-[#4B5E7B] px-1">
+              <Link
+                href={`/programs/${selectedGoal.programSlug}`}
+                className="underline hover:text-[#197A6B]"
+              >
+                Or read full details of {selectedGoal.programTitle}
+              </Link>
               <button
                 type="button"
                 onClick={resetFinder}
-                className="inline-flex items-center gap-1.5 hover:text-[#233F16] font-medium"
+                className="inline-flex items-center gap-1.5 hover:text-[#1C3358]"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Start Care Finder Again</span>
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Start over</span>
               </button>
-              <Link href="/programs" className="hover:text-[#233F16] font-medium inline-flex items-center gap-1">
-                <span>Browse All 6 Programs</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
             </div>
           </div>
         )}

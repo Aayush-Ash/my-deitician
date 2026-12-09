@@ -1,50 +1,55 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, RotateCcw, ArrowRight } from 'lucide-react';
+import { MessageCircle, RefreshCw } from 'lucide-react';
 
-export default function ErrorPage({
+export default function GlobalErrorPage({
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    console.error('Application error:', error);
+  }, [error]);
+
   return (
-    <div className="bg-[#FBF9F4] py-20 px-4 flex items-center justify-center">
-      <div className="max-w-lg w-full bg-white rounded-3xl border border-[#EAE4D7] p-8 sm:p-12 text-center shadow-soft space-y-6">
-        <div className="w-12 h-12 rounded-full bg-[#EFECE2] border border-[#DFD9C9] mx-auto flex items-center justify-center text-[#616B47]">
-          <AlertTriangle className="w-5 h-5" aria-hidden="true" />
-        </div>
-
-        <div className="space-y-2">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#7A8073] font-semibold">
-            Unexpected Error
-          </p>
-          <h1 className="font-serif text-4xl text-[#2C3026]">
-            Something went <span className="italic text-[#616B47]">unexpectedly wrong.</span>
-          </h1>
-        </div>
-
-        <p className="text-xs sm:text-sm text-[#5E6459] leading-relaxed">
-          We ran into a temporary issue loading this page. Try refreshing, or head straight to our enquiry desk.
+    <div className="bg-[#FAF8F3] py-20 sm:py-28">
+      <div className="max-w-xl mx-auto px-5 sm:px-8 text-center space-y-6">
+        <p className="eyebrow-tracked mx-auto">Unexpected Issue</p>
+        <h1 className="font-serif text-4xl font-light text-[#1C3358]">
+          Something went wrong on our side.
+        </h1>
+        <p className="text-base text-[#4B5E7B] font-light leading-relaxed">
+          Please try refreshing this view. If you were requesting a
+          consultation, you can also reach our care team directly on WhatsApp.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
           <button
             type="button"
-            onClick={reset}
-            className="px-7 py-3 rounded-full bg-[#1F441E] text-white text-xs font-semibold hover:bg-[#163115] inline-flex items-center gap-2"
+            onClick={() => reset()}
+            className="px-6 py-3 rounded-full bg-[#197A6B] text-white text-sm font-medium inline-flex items-center gap-2"
           >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Try Again</span>
+            <RefreshCw className="w-4 h-4" />
+            <span>Try again</span>
           </button>
-          <Link
-            href="/enquire"
-            className="px-6 py-3 rounded-full border border-[#D2CCBC] text-[#2C3026] text-xs font-semibold hover:bg-[#F2EFE6] inline-flex items-center gap-1.5"
+          <a
+            href="https://wa.me/919811000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-full border border-[#197A6B] text-[#197A6B] text-sm font-medium inline-flex items-center gap-2"
           >
-            <span>Enquire Directly</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp care team</span>
+          </a>
+          <Link
+            href="/"
+            className="px-6 py-3 rounded-full border border-[#1C3358]/20 bg-white text-sm text-[#1C3358]"
+          >
+            Return home
           </Link>
         </div>
       </div>

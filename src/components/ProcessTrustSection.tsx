@@ -1,131 +1,90 @@
 import React from 'react';
 import Link from 'next/link';
-import { MessageCircle, FileText, Heart, ArrowRight, Sprout, BookOpen, FlaskConical } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-const PROCESS_STEPS = [
+const APPROACH_STEPS = [
   {
-    num: '1',
-    title: 'Discovery Call',
-    desc: 'We begin by understanding your lifestyle, habits, health history and goals in depth.',
-    icon: MessageCircle,
+    roman: 'I',
+    title: 'Listen & assess',
+    detail:
+      'Every consultation opens with your story—sleep, appetite rhythms, cravings, stress load, and what past plans missed.',
   },
   {
-    num: '2',
-    title: 'Personalized Protocol',
-    desc: 'A custom nutrition, hormone support and wellness strategy designed just for you.',
-    icon: FileText,
+    roman: 'II',
+    title: 'Review labs & habits',
+    detail:
+      'We read hormonal, thyroid, lipid, insulin, and micronutrient markers carefully together rather than guessing from averages.',
   },
   {
-    num: '3',
-    title: 'Guided Transformation',
-    desc: 'Ongoing expert guidance, accountability and support for real, lasting change.',
-    icon: Heart,
+    roman: 'III',
+    title: 'Build around your kitchen',
+    detail:
+      'Your meal structure grows out of your family cooking style, work schedule, travel calendar, and comforting Indian staples.',
+  },
+  {
+    roman: 'IV',
+    title: 'Adjust together',
+    detail:
+      'Structured check-ins adapt naturally around periods, travel weeks, and progress milestones until steady habits hold on their own.',
   },
 ];
 
 export const ProcessTrustSection: React.FC = () => {
   return (
-    <section id="the-process" className="w-full bg-[#F7F4EC] pt-16 pb-20">
-      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-xl mx-auto space-y-3 mb-14">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#7A8073] font-semibold">
-            Our Approach &bull; The Process
-          </p>
-          <div className="flex items-center justify-center gap-3">
-            <span className="w-10 h-[1px] bg-[#D8D2C2]" />
-            <span className="text-[9px] text-[#7A8073]">&#9660;</span>
-            <span className="w-10 h-[1px] bg-[#D8D2C2]" />
+    <section className="dark-band py-16 sm:py-20">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
+        {/* Heading */}
+        <div className="max-w-2xl space-y-3">
+          <div className="flex items-center gap-3">
+            <span className="eyebrow-hairline" />
+            <p className="eyebrow-tracked text-[#C6A24A]">The Approach</p>
           </div>
-          <h2 className="font-serif text-4xl sm:text-5xl text-[#2C3026] font-normal">
-            Your path for your <span className="italic">renewal.</span>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-light text-white leading-tight">
+            Four steps. One clinician. <br className="hidden sm:inline" />
+            <span className="italic text-[#DCEBE4]">No guesswork.</span>
           </h2>
         </div>
 
-        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
-          <div className="hidden md:block absolute top-8 left-[18%] right-[18%] border-t border-dashed border-[#D4CEBE] pointer-events-none" />
-
-          {PROCESS_STEPS.map((step) => {
-            const Icon = step.icon;
-            return (
-              <div
-                key={step.num}
-                className="relative flex flex-col items-center text-center space-y-4 z-10"
-              >
-                <div className="relative w-16 h-16 rounded-full bg-white border border-[#EAE4D7] shadow-card flex items-center justify-center text-[#7A8073]">
-                  <Icon className="w-5 h-5 stroke-[1.6]" aria-hidden="true" />
-                  <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#233F16] text-white text-[10px] font-bold flex items-center justify-center shadow-sm">
-                    {step.num}
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-xl font-medium text-[#2C3026]">
-                  {step.title}
-                </h3>
-
-                <p className="text-xs text-[#666B5F] leading-relaxed max-w-[240px]">
-                  {step.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="rounded-[28px] bg-gradient-to-br from-[#233E18] via-[#2C4B1E] to-[#1C3313] text-white px-7 py-10 sm:px-12 sm:py-12 shadow-lift relative overflow-hidden">
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4 space-y-4">
-              <h3 className="font-serif text-3xl sm:text-[34px] leading-[1.12] font-normal text-[#FAF7F0]">
-                Trusted by thousands seeking sustainable healing.
+        {/* 4 Glass Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {APPROACH_STEPS.map((item) => (
+            <div
+              key={item.roman}
+              className="glass-dark rounded-[22px] p-6 sm:p-7 space-y-3"
+            >
+              <span className="inline-block font-serif text-2xl italic text-[#C6A24A]">
+                {item.roman}
+              </span>
+              <h3 className="font-serif text-xl font-normal text-white">
+                {item.title}
               </h3>
-              <div className="w-8 h-[1px] bg-white/30" />
-            </div>
-
-            <div className="lg:col-span-5 space-y-6">
-              <div className="grid grid-cols-2 gap-6 text-center">
-                <div className="space-y-1.5">
-                  <Sprout className="w-4 h-4 mx-auto text-[#B8C7A8] stroke-[1.6]" aria-hidden="true" />
-                  <p className="font-serif text-2xl sm:text-3xl text-[#FAF7F0]">
-                    1000+
-                  </p>
-                  <p className="text-[9px] uppercase tracking-[0.16em] text-[#C8D4BC]">
-                    Transformations <br />and Counting
-                  </p>
-                </div>
-
-                <div className="space-y-1.5">
-                  <BookOpen className="w-4 h-4 mx-auto text-[#B8C7A8] stroke-[1.6]" aria-hidden="true" />
-                  <p className="font-serif text-2xl sm:text-3xl text-[#FAF7F0]">
-                    14+
-                  </p>
-                  <p className="text-[9px] uppercase tracking-[0.16em] text-[#C8D4BC]">
-                    Years <br />of Experience
-                  </p>
-                </div>
-              </div>
-
-              <div className="text-center space-y-1.5 pt-1">
-                <FlaskConical className="w-4 h-4 mx-auto text-[#B8C7A8] stroke-[1.6]" aria-hidden="true" />
-                <p className="font-serif text-2xl text-[#FAF7F0]">
-                  Science-backed Care
-                </p>
-                <p className="text-[9px] uppercase tracking-[0.16em] text-[#C8D4BC]">
-                  Rooted in Evidence <br />and Expertise
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-3 flex flex-col items-start lg:items-end space-y-3">
-              <Link
-                href="/enquire"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white text-[#233F16] text-xs font-semibold hover:bg-[#F7F4EC] hover:shadow-lg active:scale-[0.98] transition-all inline-flex items-center justify-center gap-2"
-              >
-                <span>Enquire Now</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-              <p className="text-[10px] text-[#C8D4BC] lg:text-right leading-snug">
-                Personal care. Real results. <br />A better you, for life.
+              <p className="text-sm text-[#FAF8F3]/75 font-light leading-relaxed">
+                {item.detail}
               </p>
             </div>
+          ))}
+        </div>
+
+        {/* Sage Care Finder Callout Card */}
+        <div className="rounded-[22px] bg-[#DCEBE4] border border-[#BFD6CC] p-7 sm:p-9 text-[#1C3358] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <p className="eyebrow-tracked text-[#0F3D35]">Care Finder</p>
+            <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#1C3358]">
+              Not sure which program fits what you&apos;re feeling?
+            </h3>
+            <p className="text-sm sm:text-base text-[#1C3358]/80 font-light">
+              Answer three calm taps to see your starting point—plus one
+              practical kitchen habit you can try today.
+            </p>
           </div>
+
+          <Link
+            href="/care-finder"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors shrink-0 shadow-sm"
+          >
+            <span>Start the Care Finder</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

@@ -39,7 +39,6 @@ export const AnalyticsAndConsent: React.FC = () => {
 
   return (
     <>
-      {/* Load GA4 and Meta Pixel only when user grants consent */}
       {consent === 'all' && gaId && (
         <>
           <Script
@@ -74,38 +73,37 @@ export const AnalyticsAndConsent: React.FC = () => {
         </Script>
       )}
 
-      {/* Cookie Consent Banner */}
       {bannerVisible && (
         <div
           role="dialog"
           aria-live="polite"
           aria-label="Cookie preferences"
-          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-[#FBF9F4] text-[#2C3026] rounded-2xl border border-[#DFD9C9] shadow-lift p-5 animate-fadeIn"
+          className="fixed bottom-16 lg:bottom-6 left-4 right-4 sm:right-auto sm:left-6 sm:max-w-md z-50 bg-white text-[#1C3358] rounded-[22px] border border-[#1C3358]/15 shadow-lift p-5 animate-fadeIn"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Cookie className="w-4 h-4 text-[#616B47] shrink-0" aria-hidden="true" />
-              <h2 className="font-serif text-lg font-medium text-[#2C3026]">
-                Cookie Preferences
+              <Cookie className="w-4 h-4 text-[#197A6B] shrink-0" aria-hidden="true" />
+              <h2 className="font-serif text-lg font-normal text-[#1C3358]">
+                Cookie preferences
               </h2>
             </div>
             <button
               type="button"
               onClick={() => handleChoice('essential')}
-              aria-label="Dismiss and use essential cookies only"
-              className="p-1 rounded-full text-[#7A8073] hover:text-[#2C3026] hover:bg-[#EFECE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16]"
+              aria-label="Dismiss and keep essential cookies only"
+              className="p-1.5 rounded-full text-[#6A7B93] hover:text-[#1C3358] hover:bg-[#FAF8F3]"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <p className="text-xs text-[#5E6459] leading-relaxed mt-2">
-            We use essential cookies to keep bookings and preferences working, plus optional analytics cookies to improve your experience. Read our{' '}
+          <p className="text-sm text-[#4B5E7B] leading-relaxed mt-2">
+            We use essential cookies to keep forms and preferences working, plus optional analytics cookies to improve our guides.{' '}
             <Link
               href="/privacy-policy"
-              className="text-[#233F16] font-semibold underline hover:text-[#616B47]"
+              className="text-[#197A6B] font-medium underline hover:text-[#0F3D35]"
             >
-              Privacy Policy
+              Privacy policy
             </Link>
             .
           </p>
@@ -113,17 +111,17 @@ export const AnalyticsAndConsent: React.FC = () => {
           <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={() => handleChoice('all')}
-              className="flex-1 py-2.5 px-4 rounded-full bg-[#1F441E] text-white text-[11px] font-semibold hover:bg-[#163115] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16] focus-visible:ring-offset-2"
+              onClick={() => handleChoice('essential')}
+              className="py-2 px-4 rounded-full border border-[#1C3358]/20 text-[#1C3358] text-xs font-medium hover:bg-[#FAF8F3] transition-colors"
             >
-              Accept All
+              Essential only
             </button>
             <button
               type="button"
-              onClick={() => handleChoice('essential')}
-              className="py-2.5 px-4 rounded-full border border-[#D2CCBC] text-[#2C3026] text-[11px] font-semibold hover:bg-[#F2EFE6] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16]"
+              onClick={() => handleChoice('all')}
+              className="flex-1 py-2 px-5 rounded-full bg-[#197A6B] text-white text-xs font-medium hover:bg-[#136054] transition-colors"
             >
-              Essential Only
+              Accept all
             </button>
           </div>
         </div>

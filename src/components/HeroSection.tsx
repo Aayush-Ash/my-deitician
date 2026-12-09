@@ -1,195 +1,216 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, User, Star, Heart, Play, ImageIcon, Share2, Check } from 'lucide-react';
-import { trackEvent } from '@/lib/analytics';
+import Image from 'next/image';
+import { ArrowRight, Play, X } from 'lucide-react';
+
+const STATS = [
+  { value: '14+ yrs', label: 'Clinical practice' },
+  { value: '10,000+', label: 'Clients worldwide' },
+  { value: '100%', label: 'Real-food plans' },
+];
+
+const DISCIPLINES = [
+  'PCOS & Hormones',
+  'Thyroid Care',
+  'Gut Health',
+  'Metabolic Weight',
+  'Motherhood & Kids',
+];
 
 export const HeroSection: React.FC = () => {
-  const [showVideo, setShowVideo] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  const handleShare = async () => {
-    trackEvent('social_share', { location: 'hero' });
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Nutrition by Lovneet — Science. Soul. Sustainable Wellness.',
-          text: 'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out.',
-          url: window.location.href,
-        });
-        return;
-      } catch {
-        // Fallback to copy
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Ignore
-    }
-  };
+  const [videoOpen, setVideoOpen] = useState(false);
 
   return (
-    <section
-      id="hero"
-      aria-labelledby="hero-heading"
-      className="w-full bg-[#FBF9F4] pt-7 pb-12 lg:pt-12 lg:pb-16"
-    >
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-        {/*
-          Mobile (< lg): Headline left (col-span-7) + Image TOP RIGHT (col-span-5),
-          Subtitle/CTAs/Stats below (col-span-12).
-          Desktop (lg+): 6/6 split.
-        */}
-        <div className="grid grid-cols-12 gap-x-4 gap-y-5 lg:gap-x-12 lg:gap-y-6 items-start lg:items-center">
-          {/* Block 1: Eyebrow & Headline */}
-          <div className="col-span-7 lg:col-span-6 lg:self-end space-y-3 sm:space-y-5">
-            <p className="text-[9px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#666B5F] font-medium leading-snug">
-              Clinical Nutritionist &bull; Author &bull; Mother
-            </p>
+    <section className="relative overflow-hidden bg-[#FAF8F3] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:py-16">
+      {/* Soft Mist / Sage ambient gradient accents matching Hi-Fi spec */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#DCEBE4]/60 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 w-[380px] h-[380px] rounded-full bg-[#E8EEF2]/80 blur-3xl"
+      />
 
-            <h1
-              id="hero-heading"
-              className="font-serif text-[32px] sm:text-5xl lg:text-6xl xl:text-[68px] font-normal text-[#2C3026] leading-[1.04] tracking-tight"
-            >
-              Heal your <br />
-              relationship <br />
-              <span className="italic text-[#616B47]">with food.</span>
+      <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-12 gap-6 lg:gap-12 items-center">
+          {/* Left Copy Column: col-span-7 on mobile next to top-right portrait */}
+          <div className="col-span-7 lg:col-span-7 space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="eyebrow-hairline hidden sm:inline-block" />
+              <p className="eyebrow-tracked text-[10px] sm:text-[11px] leading-relaxed">
+                Lovneet Batra · Clinical Nutritionist
+              </p>
+            </div>
+
+            <h1 className="font-serif text-[2rem] leading-[1.06] sm:text-5xl lg:text-[4.1rem] lg:leading-[1.03] font-light text-[#1C3358]">
+              Clinical nutrition, <br />
+              <span className="italic text-[#197A6B]">personally</span> led.
             </h1>
+
+            {/* Subtitle, CTAs & stats flow smoothly across full width on xs, inline on lg+ */}
+            <div className="hidden lg:block space-y-7 pt-1">
+              <p className="text-lg text-[#4B5E7B] font-light max-w-xl leading-relaxed">
+                Rooted in medical science. Built around real Indian food. Every
+                plan begins with listening to your life, labs, and kitchen.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/enquire"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors shadow-sm"
+                >
+                  <span>Request a consultation</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/care-finder"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#1C3358]/20 bg-white/80 text-[#1C3358] text-sm font-normal hover:border-[#197A6B] hover:text-[#197A6B] transition-colors"
+                >
+                  <span>Not sure where to start?</span>
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4 max-w-xl pt-2">
+                {STATS.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-[22px] bg-white/85 border border-[#1C3358]/10 px-4 py-3.5 shadow-card"
+                  >
+                    <p className="font-serif text-2xl font-normal text-[#1C3358]">
+                      {stat.value}
+                    </p>
+                    <p className="text-xs text-[#4B5E7B] font-light mt-0.5">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Block 2: Hero Visual (TOP RIGHT on mobile, full right column on desktop) with Video Loop toggle */}
-          <div className="col-span-5 lg:col-span-6 lg:row-span-2 flex justify-end">
-            <div className="relative w-full max-w-[200px] sm:max-w-[300px] lg:max-w-[606px] rounded-2xl sm:rounded-[28px] overflow-hidden shadow-soft border border-[#EAE4D7] bg-[#EFECE2]">
-              {showVideo ? (
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  poster="/images/cropped/hero-lovneet.png"
-                  className="w-full h-full aspect-[606/700] object-cover block"
-                >
-                  <source src="/videos/hero-salad-loop.mp4" type="video/mp4" />
-                </video>
-              ) : (
+          {/* Right Portrait Card: top-right on mobile (col-span-5), dark botanical-navy card on desktop */}
+          <div className="col-span-5 lg:col-span-5">
+            <div className="relative rounded-[22px] overflow-hidden dark-band p-2 sm:p-3 shadow-lift">
+              <div className="relative aspect-[4/5] rounded-[18px] overflow-hidden bg-[#144D43]">
                 <Image
                   src="/images/cropped/hero-lovneet.png"
-                  alt="Clinical Nutritionist Lovneet Batra in a white lab coat alongside fresh green vegetables, lemons, and nutrition books"
-                  width={606}
-                  height={700}
+                  alt="Clinical nutritionist Lovneet Batra smiling in white clinical coat with fresh whole greens"
+                  fill
                   priority
-                  sizes="(max-width: 640px) 42vw, (max-width: 1024px) 40vw, 606px"
-                  className="w-full h-auto object-cover object-top block"
+                  sizes="(max-width: 1024px) 42vw, 480px"
+                  className="object-cover object-top"
                 />
-              )}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0F3D35]/90 via-transparent to-transparent"
+                />
 
-              <button
-                type="button"
-                onClick={() => setShowVideo(!showVideo)}
-                aria-label={showVideo ? 'Show nutritionist portrait' : 'Play hero kitchen video'}
-                className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 bg-[#233F16]/85 hover:bg-[#233F16] backdrop-blur-md text-white px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-[9px] sm:text-[11px] font-medium inline-flex items-center gap-1.5 border border-white/20 shadow transition-colors"
-              >
-                {showVideo ? (
-                  <>
-                    <ImageIcon className="w-3 h-3 text-[#A4BD8F]" aria-hidden="true" />
-                    <span className="hidden sm:inline">Show Portrait</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-3 h-3 text-[#A4BD8F] fill-[#A4BD8F]" aria-hidden="true" />
-                    <span className="hidden sm:inline">Watch Hero Film</span>
-                  </>
-                )}
-              </button>
+                {/* Video introduction pill */}
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(true)}
+                  aria-label="Watch Lovneet clinic introduction video"
+                  className="hidden sm:inline-flex absolute top-3 right-3 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-[#1C3358] text-[11px] font-medium hover:bg-white transition-colors shadow-sm"
+                >
+                  <Play className="w-3 h-3 fill-current text-[#197A6B]" />
+                  <span>Clinic film</span>
+                </button>
+
+                {/* Discipline strip overlaid quietly on dark base */}
+                <div className="hidden sm:block absolute bottom-3 left-3 right-3 rounded-2xl glass-dark px-4 py-3 text-[#FAF8F3]">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#C6A24A] mb-1.5">
+                    Specializing In
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {DISCIPLINES.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-white/90 font-light"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Block 3: Subtitle, Clear CTAs & 3 Stat Dividers */}
-          <div className="col-span-12 lg:col-span-6 lg:self-start space-y-6">
-            <p className="text-sm sm:text-base lg:text-lg text-[#5E6459] max-w-md leading-relaxed font-normal">
-              Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out.
+          {/* Mobile Subtitle, Dual CTAs & Stacked Stat Pills (< lg) */}
+          <div className="col-span-12 lg:hidden space-y-5 pt-1">
+            <p className="text-base text-[#4B5E7B] font-light leading-relaxed">
+              Rooted in medical science. Built around real Indian food. Every
+              plan begins with listening to your life, labs, and kitchen.
             </p>
 
-            {/* Primary Conversion CTAs leading to /enquire, /programs, /care-finder */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href="/enquire"
-                onClick={() => trackEvent('book_consultation', { source: 'hero_cta' })}
-                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-[#1F441E] text-white text-[11px] font-semibold uppercase tracking-[0.13em] hover:bg-[#163115] hover:shadow-lg active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16] focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors"
               >
-                <span>Enquire Now</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Request a consultation</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-
               <Link
-                href="/programs"
-                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-transparent text-[#2C3026] border border-[#D2CCBC] text-[11px] font-semibold uppercase tracking-[0.13em] hover:bg-[#F2EFE6] hover:border-[#ABA390] active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16]"
+                href="/care-finder"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#1C3358]/20 bg-white text-[#1C3358] text-sm font-normal"
               >
-                <span>Care Programs</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Not sure where to start?</span>
               </Link>
-
-              <button
-                type="button"
-                onClick={handleShare}
-                aria-label="Share this page"
-                title="Share page"
-                className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-full border border-[#E4DFD2] text-[#5E6459] hover:text-[#233F16] hover:bg-[#F2EFE6] text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#233F16]"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#1F441E]" aria-hidden="true" />
-                    <span>Link Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span className="hidden sm:inline">Share</span>
-                  </>
-                )}
-              </button>
             </div>
 
-            {/* 3 Stat Blocks */}
-            <div className="pt-3 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg">
-              <div className="pr-2 sm:pr-5 border-r border-[#E4DFD2] space-y-1.5">
-                <User className="w-3.5 h-3.5 text-[#7A8073] stroke-[1.6]" aria-hidden="true" />
-                <p className="font-serif text-2xl sm:text-[28px] text-[#2C3026] leading-none">
-                  10K+
-                </p>
-                <p className="text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#666B5F] leading-snug font-medium">
-                  Clients <br />Transformed
-                </p>
-              </div>
-
-              <div className="pr-2 sm:pr-5 border-r border-[#E4DFD2] space-y-1.5">
-                <Star className="w-3.5 h-3.5 text-[#7A8073] stroke-[1.6]" aria-hidden="true" />
-                <p className="font-serif text-2xl sm:text-[28px] text-[#2C3026] leading-none">
-                  14+
-                </p>
-                <p className="text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#666B5F] leading-snug font-medium">
-                  Years of <br />Experience
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <Heart className="w-3.5 h-3.5 text-[#7A8073] stroke-[1.6]" aria-hidden="true" />
-                <p className="font-serif text-2xl sm:text-[28px] text-[#2C3026] leading-none">
-                  100%
-                </p>
-                <p className="text-[9px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#666B5F] leading-snug font-medium">
-                  Holistic &amp; <br />Individualized Care
-                </p>
-              </div>
+            <div className="grid grid-cols-3 gap-2.5">
+              {STATS.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl bg-white border border-[#1C3358]/10 px-3 py-3 text-center shadow-card"
+                >
+                  <p className="font-serif text-lg font-normal text-[#1C3358]">
+                    {stat.value}
+                  </p>
+                  <p className="text-[11px] text-[#4B5E7B] leading-tight mt-0.5">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
+
+      {/* Optional Lightbox Video Modal */}
+      {videoOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Clinical nutrition approach film"
+          className="fixed inset-0 z-50 bg-[#1C3358]/80 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div className="relative w-full max-w-2xl rounded-[22px] overflow-hidden bg-[#0F3D35] border border-white/20 shadow-lift">
+            <button
+              type="button"
+              onClick={() => setVideoOpen(false)}
+              aria-label="Close video dialog"
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white text-[#1C3358] inline-flex items-center justify-center shadow"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <video
+              controls
+              autoPlay
+              muted
+              playsInline
+              poster="/images/hero-salad-poster.png"
+              className="w-full aspect-video object-cover"
+            >
+              <source src="/videos/hero-salad-loop.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

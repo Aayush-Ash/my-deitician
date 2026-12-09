@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Plus_Jakarta_Sans, Dancing_Script } from 'next/font/google';
+import { Cormorant_Garamond, Outfit, Allura } from 'next/font/google';
 import { TopBar } from '@/components/TopBar';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -12,22 +12,22 @@ const siteUrl =
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600'],
   style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const dancing = Dancing_Script({
+const allura = Allura({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['400'],
   variable: '--font-script',
   display: 'swap',
 });
@@ -35,11 +35,11 @@ const dancing = Dancing_Script({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Nutrition by Lovneet — Science. Soul. Sustainable Wellness.',
+    default: 'Nutrition by Lovneet — Clinical Nutrition, Personally Led.',
     template: '%s | Nutrition by Lovneet',
   },
   description:
-    'Science-backed clinical nutrition rooted in Indian wisdom. Explore Care Programs, Care Finder, Health Hubs, Recipes, and 1:1 consultations.',
+    'Clinical nutrition, personally led. Evidence-based Indian nutrition plans for PCOS, metabolic health, thyroid, gut care, motherhood, and children.',
   keywords: [
     'Nutrition by Lovneet',
     'Lovneet Batra',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     'PCOS nutrition',
     'thyroid nutrition',
     'gut health dietitian',
-    'sustainable weight loss',
+    'weight and metabolic health',
   ],
   alternates: {
     canonical: '/',
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'Nutrition by Lovneet — Heal Your Relationship With Food',
+    title: 'Nutrition by Lovneet — Clinical Nutrition, Personally Led.',
     description:
-      'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out.',
+      'Rooted in science. Made for Indian kitchens. Online clinical nutrition consultations for clients in India and worldwide.',
     url: '/',
     siteName: 'Nutrition by Lovneet',
     images: [
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
         url: '/images/cropped/hero-lovneet.png',
         width: 606,
         height: 700,
-        alt: 'Clinical Nutritionist Lovneet Batra in white lab coat with fresh greens',
+        alt: 'Lovneet Batra — Clinical Nutritionist',
       },
     ],
     locale: 'en_US',
@@ -75,9 +75,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nutrition by Lovneet — Heal Your Relationship With Food',
+    title: 'Nutrition by Lovneet — Clinical Nutrition, Personally Led.',
     description:
-      'Science-backed nutrition rooted in Indian wisdom to help you feel better, inside out.',
+      'Clinical nutrition consultations led by Lovneet Batra for clients in India and worldwide.',
     images: ['/images/cropped/hero-lovneet.png'],
   },
   robots: {
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#233F16',
+  themeColor: '#0F3D35',
   width: 'device-width',
   initialScale: 1,
 };
@@ -100,12 +100,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${cormorant.variable} ${jakarta.variable} ${dancing.variable}`}
+      className={`scroll-smooth ${cormorant.variable} ${outfit.variable} ${allura.variable}`}
     >
-      <body className="antialiased min-h-screen flex flex-col bg-[#F7F4EC] text-[#2C3026] font-sans selection:bg-[#233F16] selection:text-[#F7F4EC]">
+      <body className="antialiased min-h-screen flex flex-col bg-[#FAF8F3] text-[#1C3358] font-sans selection:bg-[#0F3D35] selection:text-[#FAF8F3]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#233F16] focus:text-white focus:text-xs focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#0F3D35] focus:text-white focus:text-xs focus:font-medium"
         >
           Skip to main content
         </a>
@@ -113,7 +113,7 @@ export default function RootLayout({
         {/* Global Shell: Top bar, Nav, Main content, Footer, WhatsApp dock */}
         <TopBar />
         <Navbar />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 pb-20 lg:pb-0">
           {children}
         </main>
         <Footer />

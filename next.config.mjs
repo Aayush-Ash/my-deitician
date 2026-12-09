@@ -12,6 +12,25 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/cart',
+        destination: '/enquire',
+        permanent: true,
+      },
+      {
+        source: '/buy',
+        destination: '/enquire',
+        permanent: true,
+      },
+      {
+        source: '/checkout',
+        destination: '/enquire',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

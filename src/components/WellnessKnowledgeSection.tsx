@@ -1,78 +1,108 @@
 import React from 'react';
 import Link from 'next/link';
-import { Tv, Mic, Utensils, Activity, Leaf, ArrowRight } from 'lucide-react';
-import { KNOWLEDGE_CATEGORIES } from '@/data/recipes';
-
-const CAT_ICONS = {
-  reels: Tv,
-  podcast: Mic,
-  recipes: Utensils,
-  hormones: Activity,
-  gut: Leaf,
-};
-
-const CAT_LINKS: Record<string, string> = {
-  reels: '/learn',
-  podcast: '/learn#ebooks',
-  recipes: '/recipes',
-  hormones: '/health-hubs/pcos-hormones',
-  gut: '/health-hubs/gut-health',
-};
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { BLOGS, RECIPES } from '@/data/recipes';
 
 export const WellnessKnowledgeSection: React.FC = () => {
+  const featuredArticles = [BLOGS[0], BLOGS[2]].filter(Boolean);
+  const featuredRecipe = RECIPES[0];
+
   return (
-    <section id="wellness-knowledge" className="w-full bg-[#F7F4EC] py-16 border-t border-[#E8E2D4]">
-      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-xl mx-auto space-y-2.5 mb-10">
-          <p className="text-[10px] uppercase tracking-[0.22em] text-[#7A8073] font-semibold">
-            Learn &bull; Nourish &bull; Grow
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#2C3026] font-normal">
-            Wellness knowledge you can use every day.
-          </h2>
-          <p className="text-xs text-[#666B5F]">
-            Explore Health Hubs, our filterable Recipe Library, Journal Articles, and 5 free wellness eBooks.
-          </p>
-        </div>
+    <section className="py-16 sm:py-20 bg-[#E8EEF2]/55 border-y border-[#1C3358]/10">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="eyebrow-hairline" />
+              <p className="eyebrow-tracked">Learn &amp; Cook</p>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
+              Fresh from the journal.
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {KNOWLEDGE_CATEGORIES.map((cat) => {
-            const Icon = CAT_ICONS[cat.icon];
-            const href = CAT_LINKS[cat.id] || '/learn';
-            return (
-              <Link
-                key={cat.id}
-                href={href}
-                className="text-center bg-[#FBF9F4] hover:bg-white rounded-2xl border border-[#E5E0D3] p-5 flex flex-col items-center justify-between space-y-3 hover:shadow-soft hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <div className="w-9 h-9 rounded-full bg-[#EFECE2] flex items-center justify-center text-[#616B47]">
-                  <Icon className="w-4 h-4 stroke-[1.6]" aria-hidden="true" />
-                </div>
-                <h3 className="font-serif text-base font-medium text-[#2C3026] leading-snug">
-                  {cat.title}
-                </h3>
-                <p className="text-[11px] text-[#6A7064] leading-snug">
-                  {cat.subtitle}
-                </p>
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/learn"
-            className="px-7 py-3 rounded-full bg-[#1F441E] text-white text-xs font-semibold hover:bg-[#163115] transition-colors inline-flex items-center gap-2 shadow-sm"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#197A6B] hover:text-[#0F3D35]"
           >
-            <span>Explore Learn &amp; 5 Free eBooks</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Explore Learn &amp; eBooks</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
-          <Link
-            href="/health-hubs"
-            className="px-6 py-3 rounded-full border border-[#D2CCBC] text-[#2C3026] text-xs font-semibold hover:bg-white transition-colors"
-          >
-            Browse Health Hubs
-          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredArticles.map((post) => (
+            <Link
+              key={post.id}
+              href={`/learn/${post.slug}`}
+              className="group rounded-[22px] bg-white border border-[#1C3358]/10 overflow-hidden shadow-card hover:shadow-soft transition-all flex flex-col"
+            >
+              <div className="relative h-48 bg-[#DCEBE4] overflow-hidden">
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2.5">
+                  <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-[#6D5A28] font-medium">
+                    {post.category} · {post.readTime}
+                  </span>
+                  <h3 className="font-serif text-2xl font-normal text-[#1C3358] group-hover:text-[#197A6B] transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-[#4B5E7B] font-light leading-relaxed line-clamp-2">
+                    {post.summary}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#197A6B]">
+                  <span>Read article</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          ))}
+
+          {featuredRecipe && (
+            <Link
+              href={`/recipes/${featuredRecipe.slug}`}
+              className="group rounded-[22px] bg-white border border-[#1C3358]/10 overflow-hidden shadow-card hover:shadow-soft transition-all flex flex-col"
+            >
+              <div className="relative h-48 bg-[#EFE6C8] overflow-hidden">
+                <Image
+                  src={featuredRecipe.image}
+                  alt={featuredRecipe.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0F3D35] text-white text-[10px] uppercase tracking-[0.2em] font-medium">
+                  Recipe · {featuredRecipe.time}
+                </span>
+              </div>
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2.5">
+                  <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-[#6D5A28] font-medium">
+                    Clinical Kitchen · Serves {featuredRecipe.servings}
+                  </span>
+                  <h3 className="font-serif text-2xl font-normal text-[#1C3358] group-hover:text-[#197A6B] transition-colors">
+                    {featuredRecipe.title}
+                  </h3>
+                  <p className="text-sm text-[#4B5E7B] font-light leading-relaxed line-clamp-2">
+                    {featuredRecipe.description}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#197A6B]">
+                  <span>Cook this recipe</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          )}
         </div>
       </div>
     </section>

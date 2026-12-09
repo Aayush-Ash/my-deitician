@@ -3,17 +3,27 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    font-size: 16px;
+  }
+
   body {
-    background-color: #F7F4EC;
-    color: #2C3026;
+    background-color: #FAF8F3;
+    color: #1C3358;
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, .font-serif {
+  h1,
+  h2,
+  h3,
+  .font-serif {
     font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.015em;
   }
 
   .font-script {
@@ -21,10 +31,60 @@
   }
 }
 
+/* Signature visual system helpers */
+.eyebrow-tracked {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: #6D5A28;
+}
+
+.eyebrow-hairline {
+  display: inline-block;
+  width: 36px;
+  height: 1px;
+  background-color: #C6A24A;
+}
+
+.dark-band {
+  background: linear-gradient(135deg, #0F3D35 0%, #1C3358 100%);
+  color: #FAF8F3;
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.glass-nav {
+  background: rgba(250, 248, 243, 0.86);
+  border: 1px solid rgba(28, 51, 88, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+/* Accessible high-contrast toggle state triggered from Navbar */
+html.high-contrast body {
+  background-color: #FFFFFF;
+  color: #0F1E36;
+}
+
+html.high-contrast .eyebrow-tracked {
+  color: #4A3B12;
+  font-weight: 600;
+}
+
+html.high-contrast .glass-nav {
+  background: #FFFFFF;
+  border-color: #1C3358;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(6px) scale(0.99);
   }
   to {
     opacity: 1;
@@ -33,21 +93,55 @@
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Custom subtle scrollbar matching warm cream palette */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-press-marquee {
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.animate-press-marquee:hover,
+.animate-press-marquee:active {
+  animation-play-state: paused;
+}
+
+/* Reduced motion preference: disable marquee and transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-press-marquee {
+    animation: none !important;
+  }
+}
+
+/* Subtle scrollbar aligned with Paper & Ink palette */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #EFECE2;
+  background: #EFEBE0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B9B2A0;
+  background: #B9C4D0;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8E8775;
+  background: #1C3358;
 }

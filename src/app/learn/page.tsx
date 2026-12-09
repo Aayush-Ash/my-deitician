@@ -1,248 +1,266 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Download, Mail, Check, Sparkles } from 'lucide-react';
-import { BLOGS, FREE_EBOOKS, FreeEbook } from '@/data/recipes';
+import Image from 'next/image';
+import { ArrowRight, BookOpen, CheckCircle2, Search } from 'lucide-react';
+import { BLOGS, FREE_EBOOKS } from '@/data/recipes';
 import { trackEvent } from '@/lib/analytics';
 
-export default function LearnHubPage() {
+const CATEGORIES = [
+  'All',
+  'PCOS & Hormones',
+  'Thyroid',
+  'Gut Health',
+  'Weight & Metabolic',
+];
+
+export default function LearnPage() {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [query, setQuery] = useState('');
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
-  const [email, setEmail] = useState('');
+  const [noteEmail, setNoteEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleDownloadEbook = (eb: FreeEbook) => {
-    const content = [
-      `NUTRITION BY LOVNEET — FREE WELLNESS GUIDE`,
-      `Title: ${eb.title}`,
-      `Summary: ${eb.subtitle}`,
-      ``,
-      `Key Topics Covered:`,
-      ...eb.topics.map((t, i) => `${i + 1}. ${t}`),
-      ``,
-      `Ready for a personalized 1:1 protocol? Visit /enquire or email hello@nutritionbylovneet.com`,
-    ].join('\n');
-
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${eb.id}-${eb.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    setDownloadedId(eb.id);
-    setTimeout(() => setDownloadedId(null), 3000);
-  };
-
-  const handleNewsletter = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    trackEvent('newsletter_subscribe', { location: 'learn_page' });
-    setSubscribed(true);
-    setEmail('');
-  };
+  const filteredPosts = useMemo(() => {
+    return BLOGS.filter((post) => {
+      const catMatch =
+        selectedCategory === 'All' || post.category === selectedCategory;
+      const q = query.trim().toLowerCase();
+      const searchMatch =
+        !q ||
+        post.title.toLowerCase().includes(q) ||
+        post.summary.toLowerCase().includes(q);
+      return catMatch && searchMatch;
+    });
+  }, [selectedCategory, query]);
 
   return (
-    <div className="bg-[#FBF9F4]">
-      {/* Header */}
-      <section className="py-14 lg:py-20 border-b border-[#E7E2D5]">
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#7A8073] font-semibold">
-            Learn &bull; Journal Articles, 5 Free eBooks &amp; Newsletter
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#2C3026] leading-[1.08] font-normal">
-            Wellness knowledge you can <span className="italic text-[#616B47]">use every day.</span>
-          </h1>
-          <p className="text-sm text-[#5E6459] max-w-xl mx-auto">
-            Evidence-backed journal articles, five complimentary starter guides, and weekly nourishment notes straight to your inbox.
-          </p>
-        </div>
-      </section>
-
-      {/* 1. Journal Articles */}
-      <section id="journal" className="py-14 border-b border-[#E7E2D5]">
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#7A8073] font-semibold">
-                Journal Articles
-              </p>
-              <h2 className="font-serif text-3xl text-[#2C3026] mt-1">
-                Deep-Dive Clinical Reads
-              </h2>
+    <div className="bg-[#FAF8F3] py-14 sm:py-18">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16">
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#1C3358]/10 pb-10">
+          <div className="max-w-2xl space-y-4">
+            <div className="flex items-center gap-3">
+              <span className="eyebrow-hairline" />
+              <p className="eyebrow-tracked">Learn</p>
             </div>
-            <Link
-              href="/health-hubs/articles"
-              className="text-xs font-semibold text-[#233F16] hover:underline inline-flex items-center gap-1"
-            >
-              <span>Browse Health Hubs</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+            <h1 className="font-serif text-4xl sm:text-5xl font-light text-[#1C3358] leading-tight">
+              The clinical journal &amp;{' '}
+              <span className="italic text-[#197A6B]">free guides.</span>
+            </h1>
+            <p className="text-base sm:text-lg text-[#4B5E7B] font-light">
+              Grounded articles, pantry references, and five free clinical
+              eBooks you can read at home.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {BLOGS.map((blog) => (
-              <article
-                key={blog.slug}
-                className="bg-white rounded-3xl border border-[#EAE4D7] overflow-hidden flex flex-col justify-between shadow-card hover:shadow-lift transition-all group"
+          <div className="w-full lg:w-80 relative">
+            <Search
+              className="w-4 h-4 text-[#6A7B93] absolute left-4 top-1/2 -translate-y-1/2"
+              aria-hidden="true"
+            />
+            <label htmlFor="learn-search" className="sr-only">
+              Search journal articles
+            </label>
+            <input
+              id="learn-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search PCOS, insulin, gut..."
+              className="w-full rounded-full border border-[#1C3358]/20 bg-white pl-10 pr-4 py-2.5 text-sm text-[#1C3358] focus:outline-none focus:border-[#197A6B]"
+            />
+          </div>
+        </div>
+
+        {/* Category Filter Tabs + Journal Cards */}
+        <section className="space-y-8">
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm border transition-colors ${
+                  selectedCategory === cat
+                    ? 'bg-[#0F3D35] text-white border-[#0F3D35]'
+                    : 'bg-white text-[#1C3358] border-[#1C3358]/15 hover:border-[#197A6B]'
+                }`}
               >
-                <Link href={`/learn/${blog.slug}`} className="block aspect-[16/10] bg-[#E5E0D3] overflow-hidden">
-                  <img
-                    src={blog.image}
-                    alt={blog.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </Link>
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-[#616B47] font-semibold">
-                      {blog.category} &bull; {blog.readTime}
-                    </span>
-                    <h3 className="font-serif text-xl text-[#2C3026] leading-snug">
-                      <Link href={`/learn/${blog.slug}`} className="hover:text-[#616B47]">
-                        {blog.title}
-                      </Link>
-                    </h3>
-                    <p className="text-xs text-[#5E6459] leading-relaxed">{blog.summary}</p>
-                  </div>
-                  <Link
-                    href={`/learn/${blog.slug}`}
-                    className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#233F16] inline-flex items-center gap-1.5 hover:underline"
-                  >
-                    <span>Read Article</span>
-                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
+                {cat}
+              </button>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* 2. 5 Free eBooks */}
-      <section id="ebooks" className="py-14 bg-[#F7F4EC] border-b border-[#E7E2D5]">
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          {filteredPosts.length === 0 ? (
+            <div className="rounded-[22px] bg-white border border-[#1C3358]/10 p-10 text-center space-y-3">
+              <p className="font-serif text-2xl text-[#1C3358]">
+                No journal articles match that search.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('All');
+                  setQuery('');
+                }}
+                className="px-5 py-2.5 rounded-full bg-[#197A6B] text-white text-xs font-medium"
+              >
+                Clear filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredPosts.map((post) => (
+                <Link
+                  key={post.id}
+                  href={`/learn/${post.slug}`}
+                  className="group rounded-[22px] bg-white border border-[#1C3358]/10 overflow-hidden shadow-card hover:shadow-soft transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative h-48 bg-[#E8EEF2]">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="p-6 space-y-2.5">
+                      <span className="text-[11px] uppercase tracking-[0.18em] text-[#6D5A28]">
+                        {post.category} · {post.readTime}
+                      </span>
+                      <h2 className="font-serif text-2xl font-normal text-[#1C3358] group-hover:text-[#197A6B]">
+                        {post.title}
+                      </h2>
+                      <p className="text-sm text-[#4B5E7B] font-light line-clamp-2">
+                        {post.summary}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-6 pb-5 pt-2 flex items-center gap-1.5 text-sm font-medium text-[#197A6B]">
+                    <span>Read article</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* 5 Free eBooks */}
+        <section className="space-y-6 pt-4">
           <div className="space-y-2">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#7A8073] font-semibold">
-              Complimentary Guides
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#2C3026]">
-              5 Free Clinical eBooks
+            <p className="eyebrow-tracked">Free Downloads</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
+              Five clinical starter eBooks.
             </h2>
-            <p className="text-xs sm:text-sm text-[#5E6459] max-w-lg">
-              Download practical nutrition guides curated by Lovneet Batra and her care team.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {FREE_EBOOKS.map((eb) => (
-              <div
-                key={eb.id}
-                className="bg-[#FBF9F4] rounded-3xl border border-[#E5E0D3] p-6 flex flex-col justify-between space-y-5 shadow-card"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-[#4B5535] text-white text-[9px] font-semibold uppercase tracking-[0.14em]">
-                      {eb.highlight}
-                    </span>
-                    <span className="text-[11px] text-[#7A8073] font-medium">{eb.pages}</span>
+            {FREE_EBOOKS.map((book) => {
+              const saved = downloadedId === book.id;
+              return (
+                <div
+                  key={book.id}
+                  className="rounded-[22px] bg-[#EFE6C8]/65 border border-[#C6A24A]/35 p-6 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="eyebrow-tracked text-[#6D5A28]">
+                        {book.number} · {book.pages}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-white text-[#1C3358] text-[11px]">
+                        {book.highlight}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-2xl font-normal text-[#1C3358]">
+                      {book.title}
+                    </h3>
+                    <p className="text-sm text-[#4B5E7B] font-light">
+                      {book.subtitle}
+                    </p>
                   </div>
-                  <span className="block font-serif text-sm text-[#848879]">{eb.number}</span>
-                  <h3 className="font-serif text-2xl text-[#2C3026] leading-snug">{eb.title}</h3>
-                  <p className="text-xs text-[#5E6459] leading-relaxed">{eb.subtitle}</p>
-                  <ul className="space-y-1 text-[11px] text-[#4E5449] pt-1">
-                    {eb.topics.map((t) => (
-                      <li key={t} className="flex items-center gap-1.5">
-                        <BookOpen className="w-3 h-3 text-[#616B47] shrink-0" aria-hidden="true" />
-                        <span>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
+
+                  <button
+                    type="button"
+                    onClick={() => setDownloadedId(book.id)}
+                    className={`w-full py-2.5 px-4 rounded-full text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors ${
+                      saved
+                        ? 'bg-[#0F3D35] text-white'
+                        : 'bg-white border border-[#1C3358]/20 text-[#1C3358] hover:border-[#197A6B]'
+                    }`}
+                  >
+                    {saved ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>Starter Guide Unlocked</span>
+                      </>
+                    ) : (
+                      <>
+                        <BookOpen className="w-4 h-4 text-[#197A6B]" />
+                        <span>Read Starter Guide</span>
+                      </>
+                    )}
+                  </button>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleDownloadEbook(eb)}
-                  className="w-full py-3 px-5 rounded-full bg-[#1F441E] text-white text-xs font-semibold hover:bg-[#163115] transition-colors inline-flex items-center justify-center gap-2"
-                >
-                  {downloadedId === eb.id ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-[#A4BD8F]" aria-hidden="true" />
-                      <span>Downloaded Guide</span>
-                    </>
-                  ) : (
-                    <>
-                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Download Free Guide</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            ))}
+              );
+            })}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 3. Newsletter + Enquire Conversion */}
-      <section id="newsletter" className="py-14">
-        <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="bg-[#233F16] text-white rounded-3xl p-8 sm:p-10 text-center space-y-5 shadow-lift">
-            <Mail className="w-6 h-6 mx-auto text-[#A4BD8F]" aria-hidden="true" />
-            <h2 className="font-serif text-3xl sm:text-4xl">
-              Stay nourished with weekly wellness notes.
+        {/* Monthly Note Subscribe */}
+        <section className="dark-band rounded-[22px] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <p className="eyebrow-tracked text-[#C6A24A]">Monthly Note</p>
+            <h2 className="font-serif text-3xl font-light text-white">
+              One note a month. Nothing daily.
             </h2>
-            <p className="text-xs sm:text-sm text-[#D5DEC9] max-w-md mx-auto">
-              Receive seasonal Indian recipes, myth-busting clinical research, and gentle habit prompts—never spam.
+            <p className="text-sm text-[#FAF8F3]/80 font-light">
+              Seasonal kitchen recipes, clear blood-marker explainers, and gentle
+              clinical reminders from Lovneet.
             </p>
-
-            {subscribed ? (
-              <div
-                role="status"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#314B22] text-xs text-[#DCE5D2]"
-              >
-                <Check className="w-4 h-4" aria-hidden="true" />
-                <span>You&apos;re subscribed to weekly wellness notes!</span>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleNewsletter}
-                className="flex flex-col sm:flex-row items-center gap-3 max-w-md mx-auto pt-2"
-              >
-                <input
-                  type="email"
-                  required
-                  aria-label="Email address for newsletter"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="w-full px-5 py-3 rounded-full bg-[#1D3513] border border-[#456235] text-xs text-white placeholder:text-[#98AF86] focus:outline-none focus:ring-2 focus:ring-[#A4BD8F]"
-                />
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto shrink-0 px-7 py-3 rounded-full bg-[#F2EFE6] text-[#233F16] text-xs font-semibold hover:bg-white transition-colors"
-                >
-                  Subscribe
-                </button>
-              </form>
-            )}
-
-            <div className="pt-4 border-t border-[#375528] flex flex-wrap items-center justify-center gap-4 text-xs">
-              <Link href="/care-finder" className="text-[#DCE5D2] hover:text-white inline-flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#A4BD8F]" aria-hidden="true" />
-                <span>Take Care Finder</span>
-              </Link>
-              <Link href="/enquire" className="text-white font-semibold hover:underline inline-flex items-center gap-1">
-                <span>Enquire for 1:1 Care</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
           </div>
-        </div>
-      </section>
+
+          {subscribed ? (
+            <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#197A6B] text-white text-sm">
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Subscribed cleanly.</span>
+            </div>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!noteEmail.trim()) return;
+                trackEvent('newsletter_subscribe', { location: 'learn_page' });
+                setSubscribed(true);
+                setNoteEmail('');
+              }}
+              className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto"
+            >
+              <label htmlFor="learn-note-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="learn-note-email"
+                type="email"
+                required
+                value={noteEmail}
+                onChange={(e) => setNoteEmail(e.target.value)}
+                placeholder="Your email address"
+                className="sm:w-64 rounded-full bg-white/10 border border-white/25 px-5 py-3 text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[#C6A24A]"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054]"
+              >
+                Subscribe
+              </button>
+            </form>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

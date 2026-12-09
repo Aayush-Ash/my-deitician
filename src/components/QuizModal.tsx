@@ -438,8 +438,8 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               <div className="bg-white rounded-2xl p-4 border border-[#E3D7C6] shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
                   <h5 className="font-bold text-sm text-[#0D3B22]">Key Biochemical Focus:</h5>
-                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                    {matchedProgram.duration}
+                  <span className="text-[10px] font-bold text-[#0F3D35] bg-[#DCEBE4] px-2.5 py-0.5 rounded-full">
+                    {matchedProgram.categoryPill}
                   </span>
                 </div>
 
