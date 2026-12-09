@@ -9,68 +9,42 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        bg: '#F3EDE6',
+        surf: '#FBF8F4',
         ink: {
-          DEFAULT: '#1C3358',
-          muted: '#4B5E7B',
-          subtle: '#6A7B93',
+          DEFAULT: '#12383B',
+          muted: '#4D6365',
+          subtle: '#6A7B7C',
         },
-        forest: {
-          DEFAULT: '#0F3D35',
-          50: '#EEF5F3',
-          100: '#DCEBE4',
-          200: '#B8D6C9',
-          700: '#144D43',
-          800: '#0F3D35',
-          900: '#0A2924',
-          950: '#061B18',
+        tealdeep: {
+          DEFAULT: '#195A5F',
+          hover: '#134A4E',
+          foot: '#12383B',
         },
-        lovneet: {
-          DEFAULT: '#197A6B',
-          dark: '#136054',
-          light: '#229684',
+        care: {
+          DEFAULT: '#12B8B0',
+          tint: '#D7EFEC',
         },
-        sage: {
-          DEFAULT: '#DCEBE4',
-          light: '#EAF3EE',
-          border: '#BFD6CC',
-          dark: '#197A6B',
+        coral: {
+          DEFAULT: '#D97F6C',
+          tint: '#F7E2DB',
+          ink: '#A24E3C',
         },
-        mist: {
-          DEFAULT: '#E8EEF2',
-          light: '#F3F6F9',
-          dark: '#CFDCE4',
-        },
-        paper: {
-          DEFAULT: '#FAF8F3',
-          soft: '#F5F2EA',
-          card: '#FFFFFF',
-        },
-        cream: {
-          DEFAULT: '#EFE6C8',
-          50: '#FFFFFF',
-          100: '#FAF8F3',
-          200: '#EFE6C8',
-          300: '#E5D9B2',
-        },
-        gold: {
-          DEFAULT: '#C6A24A',
-          text: '#6D5A28',
-        },
+        line: '#E3D9CE',
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        sans: ['"Codan"', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['"Codan"', 'var(--font-sans)', 'system-ui', 'sans-serif'],
         script: ['var(--font-script)', 'cursive'],
       },
       borderRadius: {
-        card: '22px',
-        arch: '4rem',
-        'arch-lg': '12rem',
+        card: '24px',
+        finder: '28px',
       },
       boxShadow: {
-        soft: '0 12px 32px -12px rgba(28, 51, 88, 0.08)',
-        lift: '0 24px 48px -16px rgba(28, 51, 88, 0.14)',
-        card: '0 4px 20px rgba(28, 51, 88, 0.04)',
+        soft: '0 24px 44px -28px rgba(18, 56, 59, 0.35)',
+        lift: '0 30px 60px -30px rgba(18, 56, 59, 0.5)',
+        card: '0 8px 24px -16px rgba(18, 56, 59, 0.2)',
       },
     },
   },

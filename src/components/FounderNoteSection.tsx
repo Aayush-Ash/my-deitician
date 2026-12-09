@@ -1,75 +1,63 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+
+const CREDENTIALS = [
+  'Award-winning clinical nutritionist',
+  'Founder, Nutrition by Lovneet',
+  'Author, 50 Desi Super Drinks',
+  '15+ years in clinical practice',
+];
 
 export const FounderNoteSection: React.FC = () => {
   return (
-    <section className="py-16 sm:py-20 bg-[#FAF8F3]">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Portrait Image */}
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] max-w-md mx-auto lg:max-w-none rounded-[22px] overflow-hidden border border-[#1C3358]/10 shadow-soft bg-[#E8EEF2]">
-              <Image
-                src="/images/cropped/note-lovneet.png"
-                alt="Lovneet Batra in consultation studio"
-                fill
-                sizes="(max-width: 1024px) 90vw, 460px"
-                className="object-cover object-top"
-              />
-            </div>
-          </div>
+    <section
+      aria-labelledby="nh"
+      className="py-[clamp(56px,7vw,108px)] bg-[#F3EDE6]"
+    >
+      <div className="max-w-[1240px] mx-auto px-[max(5vw,16px)] grid grid-cols-1 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-[clamp(32px,5vw,80px)] items-center">
+        <figure className="relative m-0 rounded-[28px] overflow-hidden aspect-square max-w-[420px] w-full bg-[#D7EFEC]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/img/story-lovneet.jpg"
+            width={268}
+            height={274}
+            alt="Lovneet Batra at a table with fresh salads and drinks"
+            loading="lazy"
+            className="w-full h-full object-cover scale-[1.04]"
+          />
+        </figure>
 
-          {/* Warm Cream Quote Card (#EFE6C8) */}
-          <div className="lg:col-span-7">
-            <div className="rounded-[22px] bg-[#EFE6C8] border border-[#C6A24A]/35 p-7 sm:p-10 lg:p-12 space-y-6 shadow-card">
-              <div className="flex items-center gap-3">
-                <span className="eyebrow-hairline" />
-                <p className="eyebrow-tracked text-[#6D5A28]">
-                  In Lovneet&apos;s Words
-                </p>
-              </div>
-
-              <blockquote className="font-serif text-2xl sm:text-3xl lg:text-[2.15rem] leading-[1.32] font-light text-[#1C3358]">
-                &ldquo;Food should never feel like a spreadsheet or a punishment.
-                When medical science respects the quiet wisdom of an Indian
-                kitchen, healing stops being temporary.&rdquo;
-              </blockquote>
-
-              {/* Single Script Signature instance */}
-              <div className="pt-1">
-                <p className="font-script text-3xl text-[#197A6B] leading-none">
-                  Lovneet Batra
-                </p>
-                <p className="text-xs text-[#4B5E7B] mt-1">
-                  Founder &amp; Lead Clinical Nutritionist
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                <span className="px-3.5 py-1.5 rounded-full bg-white/80 border border-[#1C3358]/10 text-xs text-[#1C3358]">
-                  Author · 50 Desi Super Drinks
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white/80 border border-[#1C3358]/10 text-xs text-[#1C3358]">
-                  14+ Years Clinical Practice
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white/80 border border-[#1C3358]/10 text-xs text-[#1C3358]">
-                  India &amp; Global Online Care
-                </span>
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#0F3D35] hover:text-[#197A6B] transition-colors"
-                >
-                  <span>Read Lovneet&apos;s story</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
+        <div className="flex flex-col gap-5">
+          <span className="kicker" id="nh">
+            In Lovneet&apos;s words
+          </span>
+          <blockquote className="m-0 text-[clamp(28px,3.2vw,42px)] font-light leading-[1.18] tracking-[-0.02em] text-[#12383B]">
+            &ldquo;Food should never feel like a spreadsheet or a punishment. When
+            medical science respects the quiet wisdom of an Indian kitchen,
+            healing stops being temporary.&rdquo;
+          </blockquote>
+          <p
+            className="font-script text-[50px] leading-none text-[#A24E3C]"
+            aria-label="Signed, Lovneet"
+          >
+            Lovneet
+          </p>
+          <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
+            {CREDENTIALS.map((c) => (
+              <li
+                key={c}
+                className="bg-[#FBF8F4] rounded-full py-2 px-4 text-[15px] text-[#12383B]"
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/about"
+            className="min-h-[44px] inline-flex items-center font-medium text-[#195A5F] underline decoration-1 underline-offset-[5px]"
+          >
+            Read Lovneet&apos;s story
+          </Link>
         </div>
       </div>
     </section>

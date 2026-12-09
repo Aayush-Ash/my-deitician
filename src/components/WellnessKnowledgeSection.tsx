@@ -1,108 +1,101 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
-import { BLOGS, RECIPES } from '@/data/recipes';
 
 export const WellnessKnowledgeSection: React.FC = () => {
-  const featuredArticles = [BLOGS[0], BLOGS[2]].filter(Boolean);
-  const featuredRecipe = RECIPES[0];
-
   return (
-    <section className="py-16 sm:py-20 bg-[#E8EEF2]/55 border-y border-[#1C3358]/10">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <span className="eyebrow-hairline" />
-              <p className="eyebrow-tracked">Learn &amp; Cook</p>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
+    <section
+      aria-labelledby="jh"
+      className="pb-[clamp(56px,7vw,108px)] bg-[#F3EDE6]"
+    >
+      <div className="max-w-[1240px] mx-auto px-[max(5vw,16px)]">
+        <div className="flex flex-wrap justify-between items-end gap-5 mb-10">
+          <div className="flex flex-col gap-3.5 max-w-[660px]">
+            <span className="kicker">Learn &amp; cook</span>
+            <h2
+              id="jh"
+              className="text-[clamp(34px,4.2vw,54px)] font-light tracking-[-0.03em] leading-[1.04] text-[#12383B]"
+            >
               Fresh from the journal.
             </h2>
           </div>
-
           <Link
             href="/learn"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#197A6B] hover:text-[#0F3D35]"
+            className="inline-flex items-center justify-center min-h-[54px] px-7 rounded-full border-[1.5px] border-[#12383B] text-[#12383B] hover:bg-[#D7EFEC] text-[16px] font-medium transition-colors"
           >
-            <span>Explore Learn &amp; eBooks</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            Explore Learn &amp; eBooks
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredArticles.map((post) => (
-            <Link
-              key={post.id}
-              href={`/learn/${post.slug}`}
-              className="group rounded-[22px] bg-white border border-[#1C3358]/10 overflow-hidden shadow-card hover:shadow-soft transition-all flex flex-col"
-            >
-              <div className="relative h-48 bg-[#DCEBE4] overflow-hidden">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
-              </div>
-              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2.5">
-                  <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-[#6D5A28] font-medium">
-                    {post.category} · {post.readTime}
-                  </span>
-                  <h3 className="font-serif text-2xl font-normal text-[#1C3358] group-hover:text-[#197A6B] transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="text-sm text-[#4B5E7B] font-light leading-relaxed line-clamp-2">
-                    {post.summary}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#197A6B]">
-                  <span>Read article</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Card 1: Care Teal Tint */}
+          <Link
+            href="/learn/pcos-diet-normal-indian-day"
+            className="flex flex-col gap-3 p-[30px] rounded-[24px] bg-[#D7EFEC] min-h-[320px] no-underline transition-transform duration-200 hover:-translate-y-1"
+          >
+            <span className="text-[14px] text-[#4D6365]">
+              PCOS &amp; hormones · 6 min read
+            </span>
+            <h3 className="text-[28px] font-normal leading-[1.12] tracking-[-0.02em] text-[#12383B]">
+              PCOS diet: what to eat on a normal Indian day
+            </h3>
+            <p className="text-[16px] text-[#4D6365] leading-relaxed">
+              Balanced Indian meals from morning to dinner, without imported
+              powders, tiny portions or giving up home staples.
+            </p>
+            <span className="mt-auto font-medium text-[#195A5F] text-[15px]">
+              Read article
+            </span>
+          </Link>
 
-          {featuredRecipe && (
-            <Link
-              href={`/recipes/${featuredRecipe.slug}`}
-              className="group rounded-[22px] bg-white border border-[#1C3358]/10 overflow-hidden shadow-card hover:shadow-soft transition-all flex flex-col"
-            >
-              <div className="relative h-48 bg-[#EFE6C8] overflow-hidden">
-                <Image
-                  src={featuredRecipe.image}
-                  alt={featuredRecipe.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0F3D35] text-white text-[10px] uppercase tracking-[0.2em] font-medium">
-                  Recipe · {featuredRecipe.time}
-                </span>
-              </div>
-              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2.5">
-                  <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-[#6D5A28] font-medium">
-                    Clinical Kitchen · Serves {featuredRecipe.servings}
-                  </span>
-                  <h3 className="font-serif text-2xl font-normal text-[#1C3358] group-hover:text-[#197A6B] transition-colors">
-                    {featuredRecipe.title}
-                  </h3>
-                  <p className="text-sm text-[#4B5E7B] font-light leading-relaxed line-clamp-2">
-                    {featuredRecipe.description}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#197A6B]">
-                  <span>Cook this recipe</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
-          )}
+          {/* Card 2: Coral Tint */}
+          <Link
+            href="/learn/insulin-link-pcos-plans-miss"
+            className="flex flex-col gap-3 p-[30px] rounded-[24px] bg-[#F7E2DB] min-h-[320px] no-underline transition-transform duration-200 hover:-translate-y-1"
+          >
+            <span className="text-[14px] text-[#4D6365]">
+              PCOS &amp; hormones · 5 min read
+            </span>
+            <h3 className="text-[28px] font-normal leading-[1.12] tracking-[-0.02em] text-[#12383B]">
+              The insulin link most PCOS plans miss
+            </h3>
+            <p className="text-[16px] text-[#4D6365] leading-relaxed">
+              Normal fasting sugar doesn&apos;t rule out insulin resistance. Why
+              fasting insulin and how you pair meals change energy and cycles.
+            </p>
+            <span className="mt-auto font-medium text-[#195A5F] text-[15px]">
+              Read article
+            </span>
+          </Link>
+
+          {/* Card 3: Split Book Card */}
+          <Link
+            href="/learn#ebooks"
+            className="md:col-span-2 lg:col-span-1 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] rounded-[24px] overflow-hidden bg-[#FBF8F4] min-h-[320px] no-underline transition-transform duration-200 hover:-translate-y-1"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/book-drinks.jpg"
+              width={344}
+              height={322}
+              alt="Cover of the book 50 Desi Super Drinks by Lovneet Batra"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+            <div className="p-[26px] flex flex-col gap-2.5">
+              <span className="text-[14px] text-[#4D6365]">
+                Book by Lovneet
+              </span>
+              <h3 className="text-[26px] font-normal leading-[1.12] tracking-[-0.02em] text-[#12383B]">
+                50 Desi Super Drinks
+              </h3>
+              <p className="text-[15px] text-[#4D6365] leading-relaxed">
+                Traditional Indian drinks, explained by a clinician.
+              </p>
+              <span className="mt-auto font-medium text-[#195A5F] text-[15px]">
+                See the book
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </section>

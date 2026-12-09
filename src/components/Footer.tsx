@@ -9,55 +9,55 @@ const FOOTER_GROUPS: {
   title: string;
   links: { label: string; href: string; external?: boolean }[];
 }[] = [
-  {
-    title: 'Care',
-    links: [
-      { label: 'Care programs', href: '/programs' },
-      { label: 'Weight & Metabolic Health', href: '/programs/weight-metabolic' },
-      { label: 'Hormonal Health', href: '/programs/hormonal' },
-      { label: 'Mothers & Mothers-to-be', href: '/programs/mothers' },
-      { label: 'Gut & Holistic Health', href: '/programs/gut-holistic' },
-      { label: 'Care Finder', href: '/care-finder' },
-    ],
-  },
-  {
-    title: 'Learn',
-    links: [
-      { label: 'Journal articles', href: '/learn' },
-      { label: 'Recipes', href: '/recipes' },
-      { label: 'PCOS & Hormones Hub', href: '/health-hubs/pcos-hormones' },
-      { label: 'Thyroid Care Hub', href: '/health-hubs/thyroid' },
-      { label: 'Gut Health Hub', href: '/health-hubs/gut-health' },
-    ],
-  },
-  {
-    title: 'Practice',
-    links: [
-      { label: 'About Lovneet', href: '/about' },
-      { label: 'Request a consultation', href: '/enquire' },
-      { label: 'Privacy policy', href: '/privacy-policy' },
-      { label: 'Terms of use', href: '/terms' },
-      { label: 'Medical disclaimer', href: '/disclaimer' },
-    ],
-  },
-  {
-    title: 'Connect',
-    links: [
-      {
-        label: 'WhatsApp care team',
-        href: 'https://wa.me/919811000000?text=Hello%20Nutrition%20by%20Lovneet',
-        external: true,
-      },
-      {
-        label: 'lb@nutritionbylovneet.com',
-        href: 'mailto:lb@nutritionbylovneet.com',
-        external: true,
-      },
-      { label: 'Instagram', href: 'https://instagram.com', external: true },
-      { label: 'YouTube', href: 'https://youtube.com', external: true },
-    ],
-  },
-];
+    {
+      title: 'Care',
+      links: [
+        { label: 'Care programs', href: '/programs' },
+        { label: 'Weight & Metabolic Health', href: '/programs/weight-metabolic' },
+        { label: 'Hormonal Health', href: '/programs/hormonal' },
+        { label: 'Mothers & Mothers-to-be', href: '/programs/mothers' },
+        { label: 'Gut & Holistic Health', href: '/programs/gut-holistic' },
+        { label: 'Care Finder', href: '/care-finder' },
+      ],
+    },
+    {
+      title: 'Learn',
+      links: [
+        { label: 'Journal articles', href: '/learn' },
+        { label: 'Recipes', href: '/recipes' },
+        { label: 'PCOS & Hormones Hub', href: '/health-hubs/pcos-hormones' },
+        { label: 'Thyroid Care Hub', href: '/health-hubs/thyroid' },
+        { label: 'Gut Health Hub', href: '/health-hubs/gut-health' },
+      ],
+    },
+    {
+      title: 'Practice',
+      links: [
+        { label: 'About Lovneet', href: '/about' },
+        { label: 'Request a consultation', href: '/enquire' },
+        { label: 'Privacy policy', href: '/privacy-policy' },
+        { label: 'Terms of use', href: '/terms' },
+        { label: 'Medical disclaimer', href: '/disclaimer' },
+      ],
+    },
+    {
+      title: 'Connect',
+      links: [
+        {
+          label: 'WhatsApp care team',
+          href: 'https://wa.me/919811000000?text=Hello%20Nutrition%20by%20Lovneet',
+          external: true,
+        },
+        {
+          label: 'lb@nutritionbylovneet.com',
+          href: 'mailto:lb@nutritionbylovneet.com',
+          external: true,
+        },
+        { label: 'Instagram', href: 'https://instagram.com', external: true },
+        { label: 'YouTube', href: 'https://youtube.com', external: true },
+      ],
+    },
+  ];
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
