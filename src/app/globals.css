@@ -172,7 +172,7 @@
 .animate-icon-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeIcons 28s linear infinite;
+  animation: marqueeIcons 60s linear infinite;
 }
 
 .marquee-wrap:hover .animate-icon-marquee {

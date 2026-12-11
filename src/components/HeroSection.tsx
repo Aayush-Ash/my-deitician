@@ -35,8 +35,37 @@ const SLIDES = [
   },
 ];
 
+const HERO_TESTIMONIALS = [
+  {
+    quote:
+      "She didn't hand me a diet. She changed how my whole family eats.",
+    attribution: 'Client Care Story · Diabetes & Family Health',
+  },
+  {
+    quote:
+      'I lost weight steadily on home-cooked ghar ka khana, and it finally stayed off.',
+    attribution: 'Client Care Story · Weight Loss · Individual',
+  },
+  {
+    quote:
+      'My cycles are regular again, bloating eased, and my energy stays steady all day.',
+    attribution: 'Client Care Story · Hormonal & Gut Health',
+  },
+  {
+    quote:
+      'In twelve weeks my cholesterol and sugar markers improved without strict restrictions.',
+    attribution: 'Client Care Story · Cardiovascular Health',
+  },
+  {
+    quote:
+      'We felt light, glowing, and energized right through every wedding celebration.',
+    attribution: 'Client Care Story · Get Fit for Wedding',
+  },
+];
+
 export const HeroSection: React.FC = () => {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [quoteIdx, setQuoteIdx] = useState(0);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -44,7 +73,15 @@ export const HeroSection: React.FC = () => {
         setSlideIdx((prev) => (prev + 1) % SLIDES.length);
       }
     }, 4000);
-    return () => window.clearInterval(id);
+    const quoteTimer = window.setInterval(() => {
+      if (!document.hidden) {
+        setQuoteIdx((prev) => (prev + 1) % HERO_TESTIMONIALS.length);
+      }
+    }, 4500);
+    return () => {
+      window.clearInterval(id);
+      window.clearInterval(quoteTimer);
+    };
   }, []);
 
   const whatsappUrl =
@@ -203,15 +240,40 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Overlapping Client Quote Card */}
-          <blockquote className="relative z-10 -mt-10 ml-0 sm:ml-[-24px] w-[88%] sm:w-[min(80%,360px)] bg-[#FBF8F4] rounded-[24px] p-[18px_20px] sm:p-[20px_24px] shadow-[0_24px_48px_-24px_rgba(22,63,67,0.45)]">
-            <p className="say text-[19px] sm:text-[21px] leading-[1.3] text-[#163F43]">
-              &ldquo;She didn&apos;t hand me a diet. She changed how my whole
-              family eats.&rdquo;
-            </p>
-            <small className="block mt-2.5 text-[14px] text-[#53686A]">
-              Client Care Story · Diabetes &amp; Family Health
-            </small>
+          {/* Overlapping Moving Testimonial Slider Card */}
+          <blockquote
+            aria-label="Client testimonials"
+            className="relative z-10 -mt-10 ml-0 sm:ml-[-24px] w-[88%] sm:w-[min(82%,380px)] bg-[#FBF8F4] rounded-[24px] p-[18px_20px] sm:p-[20px_24px] shadow-[0_24px_48px_-24px_rgba(22,63,67,0.45)] overflow-hidden"
+          >
+            <div className="grid">
+              {HERO_TESTIMONIALS.map((t, idx) => {
+                const isActive = idx === quoteIdx;
+                const isPrev =
+                  idx ===
+                  (quoteIdx - 1 + HERO_TESTIMONIALS.length) %
+                    HERO_TESTIMONIALS.length;
+                return (
+                  <div
+                    key={t.attribution}
+                    aria-hidden={!isActive}
+                    className={`col-start-1 row-start-1 transition-all duration-700 ease-in-out ${
+                      isActive
+                        ? 'opacity-100 translate-x-0'
+                        : isPrev
+                          ? 'opacity-0 -translate-x-5 pointer-events-none'
+                          : 'opacity-0 translate-x-5 pointer-events-none'
+                    }`}
+                  >
+                    <p className="say text-[18px] sm:text-[20px] leading-[1.3] text-[#163F43]">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
+                    <small className="block mt-2.5 text-[13px] sm:text-[14px] text-[#53686A]">
+                      {t.attribution}
+                    </small>
+                  </div>
+                );
+              })}
+            </div>
           </blockquote>
         </figure>
       </div>

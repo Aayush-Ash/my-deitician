@@ -27,7 +27,7 @@ export const TrustMarqueeBanner: React.FC = () => {
   return (
     <section
       aria-label="Credentials, awards and media highlights"
-      className="marquee-wrap bg-[#163F43] text-[#F3EDE6] py-3.5 overflow-hidden border-y border-[#F3EDE6]/10"
+      className="marquee-wrap bg-[#163F43] text-[#F3EDE6] py-5 sm:py-6 overflow-hidden border-y border-[#F3EDE6]/10"
     >
       <div className="animate-icon-marquee items-center">
         {[...BADGES, ...BADGES].map((item, idx) => {
@@ -35,17 +35,17 @@ export const TrustMarqueeBanner: React.FC = () => {
           return (
             <div
               key={`${item.label}-${idx}`}
-              className="inline-flex items-center gap-2.5 px-6 shrink-0"
+              className="inline-flex items-center gap-3.5 px-7 sm:px-8 shrink-0"
             >
-              <span className="w-8 h-8 rounded-full bg-[#2BB5A5]/20 text-[#8FD8CC] flex items-center justify-center shrink-0">
-                <Icon className="w-4 h-4" aria-hidden="true" />
+              <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#2BB5A5]/20 text-[#8FD8CC] flex items-center justify-center shrink-0">
+                <Icon className="w-5 h-5" aria-hidden="true" />
               </span>
-              <span className="text-[14px] font-medium tracking-wide text-[#F3EDE6]/95 whitespace-nowrap">
+              <span className="text-[16px] sm:text-[17px] font-medium tracking-wide text-[#F3EDE6]/95 whitespace-nowrap">
                 {item.label}
               </span>
               <span
                 aria-hidden="true"
-                className="ml-4 w-1.5 h-1.5 rounded-full bg-[#2BB5A5]/60"
+                className="ml-5 w-2 h-2 rounded-full bg-[#2BB5A5]/60"
               />
             </div>
           );
