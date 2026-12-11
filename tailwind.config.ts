@@ -11,19 +11,22 @@ const config: Config = {
       colors: {
         bg: '#F3EDE6',
         surf: '#FBF8F4',
+        sunk: '#E7DFD5',
         ink: {
-          DEFAULT: '#12383B',
-          muted: '#4D6365',
+          DEFAULT: '#163F43',
+          muted: '#53686A',
           subtle: '#6A7B7C',
         },
         tealdeep: {
-          DEFAULT: '#195A5F',
-          hover: '#134A4E',
-          foot: '#12383B',
+          DEFAULT: '#1E5358',
+          hover: '#163F43',
+          band: '#1B4247',
+          foot: '#163F43',
         },
+        kick: '#23756E',
         care: {
-          DEFAULT: '#12B8B0',
-          tint: '#D7EFEC',
+          DEFAULT: '#2BB5A5',
+          tint: '#E2F1EE',
         },
         coral: {
           DEFAULT: '#D97F6C',
@@ -34,17 +37,15 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['"Codan"', 'var(--font-sans)', 'system-ui', 'sans-serif'],
-        serif: ['"Codan"', 'var(--font-sans)', 'system-ui', 'sans-serif'],
-        script: ['var(--font-script)', 'cursive'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       borderRadius: {
-        card: '24px',
-        finder: '28px',
+        card: '28px',
       },
       boxShadow: {
-        soft: '0 24px 44px -28px rgba(18, 56, 59, 0.35)',
-        lift: '0 30px 60px -30px rgba(18, 56, 59, 0.5)',
-        card: '0 8px 24px -16px rgba(18, 56, 59, 0.2)',
+        soft: '0 24px 48px -24px rgba(22, 63, 67, 0.35)',
+        lift: '0 30px 60px -36px rgba(22, 63, 67, 0.5)',
+        card: '0 1px 0 #E3D9CE, 0 30px 60px -40px rgba(22, 63, 67, 0.35)',
       },
     },
   },

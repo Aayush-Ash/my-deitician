@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Outfit, Allura } from 'next/font/google';
+import { Outfit, EB_Garamond } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppDock } from '@/components/WhatsAppDock';
@@ -16,10 +16,11 @@ const outfit = Outfit({
   display: 'swap',
 });
 
-const allura = Allura({
+const ebGaramond = EB_Garamond({
   subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-script',
+  weight: ['400', '500'],
+  style: ['italic'],
+  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     template: '%s | Nutrition by Lovneet',
   },
   description:
-    'Clinical nutrition, personally led by award-winning nutritionist Lovneet Batra. Evidence-based Indian nutrition care for PCOS, thyroid, gut health, weight and motherhood, online in India and worldwide.',
+    'Lovneet Batra: award-winning clinical nutritionist with 15+ years in practice. MS Dietetics, Michigan State. Former consultant, Fortis Hospitals. Online consultations across India and worldwide.',
   keywords: [
     'Nutrition by Lovneet',
     'Lovneet Batra',
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     'PCOS nutrition',
     'thyroid nutrition',
     'gut health dietitian',
-    'weight and metabolic health',
+    'diabetes nutrition',
   ],
   alternates: {
     canonical: '/',
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Nutrition by Lovneet · Clinical nutrition, personally led',
     description:
-      'Evidence-based Indian nutrition care, led by Lovneet Batra. Online in India and worldwide.',
+      'Real answers for real health problems, built on medical science and the Indian food you already love.',
     url: '/',
     siteName: 'Nutrition by Lovneet',
     images: [
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Nutrition by Lovneet · Clinical nutrition, personally led',
     description:
-      'Evidence-based Indian nutrition care, led by Lovneet Batra. Online in India and worldwide.',
+      'Real answers for real health problems, built on medical science and the Indian food you already love.',
     images: ['/img/hero-lovneet.jpg'],
   },
   robots: {
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#195A5F',
+  themeColor: '#F3EDE6',
   width: 'device-width',
   initialScale: 1,
 };
@@ -91,18 +92,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${outfit.variable} ${allura.variable}`}
+      className={`scroll-smooth ${outfit.variable} ${ebGaramond.variable}`}
     >
-      <body className="antialiased min-h-screen flex flex-col bg-[#F3EDE6] text-[#12383B] font-sans selection:bg-[#195A5F] selection:text-[#F3EDE6]">
+      <body className="antialiased min-h-screen flex flex-col bg-[#F3EDE6] text-[#163F43] font-sans selection:bg-[#1E5358] selection:text-[#F3EDE6]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#195A5F] focus:text-white focus:text-xs focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#1E5358] focus:text-white focus:text-xs focus:font-medium"
         >
           Skip to main content
         </a>
 
         <Navbar />
-        <main id="main-content" className="flex-1 pb-[76px] sm:pb-0">
+        <main id="main-content" className="flex-1">
           {children}
         </main>
         <Footer />

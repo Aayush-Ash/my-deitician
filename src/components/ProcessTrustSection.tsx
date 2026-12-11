@@ -1,76 +1,89 @@
 import React from 'react';
 
-const STEPS = [
+const FLOW_STEPS = [
   {
-    num: '1',
-    title: 'Reach out',
-    body: 'Send the form, WhatsApp or email. Whichever is easiest for you.',
+    n: '1',
+    title: 'She listens first',
+    body: 'Your history, reports, routine and the food you grew up with.',
   },
   {
-    num: '2',
-    title: 'We reply within 1 working day',
-    body: 'By email or WhatsApp, your choice.',
+    n: '2',
+    title: 'A plan built for your kitchen',
+    body: 'Real Indian meals, matched to your body and your day.',
   },
   {
-    num: '3',
-    title: 'Talk it through',
-    body: 'A short discussion about your needs. We recommend a program and share its fee.',
+    n: '3',
+    title: 'She stays with you',
+    body: 'Regular check-ins, with your plan adjusted as you change.',
   },
   {
-    num: '4',
-    title: 'Confirm your consultation',
-    body: 'Ready to go ahead? We send a secure payment link, then confirm your time.',
+    n: '4',
+    title: 'Change that lasts',
+    body: 'Habits you keep long after you stop needing her.',
   },
 ];
 
 export const ProcessTrustSection: React.FC = () => {
   return (
     <section
-      aria-labelledby="sh"
-      className="py-[clamp(56px,7vw,108px)] bg-[#195A5F] text-[#F3EDE6]"
+      aria-labelledby="gq"
+      className="pt-2 pb-16 lg:pb-20 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10"
     >
-      <div className="max-w-[1240px] mx-auto px-[max(5vw,16px)]">
-        <div className="flex flex-wrap justify-between items-end gap-5 mb-10">
-          <div className="flex flex-col gap-3.5 max-w-[660px]">
-            <span className="kicker text-[#F3EDE6]">How it works</span>
-            <h2
-              id="sh"
-              className="text-[clamp(34px,4.2vw,54px)] font-light tracking-[-0.03em] leading-[1.04]"
-            >
-              Begin with a conversation, not a checkout.
-            </h2>
-            <p className="text-[19px] font-light text-[#F3EDE6]/80 max-w-[32em]">
-              No prices to compare and no slots to pick. Tell us what&apos;s
-              going on and the care team takes it from there.
-            </p>
-          </div>
-          <a
-            href="#enquire"
-            className="inline-flex items-center justify-center min-h-[54px] px-7 rounded-full bg-[#F3EDE6] hover:bg-white text-[#195A5F] text-[16px] font-medium transition-colors"
+      <div className="flex flex-wrap justify-between items-end gap-x-10 gap-y-4">
+        <div>
+          <p className="kick mb-3">How it works</p>
+          <h2
+            id="gq"
+            className="text-[clamp(32px,3.8vw,48px)] font-normal tracking-[-0.025em] leading-[1.08] text-[#163F43]"
           >
-            Send an enquiry
-          </a>
+            Not a diet chart. A partner in your health.
+          </h2>
         </div>
-
-        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 list-none p-0 m-0">
-          {STEPS.map((s) => (
-            <li
-              key={s.num}
-              className="pt-7 pr-7 pb-2 border-t border-[#F3EDE6]/20 flex flex-col gap-2"
-            >
-              <span className="w-11 h-11 rounded-full bg-[#12B8B0] text-[#05201F] flex items-center justify-center text-[18px] font-semibold mb-2.5">
-                {s.num}
-              </span>
-              <h3 className="text-[20px] font-medium leading-[1.3] text-[#F3EDE6]">
-                {s.title}
-              </h3>
-              <p className="text-[15px] text-[#F3EDE6]/80 leading-relaxed">
-                {s.body}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <a
+          href="#enquire"
+          className="inline-flex items-center gap-1.5 min-h-[44px] font-medium text-[#1E5358] underline decoration-[1.5px] underline-offset-[6px]"
+        >
+          Start with a conversation →
+        </a>
       </div>
+
+      {/* Connected 4-Step Flow Timeline */}
+      <ol className="relative grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8 mt-10 list-none p-0 m-0">
+        {/* Connector Line (Desktop Horizontal / Mobile Vertical) */}
+        <span
+          aria-hidden="true"
+          className="hidden md:block absolute left-6 right-6 top-[23px] h-[2px]"
+          style={{
+            background:
+              'linear-gradient(90deg, #2BB5A5, rgba(43, 181, 165, 0.15))',
+          }}
+        />
+        <span
+          aria-hidden="true"
+          className="md:hidden absolute left-[23px] top-6 bottom-6 w-[2px]"
+          style={{
+            background:
+              'linear-gradient(180deg, #2BB5A5, rgba(43, 181, 165, 0.15))',
+          }}
+        />
+
+        {FLOW_STEPS.map((s) => (
+          <li
+            key={s.n}
+            className="relative pl-[72px] md:pl-0 min-h-[48px]"
+          >
+            <span className="absolute left-0 top-0 md:static w-12 h-12 rounded-full bg-[#1E5358] text-white flex items-center justify-center text-[18px] font-medium shadow-[0_0_0_8px_#F3EDE6] md:mb-[22px]">
+              {s.n}
+            </span>
+            <h3 className="text-[20px] font-medium leading-[1.3] text-[#163F43]">
+              {s.title}
+            </h3>
+            <p className="text-[16px] text-[#53686A] mt-1.5 leading-relaxed">
+              {s.body}
+            </p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 };
