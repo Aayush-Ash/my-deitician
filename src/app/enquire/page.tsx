@@ -211,18 +211,18 @@ export default function EnquirePage() {
   const errorCount = Object.keys(errors).length;
 
   return (
-    <div className="bg-[#FAF8F3] py-12 sm:py-16">
+    <div className="relative isolate hero-glow py-12 sm:py-16">
       <Suspense fallback={null}>
         <EnquireParamSync onParams={handleParams} />
       </Suspense>
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10">
         {/* Offline Draft Alert */}
         {isOffline && (
           <div
             role="status"
-            className="mb-8 rounded-2xl bg-[#EFE6C8] border border-[#C6A24A] p-4 flex items-center gap-3 text-sm text-[#1C3358]"
+            className="mb-8 rounded-2xl bg-[var(--sunk)] border border-[var(--gold)]/50 p-4 flex items-center gap-3 text-sm text-[var(--ink)]"
           >
-            <WifiOff className="w-5 h-5 text-[#6D5A28] shrink-0" />
+            <WifiOff className="w-5 h-5 text-[var(--goldK)] shrink-0" />
             <span>
               You&apos;re offline. Your form is saved on this device and won&apos;t
               be lost.
@@ -234,17 +234,14 @@ export default function EnquirePage() {
           {/* Left Column: Explanation & Direct Contact Channels */}
           <div className="lg:col-span-5 space-y-6 order-2 lg:order-1">
             <div className="space-y-3 hidden lg:block">
-              <div className="flex items-center gap-3">
-                <span className="eyebrow-hairline" />
-                <p className="eyebrow-tracked">Enquire</p>
-              </div>
-              <h1 className="font-serif text-4xl sm:text-5xl font-light text-[#1C3358] leading-[1.08]">
+              <p className="kick">Enquire</p>
+              <h1 className="text-[clamp(34px,4.2vw,52px)] font-light tracking-[-0.025em] text-[var(--ink)] leading-[1.06]">
                 No forms to pay,{' '}
-                <span className="italic text-[#197A6B]">
+                <strong className="font-semibold text-[var(--pri)]">
                   no slots to pick.
-                </span>
+                </strong>
               </h1>
-              <p className="text-base text-[#4B5E7B] font-light leading-relaxed">
+              <p className="text-base text-[var(--mut)] font-light leading-relaxed">
                 Start with a calm note. Lovneet&apos;s care team reads every
                 enquiry personally and writes back within one business day.
               </p>
@@ -255,16 +252,16 @@ export default function EnquirePage() {
               {INTAKE_STEPS.map((s) => (
                 <div
                   key={s.num}
-                  className="rounded-2xl bg-white border border-[#1C3358]/10 p-4 flex items-start gap-3.5"
+                  className="rounded-2xl bg-[var(--surf)] border border-[var(--line)] p-4 flex items-start gap-3.5"
                 >
-                  <span className="w-7 h-7 rounded-full bg-[#DCEBE4] text-[#0F3D35] text-xs font-semibold flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-full bg-[var(--careT)] border border-[var(--line)] text-[var(--pri)] text-xs font-semibold flex items-center justify-center shrink-0">
                     {s.num}
                   </span>
                   <div>
-                    <p className="font-serif text-lg text-[#1C3358]">
+                    <p className="text-base font-medium text-[var(--ink)]">
                       {s.title}
                     </p>
-                    <p className="text-xs text-[#4B5E7B] font-light">
+                    <p className="text-xs text-[var(--mut)] font-light mt-0.5">
                       {s.detail}
                     </p>
                   </div>
@@ -273,15 +270,15 @@ export default function EnquirePage() {
             </div>
 
             {/* Mobile Collapsible Accordion */}
-            <details className="lg:hidden rounded-2xl bg-white border border-[#1C3358]/10 p-4">
-              <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-[#1C3358]">
+            <details className="lg:hidden rounded-2xl bg-[var(--surf)] border border-[var(--line)] p-4">
+              <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-[var(--ink)]">
                 <span>What happens after you send</span>
-                <ChevronDown className="w-4 h-4 text-[#197A6B]" />
+                <ChevronDown className="w-4 h-4 text-[var(--pri)]" />
               </summary>
-              <div className="pt-3 space-y-2.5 border-t border-[#1C3358]/10 mt-3">
+              <div className="pt-3 space-y-2.5 border-t border-[var(--line)] mt-3">
                 {INTAKE_STEPS.map((s) => (
-                  <p key={s.num} className="text-xs text-[#4B5E7B]">
-                    <strong className="text-[#1C3358]">
+                  <p key={s.num} className="text-xs text-[var(--mut)]">
+                    <strong className="text-[var(--ink)]">
                       {s.num} · {s.title}:
                     </strong>{' '}
                     {s.detail}
@@ -291,23 +288,23 @@ export default function EnquirePage() {
             </details>
 
             {/* Direct WhatsApp + Email Options */}
-            <div className="rounded-[22px] bg-[#E8EEF2]/70 border border-[#1C3358]/10 p-6 space-y-3">
-              <p className="eyebrow-tracked text-[10px]">Prefer direct contact?</p>
+            <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 space-y-3">
+              <p className="kick text-[10px] m-0">Prefer direct contact?</p>
               <div className="flex flex-col gap-2.5">
                 <a
                   href="https://wa.me/919811000000?text=Hello%20Nutrition%20by%20Lovneet%2C%20I%20would%20like%20to%20request%20a%20consultation."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-full bg-[#197A6B] text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-[#136054] transition-colors"
+                  className="w-full py-3 px-4 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp the care team</span>
                 </a>
                 <a
                   href="mailto:lb@nutritionbylovneet.com"
-                  className="w-full py-3 px-4 rounded-full bg-white border border-[#1C3358]/15 text-[#1C3358] text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:border-[#197A6B]"
+                  className="w-full py-3 px-4 rounded-full bg-[var(--sunk)] border border-[var(--line)] text-[var(--ink)] text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:border-[var(--pri)] transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-[#197A6B]" />
+                  <Mail className="w-4 h-4 text-[var(--pri)]" />
                   <span>Email lb@nutritionbylovneet.com</span>
                 </a>
               </div>
@@ -318,29 +315,29 @@ export default function EnquirePage() {
           <div className="lg:col-span-7 order-1 lg:order-2">
             {/* Mobile Compact Header so form starts above fold */}
             <div className="lg:hidden space-y-2 mb-6">
-              <p className="eyebrow-tracked">Enquire</p>
-              <h1 className="font-serif text-3xl font-light text-[#1C3358]">
-                No forms to pay, no slots to pick.
+              <p className="kick">Enquire</p>
+              <h1 className="text-3xl font-light text-[var(--ink)]">
+                No forms to pay, <strong className="font-semibold">no slots to pick.</strong>
               </h1>
             </div>
 
             {status === 'sent' ? (
-              <div className="rounded-[22px] bg-white border border-[#BFD6CC] p-7 sm:p-10 space-y-6 shadow-soft animate-fadeIn">
-                <div className="flex items-center gap-3 text-[#197A6B]">
+              <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--pri)]/50 p-7 sm:p-10 space-y-6 animate-fadeIn">
+                <div className="flex items-center gap-3 text-[var(--pri)]">
                   <CheckCircle2 className="w-8 h-8 shrink-0" />
                   <div>
-                    <p className="eyebrow-tracked text-[10px]">
+                    <p className="kick text-[10px] m-0">
                       Request Received {reference ? `· ${reference}` : ''}
                     </p>
-                    <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
-                      Thank you, {name}.
+                    <h2 className="text-3xl sm:text-4xl font-light text-[var(--ink)]">
+                      Thank you, <strong className="font-semibold">{name}.</strong>
                     </h2>
                   </div>
                 </div>
 
-                <p className="text-base text-[#4B5E7B] font-light leading-relaxed">
+                <p className="text-base text-[var(--mut)] font-light leading-relaxed">
                   Your note is with Lovneet&apos;s care team. We will reply via{' '}
-                  <strong className="font-medium text-[#1C3358]">
+                  <strong className="font-medium text-[var(--ink)]">
                     {replyVia === 'whatsapp'
                       ? `WhatsApp (${whatsappNumber})`
                       : `Email (${email})`}
@@ -348,9 +345,9 @@ export default function EnquirePage() {
                   within one business day.
                 </p>
 
-                <div className="rounded-2xl bg-[#FAF8F3] border border-[#1C3358]/10 p-5 space-y-2.5">
-                  <p className="eyebrow-tracked text-[10px]">What happens next</p>
-                  <ul className="space-y-1.5 text-sm text-[#4B5E7B] font-light">
+                <div className="rounded-2xl bg-[var(--sunk)] border border-[var(--line)] p-5 space-y-2.5">
+                  <p className="kick text-[10px] m-0">What happens next</p>
+                  <ul className="space-y-1.5 text-sm text-[var(--mut)] font-light">
                     <li>1. A senior clinician reads what you shared.</li>
                     <li>
                       2. We send tailored program scope and transparent fee
@@ -366,7 +363,7 @@ export default function EnquirePage() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/health-hubs"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#197A6B] text-white text-sm font-medium"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-sm font-medium transition-colors"
                   >
                     <span>Explore condition guides while you wait</span>
                     <ArrowRight className="w-4 h-4" />
@@ -374,7 +371,7 @@ export default function EnquirePage() {
                   <button
                     type="button"
                     onClick={() => setStatus('idle')}
-                    className="px-5 py-3 rounded-full border border-[#1C3358]/20 text-sm text-[#1C3358]"
+                    className="px-5 py-3 rounded-full border border-[var(--line)] text-sm text-[var(--ink)] hover:border-[var(--pri)] cursor-pointer transition-colors"
                   >
                     Send another note
                   </button>
@@ -383,15 +380,15 @@ export default function EnquirePage() {
             ) : status === 'failed' ? (
               <div
                 role="alert"
-                className="rounded-[22px] bg-white border border-red-200 p-7 sm:p-10 space-y-5 shadow-soft animate-fadeIn"
+                className="rounded-[24px] bg-[var(--surf)] border border-red-400/50 p-7 sm:p-10 space-y-5 animate-fadeIn"
               >
-                <div className="flex items-start gap-3 text-red-700">
+                <div className="flex items-start gap-3 text-red-300">
                   <AlertCircle className="w-6 h-6 shrink-0 mt-0.5" />
                   <div>
-                    <h2 className="font-serif text-3xl text-[#1C3358]">
+                    <h2 className="text-2xl sm:text-3xl font-medium text-[var(--ink)]">
                       We couldn&apos;t send that right now.
                     </h2>
-                    <p className="text-sm text-[#4B5E7B] mt-1">
+                    <p className="text-sm text-[var(--mut)] mt-1">
                       Nothing you typed was lost. You can retry below or reach us
                       instantly via WhatsApp or email.
                     </p>
@@ -402,7 +399,7 @@ export default function EnquirePage() {
                   <button
                     type="button"
                     onClick={() => setStatus('idle')}
-                    className="px-6 py-3 rounded-full bg-[#197A6B] text-white text-sm font-medium"
+                    className="px-6 py-3 rounded-full bg-[var(--pri)] text-[var(--on)] text-sm font-medium cursor-pointer"
                   >
                     Try again
                   </button>
@@ -410,13 +407,13 @@ export default function EnquirePage() {
                     href="https://wa.me/919811000000"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-3 rounded-full border border-[#197A6B] text-[#197A6B] text-sm font-medium"
+                    className="px-6 py-3 rounded-full border border-[var(--pri)] text-[var(--pri)] text-sm font-medium"
                   >
                     WhatsApp care team
                   </a>
                   <a
                     href="mailto:lb@nutritionbylovneet.com"
-                    className="px-6 py-3 rounded-full border border-[#1C3358]/20 text-[#1C3358] text-sm"
+                    className="px-6 py-3 rounded-full border border-[var(--line)] text-[var(--ink)] text-sm"
                   >
                     Email lb@nutritionbylovneet.com
                   </a>
@@ -426,12 +423,12 @@ export default function EnquirePage() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="rounded-[22px] bg-white border border-[#1C3358]/10 p-6 sm:p-9 space-y-5 shadow-soft"
+                className="rounded-[28px] bg-[var(--surf)] border border-[var(--line)] p-6 sm:p-9 space-y-5"
               >
                 {errorCount > 0 && (
                   <div
                     role="alert"
-                    className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800 flex items-center gap-2"
+                    className="rounded-2xl bg-[#3D1B1A] border border-red-400/50 px-4 py-3 text-sm text-red-200 flex items-center gap-2"
                   >
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>
@@ -445,7 +442,7 @@ export default function EnquirePage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="enq-name"
-                      className="text-xs font-medium text-[#1C3358]"
+                      className="text-xs font-medium text-[var(--ink)]"
                     >
                       Your name *
                     </label>
@@ -456,19 +453,19 @@ export default function EnquirePage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Ananya Sharma"
-                      className={`w-full rounded-2xl border px-4 py-3 text-sm bg-[#FAF8F3] focus:outline-none focus:border-[#197A6B] ${
-                        errors.name ? 'border-red-400' : 'border-[#1C3358]/20'
+                      className={`w-full rounded-2xl border px-4 py-3 text-sm bg-[var(--sunk)] text-[var(--ink)] placeholder:text-[var(--mut)]/60 focus:outline-none focus:border-[var(--pri)] ${
+                        errors.name ? 'border-red-400' : 'border-[var(--line)]'
                       }`}
                     />
                     {errors.name && (
-                      <p className="text-xs text-red-600">{errors.name}</p>
+                      <p className="text-xs text-red-300">{errors.name}</p>
                     )}
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="enq-email"
-                      className="text-xs font-medium text-[#1C3358]"
+                      className="text-xs font-medium text-[var(--ink)]"
                     >
                       Email *
                     </label>
@@ -479,29 +476,29 @@ export default function EnquirePage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className={`w-full rounded-2xl border px-4 py-3 text-sm bg-[#FAF8F3] focus:outline-none focus:border-[#197A6B] ${
-                        errors.email ? 'border-red-400' : 'border-[#1C3358]/20'
+                      className={`w-full rounded-2xl border px-4 py-3 text-sm bg-[var(--sunk)] text-[var(--ink)] placeholder:text-[var(--mut)]/60 focus:outline-none focus:border-[var(--pri)] ${
+                        errors.email ? 'border-red-400' : 'border-[var(--line)]'
                       }`}
                     />
                     {errors.email && (
-                      <p className="text-xs text-red-600">{errors.email}</p>
+                      <p className="text-xs text-red-300">{errors.email}</p>
                     )}
                   </div>
                 </div>
 
                 {/* Reply channel toggle */}
                 <div className="space-y-2">
-                  <span className="text-xs font-medium text-[#1C3358] block">
+                  <span className="text-xs font-medium text-[var(--ink)] block">
                     How should we reply?
                   </span>
-                  <div className="inline-flex rounded-full border border-[#1C3358]/20 p-1 bg-[#FAF8F3]">
+                  <div className="inline-flex rounded-full border border-[var(--line)] p-1 bg-[var(--sunk)]">
                     <button
                       type="button"
                       onClick={() => setReplyVia('email')}
-                      className={`px-5 py-2 rounded-full text-xs font-medium transition-colors ${
+                      className={`px-5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                         replyVia === 'email'
-                          ? 'bg-[#0F3D35] text-white'
-                          : 'text-[#1C3358]'
+                          ? 'bg-[var(--pri)] text-[var(--on)]'
+                          : 'text-[var(--ink)]'
                       }`}
                     >
                       Email
@@ -509,10 +506,10 @@ export default function EnquirePage() {
                     <button
                       type="button"
                       onClick={() => setReplyVia('whatsapp')}
-                      className={`px-5 py-2 rounded-full text-xs font-medium transition-colors ${
+                      className={`px-5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                         replyVia === 'whatsapp'
-                          ? 'bg-[#0F3D35] text-white'
-                          : 'text-[#1C3358]'
+                          ? 'bg-[var(--pri)] text-[var(--on)]'
+                          : 'text-[var(--ink)]'
                       }`}
                     >
                       WhatsApp
@@ -524,7 +521,7 @@ export default function EnquirePage() {
                   <div className="space-y-1.5 animate-fadeIn">
                     <label
                       htmlFor="enq-whatsapp"
-                      className="text-xs font-medium text-[#1C3358]"
+                      className="text-xs font-medium text-[var(--ink)]"
                     >
                       WhatsApp number (with country code) *
                     </label>
@@ -534,14 +531,14 @@ export default function EnquirePage() {
                       value={whatsappNumber}
                       onChange={(e) => setWhatsappNumber(e.target.value)}
                       placeholder="+91 98110 00000"
-                      className={`w-full rounded-2xl border px-4 py-3 text-sm bg-[#FAF8F3] focus:outline-none focus:border-[#197A6B] ${
+                      className={`w-full rounded-2xl border px-4 py-3 text-sm bg-[var(--sunk)] text-[var(--ink)] placeholder:text-[var(--mut)]/60 focus:outline-none focus:border-[var(--pri)] ${
                         errors.whatsappNumber
                           ? 'border-red-400'
-                          : 'border-[#1C3358]/20'
+                          : 'border-[var(--line)]'
                       }`}
                     />
                     {errors.whatsappNumber && (
-                      <p className="text-xs text-red-600">
+                      <p className="text-xs text-red-300">
                         {errors.whatsappNumber}
                       </p>
                     )}
@@ -551,7 +548,7 @@ export default function EnquirePage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="enq-program"
-                    className="text-xs font-medium text-[#1C3358]"
+                    className="text-xs font-medium text-[var(--ink)]"
                   >
                     What would you like help with?
                   </label>
@@ -559,7 +556,7 @@ export default function EnquirePage() {
                     id="enq-program"
                     value={program}
                     onChange={(e) => setProgram(e.target.value)}
-                    className="w-full rounded-2xl border border-[#1C3358]/20 px-4 py-3 text-sm bg-[#FAF8F3] text-[#1C3358] focus:outline-none focus:border-[#197A6B]"
+                    className="w-full rounded-2xl border border-[var(--line)] px-4 py-3 text-sm bg-[var(--sunk)] text-[var(--ink)] focus:outline-none focus:border-[var(--pri)]"
                   >
                     <option value="unsure">
                       Not sure yet — help me decide
@@ -575,7 +572,7 @@ export default function EnquirePage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="enq-notes"
-                    className="text-xs font-medium text-[#1C3358]"
+                    className="text-xs font-medium text-[var(--ink)]"
                   >
                     Anything you&apos;d like us to know? (optional)
                   </label>
@@ -585,27 +582,27 @@ export default function EnquirePage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Symptoms, goals, diet style, or time zone..."
-                    className="w-full rounded-2xl border border-[#1C3358]/20 px-4 py-3 text-sm bg-[#FAF8F3] focus:outline-none focus:border-[#197A6B]"
+                    className="w-full rounded-2xl border border-[var(--line)] px-4 py-3 text-sm bg-[var(--sunk)] text-[var(--ink)] placeholder:text-[var(--mut)]/60 focus:outline-none focus:border-[var(--pri)]"
                   />
                 </div>
 
                 <div className="space-y-2.5 pt-1">
-                  <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-[#4B5E7B]">
+                  <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-[var(--mut)]">
                     <input
                       type="checkbox"
                       checked={hasRecentReports}
                       onChange={(e) => setHasRecentReports(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 accent-[#197A6B]"
+                      className="mt-0.5 w-4 h-4 accent-[#3FB97A]"
                     />
                     <span>I have recent health or blood reports I can share</span>
                   </label>
 
-                  <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-[#4B5E7B]">
+                  <label className="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-[var(--mut)]">
                     <input
                       type="checkbox"
                       checked={underDoctorCare}
                       onChange={(e) => setUnderDoctorCare(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 accent-[#197A6B]"
+                      className="mt-0.5 w-4 h-4 accent-[#3FB97A]"
                     />
                     <span>
                       I am currently under a doctor&apos;s care or medication
@@ -616,7 +613,7 @@ export default function EnquirePage() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full py-4 px-6 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full py-4 px-6 rounded-full bg-[var(--pri)] text-[var(--on)] text-sm font-medium hover:bg-[var(--priH)] disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>
                     {status === 'submitting'

@@ -66,12 +66,12 @@ export const WhatsAppDock: React.FC = () => {
           <div
             role="dialog"
             aria-label="WhatsApp quick care assistant"
-            className="w-80 bg-[#FBF8F4] rounded-[24px] border border-[#E3D9CE] shadow-lift p-5 space-y-3.5 animate-rise"
+            className="w-80 bg-[var(--surf)] rounded-[24px] border border-[var(--line)] shadow-lift p-5 space-y-3.5 animate-rise"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2BB5A5]" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#23756E]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--care)]" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--kick)]">
                   Care Team Desk
                 </span>
               </div>
@@ -79,13 +79,13 @@ export const WhatsAppDock: React.FC = () => {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close WhatsApp menu"
-                className="p-1.5 rounded-full text-[#53686A] hover:text-[#163F43] hover:bg-[#F3EDE6]"
+                className="p-1.5 rounded-full text-[var(--mut)] hover:text-[var(--ink)] hover:bg-[var(--bg)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-sm text-[#53686A] leading-relaxed">
+            <p className="text-sm text-[var(--mut)] leading-relaxed">
               Have a question before booking? Message our care team directly on
               WhatsApp or fill in a quick consultation note.
             </p>
@@ -95,7 +95,7 @@ export const WhatsAppDock: React.FC = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-full bg-[#1E5358] text-white text-sm font-medium hover:bg-[#163F43] transition-colors inline-flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-full bg-[var(--pri)] text-[var(--on)] text-sm font-medium hover:bg-[var(--priH)] transition-colors inline-flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp us</span>
@@ -104,7 +104,7 @@ export const WhatsAppDock: React.FC = () => {
               <Link
                 href={enquireHref}
                 onClick={() => setOpen(false)}
-                className="w-full py-2.5 px-4 rounded-full border border-[#163F43] text-[#163F43] text-sm font-medium hover:bg-[#E2F1EE] transition-colors inline-flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 px-4 rounded-full border border-[var(--ink)] text-[var(--ink)] text-sm font-medium hover:bg-[var(--careT)] transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <span>Request a consultation</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export const WhatsAppDock: React.FC = () => {
           onClick={() => setOpen((p) => !p)}
           aria-expanded={open}
           aria-label="Open WhatsApp care assistant"
-          className="w-14 h-14 rounded-full bg-[#1E5358] text-white shadow-lift border-2 border-[#F3EDE6] hover:bg-[#163F43] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center"
+          className="w-14 h-14 rounded-full bg-[var(--pri)] text-[var(--on)] shadow-lift border-2 border-[var(--bg)] hover:bg-[var(--priH)] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center"
         >
           <MessageCircle className="w-5 h-5" aria-hidden="true" />
           <span className="text-[9px] font-semibold tracking-widest mt-0.5">
@@ -131,7 +131,7 @@ export const WhatsAppDock: React.FC = () => {
       {!isProgramDetail && (
         <div
           aria-hidden={!mobileDockVisible}
-          className={`md:hidden fixed left-0 right-0 bottom-0 z-25 flex items-center gap-3 px-[max(5vw,20px)] py-3 bg-[#F3EDE6]/90 backdrop-blur-md border-t border-[#E3D9CE] transition-transform duration-300 ${
+          className={`md:hidden fixed left-0 right-0 bottom-0 z-25 flex items-center gap-3 px-[max(5vw,20px)] py-3 bg-[color-mix(in_srgb,var(--bg)_90%,transparent)] backdrop-blur-md border-t border-[var(--line)] transition-transform duration-300 ${
             mobileDockVisible ? 'translate-y-0' : 'translate-y-[110%]'
           }`}
         >
@@ -141,12 +141,12 @@ export const WhatsAppDock: React.FC = () => {
             width={48}
             height={48}
             alt=""
-            className="w-12 h-12 rounded-full shrink-0 border-2 border-[#FBF8F4] object-cover"
+            className="w-12 h-12 rounded-full shrink-0 border-2 border-[var(--surf)] object-cover"
           />
           <Link
             href={enquireHref}
             tabIndex={mobileDockVisible ? 0 : -1}
-            className="flex-1 inline-flex items-center justify-center min-h-[52px] px-6 rounded-full bg-[#1E5358] hover:bg-[#163F43] text-white font-medium text-[16px]"
+            className="flex-1 inline-flex items-center justify-center min-h-[52px] px-6 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] font-medium text-[16px]"
           >
             Request a consultation
           </Link>

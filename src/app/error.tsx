@@ -16,13 +16,13 @@ export default function GlobalErrorPage({
   }, [error]);
 
   return (
-    <div className="bg-[#FAF8F3] py-20 sm:py-28">
-      <div className="max-w-xl mx-auto px-5 sm:px-8 text-center space-y-6">
-        <p className="eyebrow-tracked mx-auto">Unexpected Issue</p>
-        <h1 className="font-serif text-4xl font-light text-[#1C3358]">
-          Something went wrong on our side.
+    <div className="relative isolate hero-glow py-20 sm:py-28">
+      <div className="relative z-10 max-w-xl mx-auto px-5 sm:px-8 text-center space-y-6">
+        <p className="kick mx-auto">Unexpected Issue</p>
+        <h1 className="text-[clamp(32px,4.5vw,46px)] font-light tracking-[-0.025em] text-[var(--ink)]">
+          Something went <strong className="font-semibold">wrong on our side.</strong>
         </h1>
-        <p className="text-base text-[#4B5E7B] font-light leading-relaxed">
+        <p className="text-[17px] text-[var(--mut)] font-light leading-relaxed">
           Please try refreshing this view. If you were requesting a
           consultation, you can also reach our care team directly on WhatsApp.
         </p>
@@ -31,23 +31,23 @@ export default function GlobalErrorPage({
           <button
             type="button"
             onClick={() => reset()}
-            className="px-6 py-3 rounded-full bg-[#197A6B] text-white text-sm font-medium inline-flex items-center gap-2"
+            className="px-6 py-3 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-sm font-medium inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
-            <RefreshCw className="w-4 h-4" />
+            <RefreshCw className="w-4 h-4" aria-hidden="true" />
             <span>Try again</span>
           </button>
           <a
             href="https://wa.me/919811000000"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-full border border-[#197A6B] text-[#197A6B] text-sm font-medium inline-flex items-center gap-2"
+            className="px-6 py-3 rounded-full border border-[var(--pri)] text-[var(--pri)] hover:bg-[var(--pri)] hover:text-[var(--on)] text-sm font-medium inline-flex items-center gap-2 transition-colors"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
             <span>WhatsApp care team</span>
           </a>
           <Link
             href="/"
-            className="px-6 py-3 rounded-full border border-[#1C3358]/20 bg-white text-sm text-[#1C3358]"
+            className="px-6 py-3 rounded-full border border-[var(--line)] bg-[var(--surf)] hover:border-[var(--pri)] text-sm text-[var(--ink)] transition-colors"
           >
             Return home
           </Link>

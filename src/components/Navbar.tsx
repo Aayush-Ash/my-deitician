@@ -41,29 +41,28 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const storiesHref = pathname === '/' ? '#stories' : '/#stories';
   const ctaHref = pathname === '/' ? '#enquire' : '/#enquire';
 
   const navLinks = [
-    { href: '/issues', label: 'Why are you here' },
-    { href: '/programs', label: 'Care programs' },
-    { href: storiesHref, label: 'Client stories' },
+    { href: '/programs', label: 'Programs' },
+    { href: '/stories', label: 'Client stories' },
     { href: '/recipes', label: 'Recipes' },
+    { href: '/learn', label: 'Learn' },
     { href: '/about', label: 'About' },
   ];
 
   return (
     <header
       id="top"
-      className={`sticky top-0 z-30 w-full bg-[#F3EDE6]/[0.86] backdrop-blur-md transition-shadow duration-200 ${
-        lifted ? 'shadow-[0_1px_0_#E3D9CE]' : ''
+      className={`sticky top-0 z-30 w-full bg-[color-mix(in_srgb,var(--bg)_86%,transparent)] backdrop-blur-md transition-shadow duration-200 ${
+        lifted ? 'shadow-[0_1px_0_var(--line)]' : ''
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 min-h-[72px] flex items-center gap-5">
+      <div className="max-w-[1040px] mx-auto px-6 min-h-[72px] flex items-center gap-5">
         <Link
           href="/"
           aria-label="Nutrition by Lovneet, home"
-          className="inline-flex items-center gap-3 min-h-[44px] text-[#1E5358] font-medium text-[19px] tracking-[-0.01em] whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-3 min-h-[44px] text-[var(--pri)] font-medium text-[19px] tracking-[-0.01em] whitespace-nowrap shrink-0"
         >
           <BrandMarkSvg />
           <span>Nutrition by Lovneet</span>
@@ -73,18 +72,16 @@ export const Navbar: React.FC = () => {
         <nav aria-label="Main" className="hidden lg:flex ml-auto items-center gap-0.5">
           {navLinks.map((item) => {
             const active =
-              item.href.startsWith('/') &&
-              !item.href.includes('#') &&
-              (pathname === item.href ||
-                (item.href !== '/' && pathname.startsWith(item.href)));
+              pathname === item.href ||
+              (item.href !== '/' && pathname.startsWith(item.href));
             return (
               <Link
                 key={item.label}
                 href={item.href}
                 className={`inline-flex items-center min-h-[44px] px-3.5 rounded-full text-[16px] transition-colors ${
                   active
-                    ? 'bg-[#E2F1EE] text-[#163F43] font-medium'
-                    : 'text-[#163F43] hover:bg-[#E2F1EE]'
+                    ? 'bg-[var(--careT)] text-[var(--ink)] font-medium'
+                    : 'text-[var(--ink)] hover:bg-[var(--careT)]'
                 }`}
               >
                 {item.label}
@@ -96,7 +93,7 @@ export const Navbar: React.FC = () => {
         {/* Desktop CTA */}
         <Link
           href={ctaHref}
-          className="hidden lg:inline-flex items-center justify-center min-h-[48px] px-[22px] rounded-full bg-[#1E5358] hover:bg-[#163F43] text-white text-[16px] font-medium whitespace-nowrap transition-all hover:-translate-y-[1px]"
+          className="hidden lg:inline-flex items-center justify-center min-h-[48px] px-[22px] rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-[16px] font-medium whitespace-nowrap transition-all hover:-translate-y-[1px]"
         >
           Request a consultation
         </Link>
@@ -108,7 +105,7 @@ export const Navbar: React.FC = () => {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="lg:hidden ml-auto w-12 h-12 rounded-full border border-[#E3D9CE] bg-[#FBF8F4] text-[#163F43] inline-flex items-center justify-center cursor-pointer"
+          className="lg:hidden ml-auto w-12 h-12 rounded-full border border-[var(--line)] bg-[var(--surf)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer"
         >
           <svg viewBox="0 0 20 20" className="w-5 h-5" aria-hidden="true">
             <path
@@ -125,14 +122,14 @@ export const Navbar: React.FC = () => {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden bg-[#F3EDE6] px-[max(5vw,20px)] pt-2 pb-5 border-b border-[#E3D9CE] flex flex-col animate-rise"
+          className="lg:hidden bg-[var(--bg)] px-[max(5vw,20px)] pt-2 pb-5 border-b border-[var(--line)] flex flex-col animate-rise"
         >
           {navLinks.map((item) => (
             <Link
               key={item.label}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center min-h-[52px] text-[18px] text-[#163F43] hover:text-[#1E5358]"
+              className="flex items-center min-h-[52px] text-[18px] text-[var(--ink)] hover:text-[var(--pri)]"
             >
               {item.label}
             </Link>
@@ -140,7 +137,7 @@ export const Navbar: React.FC = () => {
           <Link
             href={ctaHref}
             onClick={() => setMobileOpen(false)}
-            className="mt-2 inline-flex items-center justify-center min-h-[52px] px-6 rounded-full bg-[#1E5358] text-white text-[16px] font-medium"
+            className="mt-2 inline-flex items-center justify-center min-h-[52px] px-6 rounded-full bg-[var(--pri)] text-[var(--on)] text-[16px] font-medium"
           >
             Request a consultation
           </Link>

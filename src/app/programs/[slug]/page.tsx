@@ -10,11 +10,15 @@ import {
   MessageCircle,
   ChevronDown,
 } from 'lucide-react';
-import { PROGRAMS, getProgramBySlug } from '@/data/programs';
+import { PROGRAMS, LIFE_STAGE_PROGRAMS, getProgramBySlug } from '@/data/programs';
 import { BLOGS } from '@/data/recipes';
 
 export function generateStaticParams() {
-  return PROGRAMS.map((p) => ({ slug: p.slug }));
+  const slugs = new Set([
+    ...LIFE_STAGE_PROGRAMS.map((p) => p.slug),
+    ...PROGRAMS.map((p) => p.slug),
+  ]);
+  return Array.from(slugs).map((slug) => ({ slug }));
 }
 
 export function generateMetadata({
@@ -51,38 +55,35 @@ export default function ProgramDetailPage({
   )}`;
 
   return (
-    <div className="bg-[#FAF8F3] pb-24">
+    <div className="relative isolate hero-glow pb-24">
       {/* Breadcrumb + Hero */}
-      <section className="py-10 sm:py-16 border-b border-[#1C3358]/10">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
+      <section className="relative z-10 py-10 sm:py-16 border-b border-[var(--line)]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs text-[#4B5E7B]"
+            className="flex items-center gap-2 text-xs text-[var(--mut)]"
           >
-            <Link href="/programs" className="hover:text-[#197A6B]">
-              Care programs
+            <Link href="/programs" className="hover:text-[var(--pri)]">
+              Programs
             </Link>
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="text-[#1C3358] font-medium">{program.title}</span>
+            <span className="text-[var(--ink)] font-medium">{program.title}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-3">
-                <span className="eyebrow-hairline" />
-                <p className="eyebrow-tracked">{program.categoryPill}</p>
-              </div>
-              <h1 className="font-serif text-4xl sm:text-5xl font-light text-[#1C3358] leading-[1.08]">
+              <p className="kick m-0">{program.categoryPill}</p>
+              <h1 className="text-[clamp(34px,4.5vw,56px)] font-light tracking-[-0.025em] text-[var(--ink)] leading-[1.08]">
                 {program.title}
               </h1>
-              <p className="text-lg text-[#4B5E7B] font-light leading-relaxed max-w-2xl">
+              <p className="text-lg text-[var(--mut)] font-light leading-relaxed max-w-2xl">
                 {program.longDesc}
               </p>
 
               <div className="flex flex-wrap gap-3.5 pt-2">
                 <Link
                   href={`/enquire?program=${encodeURIComponent(program.slug)}`}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 min-h-[52px] px-7 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-sm font-medium transition-colors"
                 >
                   <span>Enquire about this program</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -91,16 +92,16 @@ export default function ProgramDetailPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#1C3358]/20 bg-white text-[#1C3358] text-sm font-normal hover:border-[#197A6B] hover:text-[#197A6B] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[52px] px-6 rounded-full border border-[var(--line)] bg-[var(--surf)] text-[var(--ink)] text-sm font-medium hover:border-[var(--pri)] transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#197A6B]" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-[var(--pri)]" aria-hidden="true" />
                   <span>WhatsApp the care team</span>
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden border border-[#1C3358]/10 shadow-lift bg-[#E8EEF2]">
+              <div className="relative aspect-[4/3] rounded-[28px] overflow-hidden border border-[var(--line)] bg-[var(--surf)]">
                 <Image
                   src={program.image}
                   alt={program.title}
@@ -116,37 +117,37 @@ export default function ProgramDetailPage({
       </section>
 
       {/* For You If + What Care Includes */}
-      <section className="py-14 sm:py-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-[22px] bg-white border border-[#1C3358]/10 p-7 sm:p-9 space-y-5 shadow-card">
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1C3358]">
+      <section className="relative z-10 py-14 sm:py-16">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-7 sm:p-9 space-y-5">
+            <h2 className="text-2xl sm:text-3xl font-normal text-[var(--ink)]">
               This program is for you if...
             </h2>
             <ul className="space-y-3.5">
               {program.forYouIf.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-3 text-sm sm:text-base text-[#4B5E7B] font-light leading-relaxed"
+                  className="flex items-start gap-3 text-sm sm:text-base text-[var(--mut)] font-light leading-relaxed"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#C6A24A] mt-2 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--goldM)] mt-2 shrink-0" />
                   <span>{point}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-[22px] bg-[#DCEBE4]/55 border border-[#BFD6CC] p-7 sm:p-9 space-y-5 shadow-card">
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1C3358]">
+          <div className="rounded-[24px] bg-[var(--careT)] border border-[var(--pri)]/35 p-7 sm:p-9 space-y-5">
+            <h2 className="text-2xl sm:text-3xl font-normal text-[var(--ink)]">
               What your care includes
             </h2>
             <ul className="space-y-3.5">
               {program.includes.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm sm:text-base text-[#1C3358] font-light leading-relaxed"
+                  className="flex items-start gap-3 text-sm sm:text-base text-[var(--ink)] font-light leading-relaxed"
                 >
                   <CheckCircle2
-                    className="w-5 h-5 text-[#197A6B] shrink-0 mt-0.5"
+                    className="w-5 h-5 text-[var(--pri)] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -158,12 +159,12 @@ export default function ProgramDetailPage({
       </section>
 
       {/* Where we focus (3 cards) */}
-      <section className="pb-14 sm:pb-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-6">
+      <section className="relative z-10 pb-14 sm:pb-16">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-6">
           <div className="space-y-2">
-            <p className="eyebrow-tracked">Clinical Scope</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
-              Where we focus
+            <p className="kick m-0">Clinical Scope</p>
+            <h2 className="text-3xl sm:text-4xl font-light text-[var(--ink)]">
+              Where <strong className="font-semibold">we focus</strong>
             </h2>
           </div>
 
@@ -171,12 +172,12 @@ export default function ProgramDetailPage({
             {program.focusAreas.map((focus) => (
               <div
                 key={focus.title}
-                className="rounded-[22px] bg-white border border-[#1C3358]/10 p-6 space-y-2.5 shadow-card"
+                className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 space-y-2.5"
               >
-                <h3 className="font-serif text-xl font-normal text-[#1C3358]">
+                <h3 className="text-xl font-medium text-[var(--ink)]">
                   {focus.title}
                 </h3>
-                <p className="text-sm text-[#4B5E7B] font-light leading-relaxed">
+                <p className="text-sm text-[var(--mut)] font-light leading-relaxed">
                   {focus.detail}
                 </p>
               </div>
@@ -186,22 +187,22 @@ export default function ProgramDetailPage({
       </section>
 
       {/* How it works (Dark Band) */}
-      <section className="dark-band py-14 sm:py-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
+      <section className="relative z-10 bg-[var(--band)] border-y border-[var(--line)] py-14 sm:py-16">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
           <div className="space-y-2">
-            <p className="eyebrow-tracked text-[#C6A24A]">Simple Intake</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-light text-white">
-              How it works
+            <p className="kick text-[var(--goldK)] m-0">Simple Intake</p>
+            <h2 className="text-3xl sm:text-4xl font-light text-[var(--ink)]">
+              How <strong className="font-semibold">it works</strong>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {program.howItWorks.map((step) => (
-              <div key={step.step} className="glass-dark rounded-[22px] p-6 space-y-2.5">
-                <span className="font-serif text-xl italic text-[#C6A24A]">
+              <div key={step.step} className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 space-y-2.5">
+                <span className="say text-xl text-[var(--goldM)] block">
                   {step.step} · {step.title}
                 </span>
-                <p className="text-sm text-[#FAF8F3]/80 font-light leading-relaxed">
+                <p className="text-sm text-[var(--mut)] font-light leading-relaxed">
                   {step.detail}
                 </p>
               </div>
@@ -211,15 +212,15 @@ export default function ProgramDetailPage({
       </section>
 
       {/* About fees + Read before first session + FAQ + Medical disclaimer */}
-      <section className="py-14 sm:py-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-14">
+      <section className="relative z-10 py-14 sm:py-16">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-14">
           {/* About fees */}
-          <div className="rounded-[22px] bg-[#EFE6C8]/75 border border-[#C6A24A]/40 p-7 sm:p-9 space-y-2.5">
-            <p className="eyebrow-tracked text-[#6D5A28]">Transparency</p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1C3358]">
+          <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--gold)]/45 p-7 sm:p-9 space-y-2.5">
+            <p className="kick text-[var(--goldK)] m-0">Transparency</p>
+            <h2 className="text-2xl sm:text-3xl font-normal text-[var(--ink)]">
               About fees
             </h2>
-            <p className="text-base text-[#1C3358]/85 font-light max-w-3xl leading-relaxed">
+            <p className="text-base text-[var(--mut)] font-light max-w-3xl leading-relaxed">
               {program.aboutFeesNote}
             </p>
           </div>
@@ -228,8 +229,8 @@ export default function ProgramDetailPage({
           {relatedArticles.length > 0 && (
             <div className="space-y-6">
               <div className="space-y-1.5">
-                <p className="eyebrow-tracked">Helpful Reading</p>
-                <h2 className="font-serif text-3xl font-light text-[#1C3358]">
+                <p className="kick m-0">Helpful Reading</p>
+                <h2 className="text-3xl font-light text-[var(--ink)]">
                   Read before your first session
                 </h2>
               </div>
@@ -239,17 +240,17 @@ export default function ProgramDetailPage({
                   <Link
                     key={art.id}
                     href={`/learn/${art.slug}`}
-                    className="group rounded-[22px] bg-white border border-[#1C3358]/10 p-6 shadow-card hover:border-[#197A6B]/40 transition-all flex flex-col justify-between gap-4"
+                    className="group rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 hover:border-[var(--pri)] transition-all flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
-                      <span className="text-[11px] uppercase tracking-[0.18em] text-[#6D5A28]">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--goldM)]">
                         {art.category} · {art.readTime}
                       </span>
-                      <h3 className="font-serif text-xl font-normal text-[#1C3358] group-hover:text-[#197A6B]">
+                      <h3 className="text-xl font-medium text-[var(--ink)] group-hover:text-[var(--pri)] transition-colors">
                         {art.title}
                       </h3>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#197A6B]">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--pri)]">
                       <span>Read article</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </span>
@@ -261,20 +262,20 @@ export default function ProgramDetailPage({
 
           {/* Program Questions */}
           <div className="max-w-3xl space-y-5">
-            <h2 className="font-serif text-3xl font-light text-[#1C3358]">
+            <h2 className="text-3xl font-light text-[var(--ink)]">
               Questions about this program
             </h2>
             <div className="space-y-3">
               {program.faqs.map((faq) => (
                 <details
                   key={faq.q}
-                  className="group rounded-2xl bg-white border border-[#1C3358]/10 p-5 open:border-[#197A6B]/40"
+                  className="group rounded-[20px] bg-[var(--surf)] border border-[var(--line)] p-5 open:border-[var(--pri)]/60"
                 >
-                  <summary className="cursor-pointer list-none flex items-center justify-between gap-3 font-serif text-xl text-[#1C3358]">
+                  <summary className="cursor-pointer list-none flex items-center justify-between gap-3 text-lg font-medium text-[var(--ink)]">
                     <span>{faq.q}</span>
-                    <ChevronDown className="w-4 h-4 text-[#197A6B] shrink-0 transition-transform group-open:rotate-180" />
+                    <ChevronDown className="w-4 h-4 text-[var(--pri)] shrink-0 transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="pt-3 text-sm sm:text-base text-[#4B5E7B] font-light leading-relaxed">
+                  <p className="pt-3 text-sm sm:text-base text-[var(--mut)] font-light leading-relaxed">
                     {faq.a}
                   </p>
                 </details>
@@ -282,7 +283,7 @@ export default function ProgramDetailPage({
             </div>
           </div>
 
-          <p className="text-xs text-[#6A7B93] font-light border-t border-[#1C3358]/10 pt-6">
+          <p className="text-xs text-[var(--mut)] font-light border-t border-[var(--line)] pt-6">
             Medical disclaimer: Clinical nutrition consultations support metabolic,
             hormonal, digestive, and lifestyle resilience alongside—not as an
             emergency replacement for—your physician or hospital care.
@@ -291,13 +292,13 @@ export default function ProgramDetailPage({
       </section>
 
       {/* Bottom Sticky Program Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#1C3358]/15 px-4 py-3 shadow-lift">
-        <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-3">
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] backdrop-blur-md border-t border-[var(--line)] px-4 py-3">
+        <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
           <div className="hidden sm:block">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#6D5A28]">
+            <p className="text-xs uppercase tracking-[0.18em] text-[var(--goldK)]">
               {program.categoryPill}
             </p>
-            <p className="font-serif text-lg text-[#1C3358] leading-tight">
+            <p className="text-lg font-medium text-[var(--ink)] leading-tight">
               {program.title}
             </p>
           </div>
@@ -306,14 +307,14 @@ export default function ProgramDetailPage({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2.5 px-4 rounded-full border border-[#197A6B] text-[#197A6B] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
+              className="py-2.5 px-4 rounded-full border border-[var(--pri)] text-[var(--pri)] text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 hover:bg-[var(--pri)] hover:text-[var(--on)] transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>WhatsApp</span>
             </a>
             <Link
               href={`/enquire?program=${encodeURIComponent(program.slug)}`}
-              className="flex-1 sm:flex-initial text-center py-2.5 px-6 rounded-full bg-[#197A6B] text-white text-xs sm:text-sm font-medium hover:bg-[#136054] transition-colors inline-flex items-center justify-center gap-1.5"
+              className="flex-1 sm:flex-initial text-center py-2.5 px-6 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-xs sm:text-sm font-medium transition-colors inline-flex items-center justify-center gap-1.5"
             >
               <span>Enquire about this program</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

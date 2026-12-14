@@ -1,12 +1,17 @@
 import { NextResponse } from 'next/server';
 
 export interface EnquirySubmission {
-  clientName: string;
-  email: string;
+  clientName?: string;
+  name?: string;
+  email?: string;
   replyVia?: 'email' | 'whatsapp';
   whatsappNumber?: string;
+  whatsapp?: string;
   program?: string;
+  topics?: string[];
   notes?: string;
+  note?: string;
+  source?: string;
   hasRecentReports?: boolean;
   underDoctorCare?: boolean;
   // Legacy optional fields
@@ -22,20 +27,34 @@ export async function POST(request: Request) {
   try {
     const data: EnquirySubmission = await request.json();
 
-    const name = (data.clientName || '').trim();
+    const name = (data.clientName || data.name || '').trim();
     const email = (data.email || '').trim();
+    const whatsappNumber = (
+      data.whatsappNumber ||
+      data.whatsapp ||
+      data.phone ||
+      ''
+    ).trim();
+    const isHomeInline = data.source === 'home-inline-enquiry';
 
-    if (!name || !email || !email.includes('@')) {
+    if (isHomeInline) {
+      const digits = whatsappNumber.replace(/\D/g, '');
+      if (!name || name.length < 2 || digits.length < 10) {
+        return NextResponse.json(
+          { error: 'Please provide your name and a valid WhatsApp number with country code.' },
+          { status: 400 }
+        );
+      }
+    } else if (!name || !email || !email.includes('@')) {
       return NextResponse.json(
         { error: 'Please provide a valid name and email address.' },
         { status: 400 }
       );
     }
 
-    const replyVia = data.replyVia || 'email';
-    const whatsappNumber = (data.whatsappNumber || data.phone || '').trim();
+    const replyVia = isHomeInline ? 'whatsapp' : data.replyVia || 'email';
 
-    if (replyVia === 'whatsapp' && whatsappNumber.length < 8) {
+    if (!isHomeInline && replyVia === 'whatsapp' && whatsappNumber.length < 8) {
       return NextResponse.json(
         {
           error:
@@ -46,6 +65,12 @@ export async function POST(request: Request) {
     }
 
     const reference = `NBL-${Math.floor(100000 + Math.random() * 900000)}`;
+    const programSummary =
+      data.program ||
+      (Array.isArray(data.topics) && data.topics.length > 0
+        ? data.topics.join(', ')
+        : data.consultationType) ||
+      'General enquiry';
 
     if (replyVia === 'whatsapp' || data.sendWhatsAppAlert) {
       console.log(
@@ -65,10 +90,10 @@ export async function POST(request: Request) {
       details: {
         reference,
         clientName: name,
-        email,
+        email: email || undefined,
         replyVia,
         whatsappNumber: whatsappNumber || undefined,
-        program: data.program || data.consultationType || 'General enquiry',
+        program: programSummary,
         hasRecentReports: Boolean(data.hasRecentReports),
         underDoctorCare: Boolean(data.underDoctorCare),
         status: 'RECEIVED',

@@ -112,7 +112,7 @@ export default function RecipesPage() {
     setter: React.Dispatch<React.SetStateAction<string[]>>
   ) => (
     <div className="space-y-2.5">
-      <h3 className="text-xs uppercase tracking-[0.2em] text-[#6D5A28] font-medium">
+      <h3 className="kick text-[11px] tracking-[0.18em]">
         {title}
       </h3>
       <div className="space-y-1.5">
@@ -121,15 +121,15 @@ export default function RecipesPage() {
           return (
             <label
               key={opt}
-              className="flex items-center gap-2.5 cursor-pointer py-1 text-sm text-[#1C3358]"
+              className="flex items-center gap-2.5 cursor-pointer py-1 text-sm text-[var(--ink)]"
             >
               <input
                 type="checkbox"
                 checked={checked}
                 onChange={() => toggleItem(opt, setter)}
-                className="w-4 h-4 rounded accent-[#197A6B]"
+                className="w-4 h-4 rounded accent-[#3FB97A]"
               />
-              <span className={checked ? 'font-medium text-[#0F3D35]' : 'font-light'}>
+              <span className={checked ? 'font-medium text-[var(--pri)]' : 'text-[var(--mut)]'}>
                 {opt}
               </span>
             </label>
@@ -140,23 +140,20 @@ export default function RecipesPage() {
   );
 
   return (
-    <div className="bg-[#FAF8F3] py-14 sm:py-18">
+    <div className="relative isolate hero-glow py-14 sm:py-18">
       <Suspense fallback={null}>
         <RecipeSearchSync onQuery={handleQuerySync} />
       </Suspense>
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
         {/* Page Header + Search */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#1C3358]/10 pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[var(--line)] pb-8">
           <div className="max-w-2xl space-y-3">
-            <div className="flex items-center gap-3">
-              <span className="eyebrow-hairline" />
-              <p className="eyebrow-tracked">Clinical Kitchen</p>
-            </div>
-            <h1 className="font-serif text-4xl sm:text-5xl font-light text-[#1C3358] leading-tight">
+            <p className="kick">Clinical Kitchen</p>
+            <h1 className="text-[clamp(36px,4.5vw,58px)] font-light tracking-[-0.025em] text-[var(--ink)] leading-[1.06]">
               Recipes that work{' '}
-              <span className="italic text-[#197A6B]">for your body.</span>
+              <strong className="font-semibold">for your body.</strong>
             </h1>
-            <p className="text-base text-[#4B5E7B] font-light">
+            <p className="text-[17px] text-[var(--mut)] font-light">
               Tested in real Indian kitchens for hormone steadiness, lighter
               digestion, and calm everyday nutrition.
             </p>
@@ -165,7 +162,7 @@ export default function RecipesPage() {
           <div className="flex items-center gap-2.5 w-full lg:w-auto">
             <div className="relative flex-1 lg:w-80">
               <Search
-                className="w-4 h-4 text-[#6A7B93] absolute left-4 top-1/2 -translate-y-1/2"
+                className="w-4 h-4 text-[var(--mut)] absolute left-4 top-1/2 -translate-y-1/2"
                 aria-hidden="true"
               />
               <label htmlFor="recipe-search" className="sr-only">
@@ -177,16 +174,16 @@ export default function RecipesPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search rajma, amla, khichdi..."
-                className="w-full rounded-full border border-[#1C3358]/20 bg-white pl-10 pr-4 py-2.5 text-sm text-[#1C3358] focus:outline-none focus:border-[#197A6B]"
+                className="w-full rounded-full border border-[var(--line)] bg-[var(--surf)] pl-10 pr-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--mut)]/75 focus:outline-none focus:border-[var(--pri)]"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              className="lg:hidden px-4 py-2.5 rounded-full border border-[#1C3358]/20 bg-white text-sm text-[#1C3358] inline-flex items-center gap-1.5 shrink-0"
+              className="lg:hidden px-4 py-3 rounded-full border border-[var(--line)] bg-[var(--surf)] text-sm text-[var(--ink)] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#197A6B]" />
+              <SlidersHorizontal className="w-4 h-4 text-[var(--pri)]" aria-hidden="true" />
               <span>Filter recipes</span>
             </button>
           </div>
@@ -200,7 +197,7 @@ export default function RecipesPage() {
                 key={`${chip.group}-${chip.value}`}
                 type="button"
                 onClick={() => removeChip(chip.group, chip.value)}
-                className="px-3.5 py-1.5 rounded-full bg-[#DCEBE4] text-[#0F3D35] text-xs font-medium inline-flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-full bg-[var(--careT)] border border-[var(--line)] text-[var(--kick)] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>{chip.value}</span>
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -209,7 +206,7 @@ export default function RecipesPage() {
             <button
               type="button"
               onClick={clearAll}
-              className="text-xs font-medium text-[#197A6B] underline ml-2"
+              className="text-xs font-medium text-[var(--pri)] underline ml-2 cursor-pointer"
             >
               Clear all
             </button>
@@ -219,15 +216,15 @@ export default function RecipesPage() {
         {/* Sidebar + 3-Col Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Desktop Left Filter Rail */}
-          <aside className="hidden lg:block lg:col-span-3 rounded-[22px] bg-white border border-[#1C3358]/10 p-6 space-y-6 shadow-card">
+          <aside className="hidden lg:block lg:col-span-3 rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 space-y-6">
             {renderCheckboxGroup('Goal', GOAL_FILTERS, goals, setGoals)}
-            <div className="border-t border-[#1C3358]/10 pt-5">
+            <div className="border-t border-[var(--line)] pt-5">
               {renderCheckboxGroup('Meal', MEAL_FILTERS, meals, setMeals)}
             </div>
-            <div className="border-t border-[#1C3358]/10 pt-5">
+            <div className="border-t border-[var(--line)] pt-5">
               {renderCheckboxGroup('Time', TIME_FILTERS, times, setTimes)}
             </div>
-            <div className="border-t border-[#1C3358]/10 pt-5">
+            <div className="border-t border-[var(--line)] pt-5">
               {renderCheckboxGroup('Diet', DIET_FILTERS, diets, setDiets)}
             </div>
           </aside>
@@ -242,38 +239,38 @@ export default function RecipesPage() {
                 {[1, 2, 3].map((n) => (
                   <div
                     key={n}
-                    className="h-80 rounded-[22px] bg-[#E8EEF2]/70 animate-pulse border border-[#1C3358]/10"
+                    className="h-80 rounded-[24px] bg-[var(--surf)] animate-pulse border border-[var(--line)]"
                   />
                 ))}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="rounded-[22px] bg-white border border-[#1C3358]/10 p-10 text-center space-y-4">
-                <h2 className="font-serif text-3xl text-[#1C3358]">
+              <div className="rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-10 text-center space-y-4">
+                <h2 className="text-2xl font-medium text-[var(--ink)]">
                   Nothing matches yet.
                 </h2>
-                <p className="text-sm text-[#4B5E7B] font-light max-w-md mx-auto">
+                <p className="text-sm text-[var(--mut)] font-light max-w-md mx-auto">
                   Try removing one dietary filter or clearing your search to
                   browse our everyday kitchen recipes.
                 </p>
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="px-6 py-2.5 rounded-full bg-[#197A6B] text-white text-sm font-medium"
+                  className="px-6 py-2.5 rounded-full bg-[var(--pri)] text-[var(--on)] text-sm font-medium cursor-pointer"
                 >
                   Clear all filters
                 </button>
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
                   {filtered.slice(0, visibleCount).map((recipe) => (
                     <Link
                       key={recipe.id}
                       href={`/recipes/${recipe.slug}`}
-                      className="group rounded-[22px] bg-white border border-[#1C3358]/10 overflow-hidden shadow-card hover:shadow-soft transition-all flex flex-col justify-between"
+                      className="group rounded-[24px] bg-[var(--surf)] border border-[var(--line)] hover:border-[var(--pri)] overflow-hidden transition-all hover:-translate-y-1 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="relative h-48 bg-[#EFE6C8]">
+                        <div className="relative h-48 bg-[var(--sunk)]">
                           <Image
                             src={recipe.image}
                             alt={recipe.title}
@@ -281,26 +278,26 @@ export default function RecipesPage() {
                             sizes="(max-width: 768px) 100vw, 350px"
                             className="object-cover"
                           />
-                          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#1C3358] text-[11px] font-medium inline-flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-[#197A6B]" />
+                          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[var(--bg)]/85 backdrop-blur-md border border-[var(--line)] text-[var(--ink)] text-[11px] font-medium inline-flex items-center gap-1">
+                            <Clock className="w-3 h-3 text-[var(--pri)]" aria-hidden="true" />
                             {recipe.time}
                           </span>
                         </div>
                         <div className="p-5 space-y-2">
-                          <span className="text-[11px] uppercase tracking-[0.18em] text-[#6D5A28]">
+                          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--goldM)]">
                             {recipe.category} · Serves {recipe.servings}
                           </span>
-                          <h2 className="font-serif text-2xl font-normal text-[#1C3358] group-hover:text-[#197A6B]">
+                          <h2 className="text-xl font-medium text-[var(--ink)] group-hover:text-[var(--pri)] transition-colors">
                             {recipe.title}
                           </h2>
-                          <p className="text-sm text-[#4B5E7B] font-light line-clamp-2">
+                          <p className="text-sm text-[var(--mut)] font-light line-clamp-2">
                             {recipe.description}
                           </p>
                         </div>
                       </div>
-                      <div className="px-5 pb-5 pt-2 flex items-center gap-1.5 text-sm font-medium text-[#197A6B]">
+                      <div className="px-5 pb-5 pt-2 flex items-center gap-1.5 text-sm font-medium text-[var(--pri)]">
                         <span>See recipe</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </div>
                     </Link>
                   ))}
@@ -311,7 +308,7 @@ export default function RecipesPage() {
                     <button
                       type="button"
                       onClick={() => setVisibleCount((v) => v + 6)}
-                      className="px-6 py-2.5 rounded-full border border-[#1C3358]/20 bg-white text-sm text-[#1C3358]"
+                      className="px-6 py-2.5 rounded-full border border-[var(--line)] bg-[var(--surf)] hover:border-[var(--pri)] text-sm text-[var(--ink)] cursor-pointer transition-colors"
                     >
                       Show more recipes
                     </button>
@@ -329,18 +326,18 @@ export default function RecipesPage() {
           role="dialog"
           aria-modal="true"
           aria-label="Filter recipes"
-          className="fixed inset-0 z-50 bg-[#1C3358]/60 backdrop-blur-sm flex items-end lg:hidden"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end lg:hidden"
         >
-          <div className="w-full max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-white p-6 space-y-6 animate-fadeIn">
-            <div className="flex items-center justify-between border-b border-[#1C3358]/10 pb-3">
-              <h2 className="font-serif text-2xl text-[#1C3358]">
+          <div className="w-full max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-[var(--surf)] border-t border-[var(--line)] p-6 space-y-6 animate-fadeIn">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+              <h2 className="text-2xl font-medium text-[var(--ink)]">
                 Filter recipes
               </h2>
               <button
                 type="button"
                 onClick={() => setMobileSheetOpen(false)}
                 aria-label="Close filters"
-                className="p-2 rounded-full bg-[#FAF8F3]"
+                className="p-2 rounded-full bg-[var(--sunk)] text-[var(--ink)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -351,18 +348,18 @@ export default function RecipesPage() {
             {renderCheckboxGroup('Time', TIME_FILTERS, times, setTimes)}
             {renderCheckboxGroup('Diet', DIET_FILTERS, diets, setDiets)}
 
-            <div className="flex gap-3 pt-2 sticky bottom-0 bg-white py-3 border-t border-[#1C3358]/10">
+            <div className="flex gap-3 pt-2 sticky bottom-0 bg-[var(--surf)] py-3 border-t border-[var(--line)]">
               <button
                 type="button"
                 onClick={clearAll}
-                className="flex-1 py-3 rounded-full border border-[#1C3358]/20 text-sm text-[#1C3358]"
+                className="flex-1 py-3 rounded-full border border-[var(--line)] text-sm text-[var(--ink)] cursor-pointer"
               >
                 Clear
               </button>
               <button
                 type="button"
                 onClick={() => setMobileSheetOpen(false)}
-                className="flex-1 py-3 rounded-full bg-[#197A6B] text-white text-sm font-medium"
+                className="flex-1 py-3 rounded-full bg-[var(--pri)] text-[var(--on)] text-sm font-medium cursor-pointer"
               >
                 Apply ({filtered.length})
               </button>

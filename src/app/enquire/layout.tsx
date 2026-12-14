@@ -1,24 +1,25 @@
 import type { Metadata } from 'next';
+import React from 'react';
 
 export const metadata: Metadata = {
-  title: 'Enquire & Book Consultation — Nutrition by Lovneet',
+  title: 'Request a Consultation · Book with Lovneet’s Care Team',
   description:
-    'Start your personalized wellness journey. Book a 1:1 consultation, message us on WhatsApp, or email our clinical care team.',
-  alternates: {
-    canonical: '/enquire',
-  },
+    'Request an online one-on-one nutrition consultation with Lovneet Batra and team. Consultations available via email or WhatsApp across India and worldwide.',
+  alternates: { canonical: '/enquire' },
   openGraph: {
-    title: 'Enquire & Book Consultation | Nutrition by Lovneet',
+    title: 'Request a Consultation · Nutrition by Lovneet',
     description:
-      'Form + live care preview, WhatsApp support, and direct email enquiry.',
+      'Share what you are dealing with and hear back from Lovneet’s care team within one working day.',
     url: '/enquire',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Request a Consultation · Nutrition by Lovneet',
+    description:
+      'Book an online clinical nutrition consultation across India & worldwide.',
   },
 };
 
-export default function EnquireLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}</>;
+export default function EnquireLayout({ children }: { children: React.ReactNode }) {
+  return children;
 }

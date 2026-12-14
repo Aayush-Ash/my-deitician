@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Award, MessageCircle, ShieldCheck } from 'lucide-react';
 
 const SLIDES = [
   {
@@ -10,79 +9,34 @@ const SLIDES = [
     width: 606,
     height: 700,
     alt: 'Lovneet Batra, clinical nutritionist, in a white coat among fresh greens',
-    heading: 'Recently Awarded · Nutritionist of the Year (2024–25)',
-  },
-  {
-    src: '/img/award-cosmo-sq.jpg',
-    width: 800,
-    height: 800,
-    alt: 'Cosmopolitan Blogger Awards 2024–25 Nutritionist of the Year trophy awarded to Lovneet Batra',
-    heading: 'Cosmopolitan Blogger Awards · Popular Choice Winner',
   },
   {
     src: '/img/hero-lovneet-2.jpg',
     width: 350,
     height: 420,
-    alt: 'Lovneet Batra smiling in a green silk shirt',
-    heading: 'MS Dietetics, Michigan State · Ex-Fortis Hospital Consultant',
+    alt: 'Lovneet Batra smiling, in a green silk shirt',
   },
   {
     src: '/img/hero-lovneet-3.jpg',
     width: 228,
     height: 274,
-    alt: 'Lovneet Batra at a table with fresh salads and Indian infusions',
-    heading: '15+ Years Clinical Experience · India & Worldwide Online',
-  },
-];
-
-const HERO_TESTIMONIALS = [
-  {
-    quote:
-      "She didn't hand me a diet. She changed how my whole family eats.",
-    attribution: 'Client Care Story · Diabetes & Family Health',
-  },
-  {
-    quote:
-      'I lost weight steadily on home-cooked ghar ka khana, and it finally stayed off.',
-    attribution: 'Client Care Story · Weight Loss · Individual',
-  },
-  {
-    quote:
-      'My cycles are regular again, bloating eased, and my energy stays steady all day.',
-    attribution: 'Client Care Story · Hormonal & Gut Health',
-  },
-  {
-    quote:
-      'In twelve weeks my cholesterol and sugar markers improved without strict restrictions.',
-    attribution: 'Client Care Story · Cardiovascular Health',
-  },
-  {
-    quote:
-      'We felt light, glowing, and energized right through every wedding celebration.',
-    attribution: 'Client Care Story · Get Fit for Wedding',
+    alt: 'Lovneet Batra at a table with fresh salads and drinks',
   },
 ];
 
 export const HeroSection: React.FC = () => {
-  const [slideIdx, setSlideIdx] = useState(0);
-  const [quoteIdx, setQuoteIdx] = useState(0);
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (paused) return;
     const id = window.setInterval(() => {
       if (!document.hidden) {
-        setSlideIdx((prev) => (prev + 1) % SLIDES.length);
+        setIdx((prev) => (prev + 1) % SLIDES.length);
       }
-    }, 4000);
-    const quoteTimer = window.setInterval(() => {
-      if (!document.hidden) {
-        setQuoteIdx((prev) => (prev + 1) % HERO_TESTIMONIALS.length);
-      }
-    }, 4500);
-    return () => {
-      window.clearInterval(id);
-      window.clearInterval(quoteTimer);
-    };
-  }, []);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [paused]);
 
   const whatsappUrl =
     'https://wa.me/919811000000?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20a%20consultation%20with%20Lovneet.';
@@ -90,82 +44,100 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       aria-labelledby="h1"
-      className="relative isolate hero-glow pt-2 pb-8 lg:pt-5 lg:pb-10"
+      className="relative isolate hero-glow pt-8 pb-12 lg:pt-12 lg:pb-16"
     >
-      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 flex flex-col lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] gap-6 lg:gap-12 lg:items-start">
-        {/* Left Trustworthy Copy Column */}
-        <div className="contents lg:flex lg:flex-col lg:gap-4 lg:pt-2">
+      <div className="relative z-10 max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1fr_0.92fr] gap-12 lg:gap-16 items-start">
+        {/* Left Column: Eyebrow, H1, Subtitle, Intro, Divider, Quote, Badge, Stats, CTAs */}
+        <div className="flex flex-col">
           <h1
             id="h1"
-            className="order-1 lg:order-none font-light tracking-[-0.025em] text-[clamp(36px,8vw,72px)] leading-[1.03] text-[#163F43]"
+            className="font-light tracking-[-0.025em] text-[var(--ink)] m-0"
           >
-            <span className="lg:whitespace-nowrap">Clinical nutrition,</span>{' '}
-            <span className="whitespace-nowrap">
-              <strong className="font-semibold">personally</strong> led.
+            <span className="block mb-3 text-[13px] font-semibold leading-[1.3] tracking-[0.14em] uppercase text-[var(--kick)]">
+              Clinical nutritionist &amp; author
+            </span>
+            <span className="block text-4xl lg:text-[44px] font-medium tracking-[-0.03em] leading-tight">
+              Lovneet Batra
+            </span>
+            <span className="block mt-1.5 text-[22px] lg:text-[26px] font-light leading-[1.2] tracking-[-0.015em] text-[var(--ink)]">
+              <strong className="font-semibold">Award-winning</strong> clinical
+              nutritionist.
             </span>
           </h1>
 
-          <p className="order-2 lg:order-none text-[clamp(17px,1.45vw,19px)] font-light text-[#53686A] max-w-[32em] leading-[1.6]">
-            Trusted by 10,000+ clients worldwide for honest, science-backed
-            nutrition rooted in everyday Indian kitchens.
+          <p className="mt-4 text-[17px] lg:text-[18px] font-light text-[var(--mut)] max-w-[38ch] leading-[1.6] m-0">
+            Food is more powerful than you think. With the science of
+            nutrition, a clear strategy and changes that feel easy, we help you
+            feel your best and live well, every day.
           </p>
 
-          {/* Award Highlight & Verified Clinical Credentials Strip */}
-          <div className="order-4 lg:order-none flex flex-col gap-3.5 pt-1 lg:pt-3 lg:border-t lg:border-[#E3D9CE]">
+          <div aria-hidden="true" className="border-t border-white/10 my-6" />
+
+          {/* Quote, Award Badge & Stats */}
+          <div className="flex flex-col">
+            <p className="say text-[19px] sm:text-[21px] leading-[1.35] text-[var(--ink)] max-w-[28em] m-0 mb-5">
+              &ldquo;We don&rsquo;t just give you a plan. We walk with you until
+              healthy becomes your way of life.&rdquo;
+              <span className="block mt-1.5 text-[17px] text-[var(--kick)]">
+                Lovneet
+              </span>
+            </p>
+
             <a
-              href="#awq"
-              className="inline-flex items-center self-start gap-2 px-3.5 py-1.5 rounded-full bg-[#E2F1EE] border border-[#2BB5A5]/40 text-[#1E5358] text-[13px] font-medium no-underline hover:bg-[#1E5358] hover:text-white transition-colors"
+              href="#aq"
+              aria-label="Nutritionist of the Year, Popular Choice, Cosmopolitan Blogger Awards 2024–25. See the award."
+              className="relative hbadge-gold inline-flex items-center self-start w-max max-w-full gap-3 p-1.5 pr-3 sm:p-2 sm:pr-4 rounded-[20px] bg-[var(--surf)] border border-[var(--line)] shadow-[0_18px_36px_-20px_rgba(22,60,45,0.5)] text-[var(--ink)] no-underline hover:-translate-y-0.5 transition-transform"
             >
-              <Award className="w-4 h-4 shrink-0" aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/award-cosmo-sq.jpg"
+                width={800}
+                height={800}
+                alt=""
+                className="w-11 h-11 sm:w-14 sm:h-14 rounded-[11px] sm:rounded-[14px] object-cover bg-[#EDE8E3] shrink-0"
+              />
               <span>
-                Recently Awarded · Cosmopolitan Nutritionist of the Year (2024–25)
+                <small className="block text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] uppercase text-[var(--kick)] leading-[1.3]">
+                  Cosmopolitan · 2024–25
+                </small>
+                <b className="block text-[14px] sm:text-[16px] font-semibold leading-[1.25] mt-0.5">
+                  Nutritionist of the Year
+                </b>
               </span>
             </a>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-[#163F43]">
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <ShieldCheck className="w-4 h-4 text-[#23756E]" aria-hidden="true" />
-                <span>MS Dietetics, Michigan State</span>
-              </span>
-              <span className="text-[#53686A]">·</span>
-              <span className="inline-flex items-center gap-1.5 font-medium">
-                <ShieldCheck className="w-4 h-4 text-[#23756E]" aria-hidden="true" />
-                <span>Former Consultant, Fortis Hospitals</span>
-              </span>
-            </div>
-
             <dl
-              aria-label="Clinical trust facts"
-              className="grid grid-cols-3 gap-2.5 sm:gap-4 m-0"
+              aria-label="Lovneet in numbers"
+              className="grid grid-cols-3 max-w-[500px] my-6 py-4 border-y border-white/10"
             >
-              <div className="flex flex-col gap-0.5">
-                <dt className="text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em] leading-[1.1] text-[#163F43]">
+              <div className="pr-3 sm:pr-5 flex flex-col gap-1.5">
+                <dt className="text-[24px] sm:text-[clamp(26px,2.4vw,30px)] font-semibold leading-none tracking-[-0.02em] text-[var(--ink)]">
                   15+
                 </dt>
-                <dd className="m-0 text-[13px] sm:text-[14px] leading-[1.35] text-[#53686A]">
-                  years in clinical practice
+                <dd className="m-0 text-[12px] sm:text-[13px] leading-[1.35] text-[var(--mut)]">
+                  Years in clinical practice
                 </dd>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em] leading-[1.1] text-[#163F43]">
+              <div className="px-3 sm:px-5 border-l border-white/10 flex flex-col gap-1.5">
+                <dt className="text-[24px] sm:text-[clamp(26px,2.4vw,30px)] font-semibold leading-none tracking-[-0.02em] text-[var(--ink)]">
                   10,000+
                 </dt>
-                <dd className="m-0 text-[13px] sm:text-[14px] leading-[1.35] text-[#53686A]">
-                  clients helped globally
+                <dd className="m-0 text-[12px] sm:text-[13px] leading-[1.35] text-[var(--mut)]">
+                  Clients helped
                 </dd>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em] leading-[1.1] text-[#163F43]">
-                  4.9
+              <div className="pl-3 sm:pl-5 border-l border-white/10 flex flex-col gap-1.5">
+                <dt className="flex items-baseline gap-1 text-[24px] sm:text-[clamp(26px,2.4vw,30px)] font-semibold leading-none tracking-[-0.02em] text-[var(--ink)]">
+                  <span>4.9</span>
                   <span
-                    className="text-[#E0A526] text-[0.8em] ml-1"
+                    className="text-[#E0A526] text-[0.65em] -translate-y-0.5"
                     aria-hidden="true"
                   >
                     ★
                   </span>
                 </dt>
-                <dd className="m-0 text-[13px] sm:text-[14px] leading-[1.35] text-[#53686A]">
-                  Google rating · 300+ reviews
+                <dd className="m-0 text-[12px] sm:text-[13px] leading-[1.35] text-[var(--mut)]">
+                  Google rating, 300+ reviews
                 </dd>
               </div>
             </dl>
@@ -173,11 +145,11 @@ export const HeroSection: React.FC = () => {
 
           <div
             id="heroacts"
-            className="order-5 lg:order-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1"
+            className="flex flex-col items-stretch sm:items-start gap-3"
           >
             <Link
               href="#enquire"
-              className="group inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 rounded-full bg-[#1E5358] hover:bg-[#163F43] text-white text-[16px] font-medium transition-all hover:-translate-y-[1px]"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[54px] px-[28px] rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-[16px] font-medium transition-all hover:-translate-y-[1px]"
             >
               <span>Request a consultation</span>
               <span
@@ -192,89 +164,103 @@ export const HeroSection: React.FC = () => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[54px] px-6 rounded-full border-[1.5px] border-[#163F43] text-[#163F43] hover:bg-[#163F43] hover:text-[#F3EDE6] text-[16px] font-medium transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[54px] px-6 rounded-full border-[1.5px] border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] text-[16px] font-medium transition-colors"
             >
-              <MessageCircle className="w-5 h-5" aria-hidden="true" />
-              <span>WhatsApp us</span>
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="w-5 h-5 fill-none stroke-current"
+                strokeWidth="1.7"
+                strokeLinejoin="round"
+              >
+                <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" />
+                <path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 1.8.9-.3 1.5c-3.6.4-7.7-3.7-7.3-7.3l1.5-.3.9 1.8z" />
+              </svg>
+              <span>Let&rsquo;s connect on WhatsApp</span>
             </a>
-
-            <Link
-              href="/issues"
-              className="min-h-[44px] inline-flex items-center justify-center sm:justify-start px-2 font-medium text-[#1E5358] underline decoration-[1.5px] underline-offset-[6px] text-[15px]"
-            >
-              Why are you here? →
-            </Link>
           </div>
+
+          <p className="inline-flex items-center gap-2.5 mt-4 text-[14px] font-medium text-[var(--ink)] m-0">
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 rounded-full bg-[var(--care)] pulse-dot shrink-0"
+            />
+            <span>Online consultations · India &amp; worldwide</span>
+          </p>
         </div>
 
-        {/* Right Auto-Swapping Trust Slider (zero buttons, dynamic heading pill per slide) */}
-        <figure className="order-3 lg:order-none pic-tilt relative w-full max-w-[470px] mx-auto lg:mx-0 lg:justify-self-end pt-2 pr-3 sm:pt-2 sm:pr-4 mb-2 lg:mb-0">
+        {/* Right Column: Carousel Portrait Card aligned beside intro/lower-middle */}
+        <figure className="pic-card relative w-full max-w-[440px] mx-auto lg:mx-0 lg:justify-self-end lg:self-center pt-3 pr-3 md:pt-[18px] md:pr-[18px] mb-1">
           <div
-            aria-label="Automatic recognition and clinic showcase of Lovneet Batra"
-            className="relative rounded-[26px] sm:rounded-[32px] overflow-hidden aspect-[4/5] bg-[#E7DFD5] shadow-[0_30px_60px_-36px_rgba(22,63,67,0.55)] select-none"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Photos of Lovneet Batra"
+            className="relative z-[1] rounded-[24px] overflow-hidden aspect-[4/5] bg-[var(--sunk)] shadow-[0_30px_60px_-36px_rgba(22,60,45,0.55)]"
           >
-            {SLIDES.map((s, idx) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={s.src}
-                src={s.src}
-                width={s.width}
-                height={s.height}
-                alt={s.alt}
-                aria-hidden={idx !== slideIdx}
-                draggable={false}
-                className={`absolute inset-0 w-full h-full object-cover object-[center_20%] transition-all duration-1000 ease-in-out ${
-                  idx === slideIdx
-                    ? 'opacity-100 scale-100'
-                    : 'opacity-0 scale-[1.04]'
-                }`}
-              />
-            ))}
+            <div
+              className="flex h-full transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.2,1)]"
+              style={{ transform: `translateX(${-idx * 100}%)` }}
+            >
+              {SLIDES.map((s, sIdx) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={s.src}
+                  src={s.src}
+                  width={s.width}
+                  height={s.height}
+                  alt={s.alt}
+                  aria-hidden={sIdx !== idx}
+                  fetchPriority={sIdx === 0 ? 'high' : 'auto'}
+                  loading={sIdx === 0 ? 'eager' : 'lazy'}
+                  draggable={false}
+                  className={`flex-none w-full h-full object-cover object-[center_20%] transition-transform duration-[6000ms] ease-out select-none ${
+                    sIdx === idx ? 'scale-100' : 'scale-105'
+                  }`}
+                />
+              ))}
+            </div>
 
-            {/* Dynamic Slide Trust Heading Pill (No interactive controls) */}
-            <div className="absolute top-3.5 left-3.5 right-3.5 z-10 pointer-events-none">
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#163F43]/85 backdrop-blur-md text-[#F3EDE6] text-[12px] sm:text-[13px] font-medium shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-[#2BB5A5] shrink-0" />
-                <span className="truncate">{SLIDES[slideIdx].heading}</span>
+            {/* Top-Right Horizontal Slide Controls */}
+            <div className="absolute top-3 right-3 md:top-4 md:right-4 flex flex-row items-center pr-2.5 rounded-full bg-[color-mix(in_srgb,var(--surf)_76%,transparent)] backdrop-blur-md shadow-[0_8px_20px_-10px_rgba(22,60,45,0.5)]">
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+                className="w-10 h-10 rounded-full text-[var(--ink)] flex items-center justify-center cursor-pointer"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true" className="w-[13px] h-[13px] fill-current">
+                  {paused ? (
+                    <path d="M5 3l8 5-8 5z" />
+                  ) : (
+                    <path d="M4 3h3v10H4zM9 3h3v10H9z" />
+                  )}
+                </svg>
+              </button>
+              <div className="flex flex-row">
+                {SLIDES.map((s, sIdx) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    aria-label={`Show photo ${sIdx + 1} of ${SLIDES.length}`}
+                    aria-current={sIdx === idx}
+                    onClick={() => {
+                      setIdx(sIdx);
+                      setPaused(true);
+                    }}
+                    className="w-[22px] h-10 flex items-center justify-center cursor-pointer"
+                  >
+                    <span
+                      className={`block h-[7px] rounded-full transition-all duration-300 ${
+                        sIdx === idx
+                          ? 'w-[18px] bg-[var(--pri)] opacity-100'
+                          : 'w-[7px] bg-[var(--ink)] opacity-35'
+                      }`}
+                    />
+                  </button>
+                ))}
               </div>
             </div>
           </div>
-
-          {/* Overlapping Moving Testimonial Slider Card */}
-          <blockquote
-            aria-label="Client testimonials"
-            className="relative z-10 -mt-10 ml-0 sm:ml-[-24px] w-[88%] sm:w-[min(82%,380px)] bg-[#FBF8F4] rounded-[24px] p-[18px_20px] sm:p-[20px_24px] shadow-[0_24px_48px_-24px_rgba(22,63,67,0.45)] overflow-hidden"
-          >
-            <div className="grid">
-              {HERO_TESTIMONIALS.map((t, idx) => {
-                const isActive = idx === quoteIdx;
-                const isPrev =
-                  idx ===
-                  (quoteIdx - 1 + HERO_TESTIMONIALS.length) %
-                    HERO_TESTIMONIALS.length;
-                return (
-                  <div
-                    key={t.attribution}
-                    aria-hidden={!isActive}
-                    className={`col-start-1 row-start-1 transition-all duration-700 ease-in-out ${
-                      isActive
-                        ? 'opacity-100 translate-x-0'
-                        : isPrev
-                          ? 'opacity-0 -translate-x-5 pointer-events-none'
-                          : 'opacity-0 translate-x-5 pointer-events-none'
-                    }`}
-                  >
-                    <p className="say text-[18px] sm:text-[20px] leading-[1.3] text-[#163F43]">
-                      &ldquo;{t.quote}&rdquo;
-                    </p>
-                    <small className="block mt-2.5 text-[13px] sm:text-[14px] text-[#53686A]">
-                      {t.attribution}
-                    </small>
-                  </div>
-                );
-              })}
-            </div>
-          </blockquote>
         </figure>
       </div>
     </section>

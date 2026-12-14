@@ -10,43 +10,48 @@ export const metadata: Metadata = {
     canonical: '/disclaimer',
   },
   openGraph: {
-    title: 'Medical Disclaimer | Nutrition by Lovneet',
+    title: 'Medical Disclaimer · Nutrition by Lovneet',
     description: 'Clinical scope and medical consultation disclaimer.',
     url: '/disclaimer',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Medical Disclaimer · Nutrition by Lovneet',
+    description: 'Clinical scope and medical consultation disclaimer.',
   },
 };
 
 export default function DisclaimerPage() {
   return (
-    <div className="bg-[#F7F4EC] py-12 sm:py-16 px-4 sm:px-6">
+    <div className="bg-[var(--bg)] py-12 sm:py-16 px-4 sm:px-6">
       <div className="max-w-[900px] mx-auto space-y-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#233F16] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--pri)] hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Back to Home
         </Link>
 
-        <div className="bg-[#FBF9F4] rounded-3xl border border-[#E7E2D5] p-7 sm:p-12 shadow-card space-y-8">
-          <div className="space-y-3 border-b border-[#EFECE2] pb-6">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFECE2] text-[10px] uppercase tracking-[0.18em] font-semibold text-[#616B47]">
+        <div className="bg-[var(--surf)] rounded-3xl border border-[var(--line)] p-7 sm:p-12 shadow-card space-y-8">
+          <div className="space-y-3 border-b border-[var(--line)] pb-6">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--careT)] text-[10px] uppercase tracking-[0.18em] font-semibold text-[var(--kick)]">
               <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" /> Clinical Scope
             </div>
-            <h1 className="font-serif text-4xl sm:text-5xl text-[#2C3026] font-normal">
-              Medical &amp; Nutrition Disclaimer
+            <h1 className="text-4xl sm:text-5xl text-[var(--ink)] font-light tracking-[-0.025em]">
+              Medical &amp; Nutrition <strong className="font-semibold">Disclaimer</strong>
             </h1>
-            <p className="text-xs text-[#7A8073]">Last updated: December 2026</p>
+            <p className="text-xs text-[var(--mut)]">Last updated: December 2026</p>
           </div>
 
-          <section className="space-y-3 text-sm text-[#5E6459] leading-relaxed">
-            <h2 className="font-serif text-2xl text-[#2C3026]">Educational &amp; Nutritional Guidance</h2>
+          <section className="space-y-3 text-[15px] text-[var(--mut)] leading-relaxed">
+            <h2 className="text-2xl font-medium text-[var(--ink)]">Educational &amp; Nutritional Guidance</h2>
             <p>
               All articles, recipes, free eBooks, Care Finder recommendations, and consultations on Nutrition by Lovneet are intended for educational and nutritional support purposes. Nutritional therapy complements—and does not replace—medical diagnosis or emergency physician care.
             </p>
           </section>
 
-          <section className="space-y-3 text-sm text-[#5E6459] leading-relaxed">
-            <h2 className="font-serif text-2xl text-[#2C3026]">Individual Results</h2>
+          <section className="space-y-3 text-[15px] text-[var(--mut)] leading-relaxed">
+            <h2 className="text-2xl font-medium text-[var(--ink)]">Individual Results</h2>
             <p>
               Client outcomes reflect individual commitment, medical history, and lifestyle consistency. Always consult your physician before altering prescribed medications.
             </p>

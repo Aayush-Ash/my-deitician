@@ -78,12 +78,12 @@ export const AnalyticsAndConsent: React.FC = () => {
           role="dialog"
           aria-live="polite"
           aria-label="Cookie preferences"
-          className="fixed bottom-20 sm:bottom-6 left-4 right-4 sm:right-auto sm:left-6 sm:max-w-md z-50 bg-[#FBF8F4] text-[#12383B] rounded-[24px] border border-[#E3D9CE] shadow-lift p-5 animate-rise"
+          className="fixed bottom-20 sm:bottom-6 left-4 right-4 sm:right-auto sm:left-6 sm:max-w-md z-50 bg-[var(--surf)] text-[var(--ink)] rounded-[24px] border border-[var(--line)] shadow-lift p-5 animate-rise"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Cookie className="w-4 h-4 text-[#195A5F] shrink-0" aria-hidden="true" />
-              <h2 className="text-lg font-medium text-[#12383B]">
+              <Cookie className="w-4 h-4 text-[var(--pri)] shrink-0" aria-hidden="true" />
+              <h2 className="text-lg font-medium text-[var(--ink)]">
                 Cookie preferences
               </h2>
             </div>
@@ -91,17 +91,17 @@ export const AnalyticsAndConsent: React.FC = () => {
               type="button"
               onClick={() => handleChoice('essential')}
               aria-label="Dismiss and keep essential cookies only"
-              className="p-1.5 rounded-full text-[#4D6365] hover:text-[#12383B] hover:bg-[#F3EDE6]"
+              className="p-1.5 rounded-full text-[var(--mut)] hover:text-[var(--ink)] hover:bg-[var(--bg)] cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
-          <p className="text-sm text-[#4D6365] leading-relaxed mt-2">
+          <p className="text-sm text-[var(--mut)] leading-relaxed mt-2">
             We use essential cookies to keep forms and preferences working, plus optional analytics cookies.{' '}
             <Link
               href="/privacy-policy"
-              className="text-[#195A5F] font-medium underline"
+              className="text-[var(--pri)] font-medium underline"
             >
               Privacy policy
             </Link>
@@ -112,14 +112,14 @@ export const AnalyticsAndConsent: React.FC = () => {
             <button
               type="button"
               onClick={() => handleChoice('essential')}
-              className="py-2 px-4 rounded-full border border-[#E3D9CE] text-[#12383B] text-xs font-medium hover:bg-[#F3EDE6] transition-colors"
+              className="py-2 px-4 rounded-full border border-[var(--line)] text-[var(--ink)] text-xs font-medium hover:bg-[var(--bg)] transition-colors cursor-pointer"
             >
               Essential only
             </button>
             <button
               type="button"
               onClick={() => handleChoice('all')}
-              className="flex-1 py-2 px-5 rounded-full bg-[#195A5F] text-white text-xs font-medium hover:bg-[#134A4E] transition-colors"
+              className="flex-1 py-2 px-5 rounded-full bg-[var(--pri)] text-[var(--on)] text-xs font-medium hover:bg-[var(--priH)] transition-colors cursor-pointer"
             >
               Accept all
             </button>

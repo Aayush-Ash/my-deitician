@@ -1,481 +1,314 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import {
-  Activity,
-  Baby,
-  Briefcase,
-  Dumbbell,
-  Flame,
-  HeartHandshake,
-  HeartPulse,
-  Home,
-  Scale,
-  Sparkles,
-  User,
-} from 'lucide-react';
-import { ConcernIconSvg } from '@/components/ConcernIconSvg';
+import { ConcernIconSvg, type ConcernIconType } from '@/components/ConcernIconSvg';
 
-interface IssueOption {
-  id: string;
-  group: 'problem' | 'audience';
-  title: string;
-  shortDesc: string;
-  progId: string;
-  topic: string;
-  helps: string[];
-  tip: string;
+interface ConcernTile {
+  label: string;
+  desc: string;
+  icon: ConcernIconType;
 }
 
-const PROBLEMS: IssueOption[] = [
+const CONCERN_TILES: ConcernTile[] = [
   {
-    id: 'weight-loss',
-    group: 'problem',
-    title: 'Weight Loss',
-    shortDesc: 'Steady fat loss around real home meals—never crash dieting.',
-    progId: 'weight-loss',
-    topic: 'Weight Loss',
-    helps: [
-      'Indian meals structured for lasting fullness without banning carbs',
-      'Breaking metabolic plateaus by calming post-meal insulin peaks',
-      'Inches, energy, sleep and lab markers tracked together',
-    ],
-    tip: 'Begin lunch with a bowl of salad or cooked sabzi before your roti or rice.',
+    label: 'Weight management',
+    desc: 'No crash diets, just habits you can keep.',
+    icon: 'weight',
   },
   {
-    id: 'muscle-gain',
-    group: 'problem',
-    title: 'Muscle Gain',
-    shortDesc: 'Clean protein, recovery & lean strength from home food.',
-    progId: 'sports',
-    topic: 'Muscle Gain',
-    helps: [
-      'Vegetarian, egg, or mixed high-protein Indian plates without bloating',
-      'Pre- and post-training nutrient timing built around your workouts',
-      'Sports-nutrition strategy backed by Commonwealth & Asian Games work',
-    ],
-    tip: 'Anchor breakfast around 20g+ protein—paneer, eggs, besan chilla, or soaked moong.',
+    label: 'Diabetes care',
+    desc: 'Steady sugar with everyday food, including in pregnancy.',
+    icon: 'diabetes',
   },
   {
-    id: 'gut-health',
-    group: 'problem',
-    title: 'Better Gut Health',
-    shortDesc: 'Relief from bloating, acidity, IBS & sluggish digestion.',
-    progId: 'gut-health',
-    topic: 'Better Gut Health',
-    helps: [
-      'Pinpoint digestive triggers calmly without lifelong exclusion lists',
-      'Traditional ferments, soothing herbs, and gut motility routines',
-      'Daily symptom tracking so you feel lighter after every meal',
-    ],
-    tip: 'Finish dinner 2–3 hours before sleep and pair lunch with fresh homemade chaas.',
+    label: 'Heart & cholesterol',
+    desc: 'Simple kitchen swaps for a healthier heart.',
+    icon: 'heart',
   },
   {
-    id: 'cardiovascular',
-    group: 'problem',
-    title: 'Cardiovascular Health',
-    shortDesc: 'Support cholesterol, blood pressure & cardiac recovery.',
-    progId: 'heart-health',
-    topic: 'Cardiovascular Health',
-    helps: [
-      'Home cooking tuned for anti-inflammatory oils, fibre & sodium balance',
-      'Aligned cleanly alongside your cardiologist’s treatment and medicines',
-      'Lipids, triglycerides and BP reviewed at every follow-up',
-    ],
-    tip: 'Include soluble fibre daily—soaked oats, flaxseed, green moong, or fresh amla.',
+    label: 'Kidney nutrition',
+    desc: 'Renal diets planned with your nephrologist.',
+    icon: 'organ',
   },
   {
-    id: 'hormonal',
-    group: 'problem',
-    title: 'Hormonal Health',
-    shortDesc: 'PCOS, thyroid, cycle regularity, skin & perimenopause.',
-    progId: 'womens-health',
-    topic: 'Hormonal Health',
-    helps: [
-      'Calming blood sugar swings that drive PCOS and androgen flares',
-      'Thyroid medication spacing plus ferritin, selenium and zinc care',
-      'Aligned to cycle shifts so mood, hair and energy stabilize gently',
-    ],
-    tip: 'Add a spoon of soaked & roasted flax, pumpkin or sesame seeds to breakfast.',
+    label: 'Hormone health',
+    desc: 'PCOS, thyroid and menopause support.',
+    icon: 'women',
+  },
+  {
+    label: 'Gut health',
+    desc: 'Ease bloating, acidity and sluggish digestion.',
+    icon: 'gut',
+  },
+  {
+    label: 'Fatty liver',
+    desc: 'Food habits that give your liver a helping hand.',
+    icon: 'energy',
+  },
+  {
+    label: 'Pregnancy & new mums',
+    desc: 'Nourishing you before, during and after baby.',
+    icon: 'mother',
+  },
+  {
+    label: 'Child & family',
+    desc: 'Happier mealtimes, from first foods to lunchboxes.',
+    icon: 'kid',
+  },
+  {
+    label: 'Sports & fitness',
+    desc: 'The right fuel for training and recovery.',
+    icon: 'sports',
+  },
+  {
+    label: 'Healthy ageing',
+    desc: 'Strength and nourishment for you and your parents.',
+    icon: 'ageing',
+  },
+  {
+    label: 'Everyday wellness',
+    desc: 'More energy from the food you already love.',
+    icon: 'unsure',
   },
 ];
 
-const AUDIENCES: IssueOption[] = [
-  {
-    id: 'individual',
-    group: 'audience',
-    title: 'Individual',
-    shortDesc: '1:1 clinician-led care tailored to your bloodwork & schedule.',
-    progId: 'weight-loss',
-    topic: 'Individual',
-    helps: [
-      'Personal review of lab reports, work hours, travel & cravings',
-      'Practical home-cooked swaps tailored to your sole routine',
-      'Direct check-ins that evolve smoothly week after week',
-    ],
-    tip: 'Drink 300 ml lukewarm water upon waking before tea or coffee.',
-  },
-  {
-    id: 'mother-child',
-    group: 'audience',
-    title: 'Mother & Child',
-    shortDesc: 'Fertility, pregnancy trimesters, postpartum & little eaters.',
-    progId: 'mother-child',
-    topic: 'Mother & Child',
-    helps: [
-      'Trimester-specific meals balancing iron, folate & gestational sugar',
-      'Traditional warming postpartum recovery and breastfeeding nutrition',
-      'Low-pressure nutrition for babies, toddlers & fussy eaters',
-    ],
-    tip: 'Pair iron-rich meals with fresh lemon or amla to improve absorption gently.',
-  },
-  {
-    id: 'family',
-    group: 'audience',
-    title: 'Family',
-    shortDesc: 'One shared dining table built for parents, kids & elders.',
-    progId: 'weight-loss',
-    topic: 'Family',
-    helps: [
-      'One core home kitchen menu adapted cleanly for everyone at the table',
-      'Balances kids’ growth alongside parents’ glucose & cholesterol goals',
-      'Practical grocery lists & weekly rhythms the cook can follow easily',
-    ],
-    tip: 'Set one family salad bowl at the centre of lunch before serving grains.',
-  },
-  {
-    id: 'corporate',
-    group: 'audience',
-    title: 'Corporate',
-    shortDesc: 'Executive health, burnout recovery & workplace programs.',
-    progId: 'weight-loss',
-    topic: 'Corporate',
-    helps: [
-      'Practical travel, airport & back-to-back meeting eating strategies',
-      'Interactive corporate nutrition workshops & leadership wellness clinics',
-      'Energy, sleep quality & preventive labs tracked cleanly',
-    ],
-    tip: 'Keep roasted makhana or chana at your desk to prevent late-evening sugar dives.',
-  },
-  {
-    id: 'wedding',
-    group: 'audience',
-    title: 'Get Fit for Wedding',
-    shortDesc: 'Glow, light digestion & healthy tone for brides, grooms & families.',
-    progId: 'womens-health',
-    topic: 'Get Fit for Wedding',
-    helps: [
-      'De-bloating, skin hydration & radiant ferritin/vitamin support before functions',
-      'Sustainable fat loss & tone without last-minute starvation or exhaustion',
-      'Realistic buffer plans around sangeet, mehendi & festive dinners',
-    ],
-    tip: 'Sip morning coriander-amla water and prioritize early light dinners 6 weeks out.',
-  },
-];
-
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  'weight-loss': Scale,
-  'muscle-gain': Dumbbell,
-  'gut-health': Flame,
-  cardiovascular: HeartPulse,
-  hormonal: Activity,
-  individual: User,
-  'mother-child': Baby,
-  family: Home,
-  corporate: Briefcase,
-  wedding: HeartHandshake,
-};
+function joinHumanList(items: string[]) {
+  if (items.length < 2) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
 
 export const ConcernPickerSection: React.FC = () => {
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [note, setNote] = useState('');
+  const [autoPrefix, setAutoPrefix] = useState('');
+  const [errorMsg, setErrorMsg] = useState(false);
+  const [vidToast, setVidToast] = useState(false);
 
-  const allOptions = [...PROBLEMS, ...AUDIENCES];
-  const toggleOption = (id: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
+  const toggleConcern = (label: string) => {
+    const nextPicked = picked.includes(label)
+      ? picked.filter((c) => c !== label)
+      : [...picked, label];
+    setPicked(nextPicked);
+
+    const nextPrefix = nextPicked.length
+      ? `Hi Lovneet, I'd love your help with ${joinHumanList(
+          nextPicked.map((s) => s.toLowerCase())
+        )}.`
+      : '';
+
+    setNote((prev) => {
+      if (autoPrefix && prev.startsWith(autoPrefix)) {
+        return nextPrefix + prev.slice(autoPrefix.length);
+      }
+      if (!prev.trim()) return nextPrefix;
+      if (nextPrefix && !autoPrefix) return `${nextPrefix}\n${prev}`;
+      return prev;
+    });
+    setAutoPrefix(nextPrefix);
+    setErrorMsg(false);
   };
 
-  const selectedItems = selectedIds
-    .map((id) => allOptions.find((o) => o.id === id))
-    .filter((x): x is IssueOption => Boolean(x));
+  const handleConnect = () => {
+    const trimmed = note.trim();
+    if (!trimmed) {
+      setErrorMsg(true);
+      document.getElementById('cnote')?.focus();
+      return;
+    }
 
-  const handleEnquireSelected = (topicsOverride?: string[]) => {
-    const topics =
-      topicsOverride ||
-      Array.from(new Set(selectedItems.map((i) => i.topic)));
     window.dispatchEvent(
-      new CustomEvent('nbl:set-topics', {
-        detail: topics.length ? topics : ['Not sure'],
+      new CustomEvent('nbl:set-enquiry-note', {
+        detail: {
+          note: trimmed,
+          topics: picked.length ? picked : ['Not sure'],
+        },
       })
     );
-  };
-
-  const renderCard = (item: IssueOption) => {
-    const Icon = ICON_MAP[item.id] || Sparkles;
-    const active = selectedIds.includes(item.id);
-    return (
-      <button
-        key={item.id}
-        type="button"
-        aria-pressed={active}
-        aria-controls="gcard"
-        onClick={() => toggleOption(item.id)}
-        className={`group rounded-[22px] p-5 border text-left transition-all flex flex-col justify-between gap-3 cursor-pointer ${
-          active
-            ? 'bg-[#1E5358] border-[#1E5358] text-white shadow-soft -translate-y-0.5'
-            : 'bg-[#FBF8F4] border-[#E3D9CE] text-[#163F43] hover:border-[#1E5358] hover:-translate-y-0.5'
-        }`}
-      >
-        <div className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span
-              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                active
-                  ? 'bg-white/15 text-white'
-                  : 'bg-[#E2F1EE] text-[#1E5358]'
-              }`}
-            >
-              <Icon className="w-5 h-5" aria-hidden="true" />
-            </span>
-            {active && (
-              <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2BB5A5] text-[#05201F]">
-                Selected
-              </span>
-            )}
-          </div>
-
-          <h3
-            className={`text-[18px] font-semibold leading-snug ${
-              active ? 'text-white' : 'text-[#163F43]'
-            }`}
-          >
-            {item.title}
-          </h3>
-
-          <p
-            className={`text-[14px] leading-relaxed m-0 ${
-              active ? 'text-[#F3EDE6]/85' : 'text-[#53686A]'
-            }`}
-          >
-            {item.shortDesc}
-          </p>
-        </div>
-
-        <span
-          className={`text-[13px] font-medium pt-2 border-t ${
-            active
-              ? 'border-white/15 text-[#8FD8CC]'
-              : 'border-[#E3D9CE] text-[#1E5358]'
-          }`}
-        >
-          {active ? 'Added to starting plan ✓' : 'See how I help →'}
-        </span>
-      </button>
-    );
+    document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <>
-      {/* BRIDGE SECTION BREAK */}
-      <div className="flex flex-col items-center gap-2.5 text-center px-5 sm:px-8 lg:px-10 pt-3 pb-8">
-        <div
-          aria-hidden="true"
-          className="w-px h-8 bg-gradient-to-b from-transparent to-[#E3D9CE]"
-        />
-        <p className="text-[15px] text-[#53686A] m-0">Not sure where to start?</p>
-        <a
-          href="#start"
-          className="group inline-flex items-center gap-3 py-[6px] pl-5 pr-[6px] rounded-full border border-[#E3D9CE] bg-[#FBF8F4] text-[#163F43] font-medium text-[15px] shadow-[0_10px_24px_rgba(22,63,67,0.08)] no-underline hover:border-[#1E5358] transition-all"
-        >
-          <span>Tell us why you&apos;re here</span>
-          <span
-            aria-hidden="true"
-            className="w-8 h-8 rounded-full bg-[#1E5358] text-white inline-flex items-center justify-center transition-transform group-hover:translate-y-0.5"
+    <section
+      id="start"
+      aria-labelledby="hq"
+      className="relative mt-[clamp(40px,5vw,72px)] pt-[clamp(40px,5vw,72px)] pb-[clamp(40px,4.5vw,64px)] rounded-t-[clamp(28px,4vw,48px)]"
+      style={{
+        backgroundColor: 'var(--helpBg)',
+        boxShadow: '0 -1px 0 color-mix(in srgb, #E0A526 50%, transparent)',
+      }}
+    >
+      <div className="max-w-[1200px] mx-auto px-[max(5vw,20px)] flex flex-col gap-[clamp(32px,4.5vw,56px)]">
+        {/* Video Story Promo Card */}
+        <article className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-[clamp(20px,3vw,40px)] items-center p-[clamp(14px,1.6vw,24px)] rounded-[28px] bg-[var(--surf)] border border-[var(--line)] shadow-[0_18px_40px_-24px_rgba(22,60,45,0.35)]">
+          <div className="order-1 md:order-2">
+            <p className="text-[13px] font-medium tracking-[0.16em] uppercase text-[var(--goldK)] mb-1.5">
+              Hear from my clients
+            </p>
+            <h3 className="text-[clamp(20px,2vw,26px)] font-medium tracking-[-0.01em] text-[var(--ink)] mb-2">
+              Real people, real change, in their own words.
+            </h3>
+            <p className="text-[var(--mut)] m-0">
+              {vidToast
+                ? 'Client video reel is being added — explore real stories in Client stories below.'
+                : 'A one-minute look at how my clients feel now, and what changed for them.'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setVidToast((p) => !p)}
+            aria-label="Play a one-minute video of clients sharing their stories"
+            className="order-2 md:order-1 relative aspect-video w-full border-0 rounded-[20px] bg-[color-mix(in_srgb,var(--careT)_80%,var(--bg))] cursor-pointer flex items-center justify-center group"
           >
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              className="w-4 h-4"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+            <span
+              aria-hidden="true"
+              className="w-[72px] h-[72px] rounded-full bg-[var(--pri)] text-[var(--on)] flex items-center justify-center shadow-[0_14px_30px_-12px_rgba(22,60,45,0.6)] transition-transform group-hover:scale-105"
             >
-              <path d="M8 3v10m0 0l-4-4m4 4l4-4" />
-            </svg>
-          </span>
-        </a>
-      </div>
+              <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] fill-current ml-0.5">
+                <path d="M8 5.5v13l11-6.5z" />
+              </svg>
+            </span>
+            <span className="absolute left-4 bottom-3.5 text-[13px] text-[var(--pri)] font-medium">
+              Client stories
+            </span>
+            <span className="absolute right-3.5 bottom-3 text-[12px] font-semibold px-2.5 py-0.5 rounded-full bg-[#1E4D3A] text-[#F3EDE6]">
+              1:00
+            </span>
+          </button>
+        </article>
 
-      {/* SECTION: WHY ARE YOU HERE? · THE POWER OF FOOD (5 Problems + 5 Care Formats + Other) */}
-      <section
-        id="start"
-        aria-labelledby="cq"
-        className="pt-4 pb-16 lg:pb-20 bg-[#F3EDE6]"
-      >
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
-          {/* Part 1: 5 Core Problems */}
-          <div className="space-y-7">
-            <header className="text-center max-w-[700px] mx-auto space-y-2.5">
-              <p className="kick m-0">Why are you here?</p>
-              <h2
-                id="cq"
-                className="text-[clamp(30px,3.6vw,46px)] font-light tracking-[-0.025em] leading-[1.08] text-[#163F43]"
-              >
-                The power of food — <span className="font-semibold">I help people with it.</span>
-              </h2>
-              <p className="text-[17px] font-light text-[#53686A] m-0">
-                Select any health problem below to see how Lovneet helps, or explore the{' '}
-                <Link href="/issues" className="text-[#1E5358] font-medium underline underline-offset-4">
-                  full Issues guide
-                </Link>
-                .
-              </p>
-            </header>
-
-            <div
-              role="group"
-              aria-label="5 core health problems Lovneet helps with"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch"
+        {/* Header Row */}
+        <header className="grid grid-cols-1 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4 md:gap-14 items-end">
+          <div>
+            <p className="kick mb-2.5">How I can help</p>
+            <h2
+              id="hq"
+              className="text-[clamp(34px,4.2vw,58px)] font-normal leading-[1.08] tracking-[-0.025em] text-[var(--ink)] m-0"
             >
-              {PROBLEMS.map(renderCard)}
-            </div>
+              What brings you here?
+            </h2>
           </div>
-
-          {/* Part 2: 5 Care Formats (Individual, Mother & Child, Family, Corporate, Get Fit for Wedding) */}
-          <div className="space-y-6 pt-2 border-t border-[#E3D9CE]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pt-4">
-              <div>
-                <p className="kick m-0 mb-1.5">Who we care for</p>
-                <h3 className="text-[clamp(24px,2.8vw,34px)] font-light tracking-[-0.02em] text-[#163F43]">
-                  Tailored for how you live.
-                </h3>
-              </div>
-              <p className="text-[15px] text-[#53686A] m-0">
-                Choose the format that fits your stage or occasion.
-              </p>
-            </div>
-
-            <div
-              role="group"
-              aria-label="5 client formats: Individual, Mother & Child, Family, Corporate, Get Fit for Wedding"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch"
+          <p className="say text-[clamp(21px,1.9vw,25px)] leading-[1.4] text-[var(--ink)] max-w-[26em] m-0">
+            Tap anything that feels familiar below. If you don&rsquo;t see
+            yours, or aren&rsquo;t sure,{' '}
+            <a
+              href="#cbox"
+              className="underline decoration-[#E0A526] decoration-2 underline-offset-4"
             >
-              {AUDIENCES.map(renderCard)}
-            </div>
-          </div>
+              just tell me in your own words
+            </a>{' '}
+            and we&rsquo;ll talk it through.
+          </p>
+        </header>
 
-          {/* Symmetrical "Other:" Row */}
-          <div className="rounded-[24px] bg-[#FBF8F4] border border-dashed border-[#E3D9CE] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <span
-                aria-hidden="true"
-                className="w-9 h-9 rounded-full bg-[#E2F1EE] text-[#1E5358] flex items-center justify-center shrink-0"
-              >
-                <ConcernIconSvg type="unsure" className="w-[18px] h-[18px]" />
-              </span>
-              <p className="m-0 text-[16px] text-[#53686A]">
-                <b className="font-semibold text-[#163F43] mr-2">Other:</b>
-                Have multiple concerns or don&apos;t see yours listed?
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                href="/issues"
-                className="text-[14px] font-medium text-[#1E5358] underline underline-offset-4 px-2"
-              >
-                Open full Issues page
-              </Link>
-              <a
-                href="#enquire"
-                onClick={() => handleEnquireSelected(['Not sure'])}
-                className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#1E5358] hover:bg-[#163F43] text-white text-[15px] font-medium whitespace-nowrap transition-colors"
-              >
-                Describe what&apos;s going on →
-              </a>
-            </div>
-          </div>
-
-          {/* Interactive Result Panel whenever >= 1 card is selected */}
-          {selectedItems.length > 0 && (
-            <article
-              id="gcard"
-              aria-live="polite"
-              className="rounded-[28px] bg-[#FBF8F4] overflow-hidden shadow-[0_1px_0_#E3D9CE,0_40px_80px_-50px_rgba(22,63,67,0.55)] animate-rise"
-            >
-              <div
-                className="relative flex flex-wrap items-center justify-between gap-4 p-6 sm:p-9 text-[#F3EDE6]"
-                style={{
-                  background:
-                    'radial-gradient(120% 140% at 0% 0%, #2A6B6F, #1B4447 60%, #163A3D)',
-                }}
-              >
-                <div>
-                  <p className="text-[13px] font-medium tracking-[0.16em] uppercase text-[#8FD8CC] mb-1.5">
-                    How Lovneet Helps
-                  </p>
-                  <h3 className="text-[clamp(24px,2.4vw,32px)] font-medium tracking-[-0.02em] text-[#F3EDE6]">
-                    {selectedItems.map((i) => i.title).join(' + ')}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedIds([])}
-                  className="min-h-[40px] px-3 text-[#F3EDE6]/80 hover:text-white text-[14px] font-medium underline underline-offset-4 bg-transparent border-0 cursor-pointer"
-                >
-                  Clear selection
-                </button>
-              </div>
-
-              <div className="p-6 sm:p-9 space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {selectedItems.map((item) => (
-                    <div
-                      key={item.id}
-                      className="rounded-2xl bg-[#F3EDE6]/70 border border-[#E3D9CE] p-5 space-y-3"
-                    >
-                      <h4 className="text-[18px] font-semibold text-[#163F43]">
-                        {item.title}
-                      </h4>
-                      <ul className="space-y-2 list-none p-0 m-0">
-                        {item.helps.map((h) => (
-                          <li
-                            key={h}
-                            className="flex gap-2.5 items-start text-[15px] text-[#163F43]"
-                          >
-                            <span className="w-2 h-2 rounded-full bg-[#2BB5A5] mt-2 shrink-0" />
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E3D9CE]">
-                  <p className="text-[15px] text-[#163F43] m-0 flex items-center gap-3">
-                    <span className="px-3 py-1 rounded-full bg-[#F7E2DB] text-[#A24E3C] text-[11px] font-semibold uppercase tracking-wider">
-                      Try today
-                    </span>
-                    <span>{selectedItems[0].tip}</span>
-                  </p>
-
-                  <a
-                    href="#enquire"
-                    onClick={() => handleEnquireSelected()}
-                    className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-[#1E5358] hover:bg-[#163F43] text-white text-[16px] font-medium transition-colors"
+        {/* Interactive Tiles */}
+        <div>
+          <p
+            aria-hidden="true"
+            className="text-[13px] font-semibold tracking-[0.14em] uppercase text-[var(--goldK)] mb-3"
+          >
+            Tap all that apply
+          </p>
+          <ul
+            aria-label="Health concerns I help with. Tap to select the ones that apply to you."
+            className="list-none m-0 p-0 grid grid-cols-1 sm:grid-cols-2 gap-3"
+          >
+            {CONCERN_TILES.map((t) => {
+              const active = picked.includes(t.label);
+              return (
+                <li key={t.label} className="flex">
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleConcern(t.label)}
+                    className={`w-full grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-x-4 gap-y-0.5 items-center text-left p-4 sm:p-[16px_18px] min-h-[84px] rounded-[20px] border-[1.5px] transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[var(--pri)] border-[var(--pri)] shadow-[0_16px_30px_-18px_rgba(22,60,45,0.7)]'
+                        : 'bg-[var(--surf)] border-[var(--line)] shadow-[0_12px_26px_-20px_rgba(22,60,45,0.4)] hover:border-[var(--pri)]/60'
+                    }`}
                   >
-                    <span>Talk to Lovneet about this →</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          )}
+                    <span
+                      aria-hidden="true"
+                      className={`row-span-2 w-12 h-12 rounded-2xl grid place-items-center transition-colors ${
+                        active
+                          ? 'bg-[var(--on)]/15 text-[var(--on)]'
+                          : 'bg-[var(--careT)] text-[var(--pri)]'
+                      }`}
+                    >
+                      <ConcernIconSvg type={t.icon} className="w-[26px] h-[26px]" />
+                    </span>
+
+                    <b
+                      className={`col-start-2 self-end text-[17px] sm:text-[18px] font-semibold leading-[1.2] tracking-[-0.01em] ${
+                        active ? 'text-[var(--on)]' : 'text-[var(--ink)]'
+                      }`}
+                    >
+                      {t.label}
+                    </b>
+                    <small
+                      className={`col-start-2 self-start text-[14.5px] sm:text-[15px] leading-[1.35] ${
+                        active ? 'text-[var(--on)]/80' : 'text-[var(--mut)]'
+                      }`}
+                    >
+                      {t.desc}
+                    </small>
+
+                    <span
+                      aria-hidden="true"
+                      className={`col-start-3 row-span-2 w-[26px] h-[26px] rounded-full border-[1.5px] grid place-items-center transition-colors ${
+                        active
+                          ? 'bg-[#E0A526] border-[#E0A526] text-[#163C2D]'
+                          : 'border-[var(--line)] text-transparent'
+                      }`}
+                    >
+                      <svg viewBox="0 0 20 20" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 10.5l3.2 3.2L15 7" />
+                      </svg>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </section>
-    </>
+
+        {/* Live Note Composer */}
+        <div
+          id="cbox"
+          className="flex flex-col gap-3 p-[clamp(18px,2.4vw,28px)] rounded-[24px] bg-[var(--surf)] border-[1.5px] border-[#E0A526]/55 shadow-[0_18px_40px_-26px_rgba(22,60,45,0.5)] scroll-mt-24"
+        >
+          <label
+            htmlFor="cnote"
+            className="text-[13px] font-semibold tracking-[0.14em] uppercase text-[var(--goldK)]"
+          >
+            Your note to Lovneet
+          </label>
+          <textarea
+            id="cnote"
+            rows={3}
+            value={note}
+            onChange={(e) => {
+              setNote(e.target.value);
+              setErrorMsg(false);
+            }}
+            placeholder="Tap what feels familiar above, or tell me what's going on in your own words."
+            className="w-full min-h-[120px] resize-y p-4 rounded-2xl border-[1.5px] border-[var(--line)] bg-[var(--bg)] text-[17px] leading-[1.5] text-[var(--ink)] focus:outline-none focus:border-[var(--pri)] focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--pri)_18%,transparent)]"
+          />
+          {errorMsg && (
+            <p className="text-[14px] text-[var(--todo)] m-0">
+              Tap an area above or write a few words, so I know where to start.
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={handleConnect}
+            className="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2.5 min-h-[56px] px-[30px] rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-[17px] font-medium transition-all cursor-pointer"
+          >
+            <span>Connect with Lovneet</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
   );
 };

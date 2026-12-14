@@ -94,34 +94,34 @@ export default function QuizPage() {
   const matchedProgram = PROGRAMS.find((p) => p.id === result?.recommendation?.programId) || PROGRAMS[0];
 
   return (
-    <div className="min-h-screen bg-[#FFF8F0] flex flex-col items-center justify-center p-4 sm:p-6">
+    <div className="relative isolate hero-glow min-h-[85vh] flex flex-col items-center justify-center p-4 sm:p-8">
       {/* Top Brand Link */}
-      <div className="w-full max-w-2xl flex items-center justify-between pb-6">
-        <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#0D3B22] hover:underline">
-          <ArrowLeft className="w-4 h-4" /> Back to MyDietician Home
+      <div className="relative z-10 w-full max-w-2xl flex items-center justify-between pb-6">
+        <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--pri)] hover:underline">
+          <ArrowLeft className="w-4 h-4" /> Back to Nutrition by Lovneet
         </Link>
-        <span className="text-xs font-serif font-bold text-[#0D3B22]">MyDietician Diagnostic Engine</span>
+        <span className="kick text-[11px] m-0">Diagnostic Engine</span>
       </div>
 
-      <div className="w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-[#E3D7C6] overflow-hidden flex flex-col">
+      <div className="relative z-10 w-full max-w-2xl bg-[var(--surf)] rounded-[28px] border border-[var(--line)] overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#0D3B22] text-[#FFF8F0] flex items-center justify-between">
+        <div className="px-6 py-4 bg-[var(--form)] border-b border-[var(--line)] text-[var(--ink)] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-300" />
-            <h1 className="font-serif font-bold text-base sm:text-lg">
+            <Sparkles className="w-4 h-4 text-[var(--pri)]" />
+            <h1 className="font-medium text-base sm:text-lg m-0">
               Clinical Health &amp; Nutrition Diagnostic
             </h1>
           </div>
           {step <= 4 && (
-            <span className="text-xs text-emerald-200">Step {step} of 4</span>
+            <span className="text-xs text-[var(--kick)]">Step {step} of 4</span>
           )}
         </div>
 
         {/* Progress Bar */}
         {step <= 4 && (
-          <div className="w-full bg-stone-100 h-1.5 overflow-hidden">
+          <div className="w-full bg-[var(--sunk)] h-1.5 overflow-hidden">
             <div
-              className="bg-emerald-600 h-full transition-all duration-300"
+              className="bg-[var(--pri)] h-full transition-all duration-300"
               style={{ width: `${(step / 4) * 100}%` }}
             />
           </div>
@@ -131,8 +131,8 @@ export default function QuizPage() {
         <div className="p-6 sm:p-8">
           {step === 1 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold font-serif text-[#0D3B22]">
-                1. What is your primary health goal?
+              <h2 className="text-2xl font-light text-[var(--ink)]">
+                1. What is your <strong className="font-semibold">primary health goal?</strong>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {GOALS.map((g) => {
@@ -140,18 +140,19 @@ export default function QuizPage() {
                   return (
                     <button
                       key={g.id}
+                      type="button"
                       onClick={() => setSelectedGoal(g.title)}
-                      className={`p-3.5 rounded-2xl text-left border transition-all ${
+                      className={`p-4 rounded-2xl text-left border transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#0D3B22] bg-emerald-50 text-[#0D3B22] ring-2 ring-[#0D3B22]/20'
-                          : 'border-stone-200 hover:border-emerald-700'
+                          ? 'border-[var(--pri)] bg-[var(--careT)] text-[var(--ink)]'
+                          : 'border-[var(--line)] bg-[var(--sunk)] text-[var(--ink)] hover:border-[var(--pri)]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-sm">{g.title}</span>
-                        {isSelected && <Check className="w-4 h-4 text-[#0D3B22]" />}
+                        <span className="font-medium text-sm">{g.title}</span>
+                        {isSelected && <Check className="w-4 h-4 text-[var(--pri)]" />}
                       </div>
-                      <p className="text-xs text-stone-500 mt-1">{g.desc}</p>
+                      <p className="text-xs text-[var(--mut)] mt-1">{g.desc}</p>
                     </button>
                   );
                 })}
@@ -159,9 +160,10 @@ export default function QuizPage() {
 
               <div className="pt-4 flex justify-end">
                 <button
+                  type="button"
                   disabled={!selectedGoal}
                   onClick={() => setStep(2)}
-                  className="px-6 py-2.5 rounded-full bg-[#0D3B22] text-white text-xs font-semibold disabled:opacity-40"
+                  className="px-6 py-2.5 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-xs font-semibold disabled:opacity-40 cursor-pointer transition-colors"
                 >
                   Continue
                 </button>
@@ -171,8 +173,8 @@ export default function QuizPage() {
 
           {step === 2 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold font-serif text-[#0D3B22]">
-                2. What is your dietary preference?
+              <h2 className="text-2xl font-light text-[var(--ink)]">
+                2. What is your <strong className="font-semibold">dietary preference?</strong>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {DIET_TYPES.map((d) => {
@@ -180,18 +182,19 @@ export default function QuizPage() {
                   return (
                     <button
                       key={d.id}
+                      type="button"
                       onClick={() => setSelectedDiet(d.title)}
-                      className={`p-3.5 rounded-2xl text-left border transition-all ${
+                      className={`p-4 rounded-2xl text-left border transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#0D3B22] bg-emerald-50 text-[#0D3B22] ring-2 ring-[#0D3B22]/20'
-                          : 'border-stone-200 hover:border-emerald-700'
+                          ? 'border-[var(--pri)] bg-[var(--careT)] text-[var(--ink)]'
+                          : 'border-[var(--line)] bg-[var(--sunk)] text-[var(--ink)] hover:border-[var(--pri)]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-sm">{d.title}</span>
-                        {isSelected && <Check className="w-4 h-4 text-[#0D3B22]" />}
+                        <span className="font-medium text-sm">{d.title}</span>
+                        {isSelected && <Check className="w-4 h-4 text-[var(--pri)]" />}
                       </div>
-                      <p className="text-xs text-stone-500 mt-1">{d.desc}</p>
+                      <p className="text-xs text-[var(--mut)] mt-1">{d.desc}</p>
                     </button>
                   );
                 })}
@@ -199,15 +202,17 @@ export default function QuizPage() {
 
               <div className="pt-4 flex items-center justify-between">
                 <button
+                  type="button"
                   onClick={() => setStep(1)}
-                  className="text-xs font-semibold text-stone-600 hover:text-[#0D3B22]"
+                  className="text-xs font-semibold text-[var(--mut)] hover:text-[var(--ink)] cursor-pointer"
                 >
                   Back
                 </button>
                 <button
+                  type="button"
                   disabled={!selectedDiet}
                   onClick={() => setStep(3)}
-                  className="px-6 py-2.5 rounded-full bg-[#0D3B22] text-white text-xs font-semibold disabled:opacity-40"
+                  className="px-6 py-2.5 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-xs font-semibold disabled:opacity-40 cursor-pointer transition-colors"
                 >
                   Continue
                 </button>
@@ -217,8 +222,8 @@ export default function QuizPage() {
 
           {step === 3 && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold font-serif text-[#0D3B22]">
-                3. Check any symptoms you experience:
+              <h2 className="text-2xl font-light text-[var(--ink)]">
+                3. Check any <strong className="font-semibold">symptoms you experience:</strong>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
                 {SYMPTOMS.map((sym, i) => {
@@ -227,12 +232,14 @@ export default function QuizPage() {
                     <div
                       key={i}
                       onClick={() => toggleSymptom(sym)}
-                      className={`p-3 rounded-xl border text-xs cursor-pointer flex items-center justify-between ${
-                        isChecked ? 'border-[#0D3B22] bg-emerald-50 font-bold text-[#0D3B22]' : 'border-stone-200'
+                      className={`p-3 rounded-xl border text-xs cursor-pointer flex items-center justify-between gap-2 transition-colors ${
+                        isChecked
+                          ? 'border-[var(--pri)] bg-[var(--careT)] font-medium text-[var(--ink)]'
+                          : 'border-[var(--line)] bg-[var(--sunk)] text-[var(--mut)] hover:border-[var(--pri)]/60'
                       }`}
                     >
                       <span>{sym}</span>
-                      <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${isChecked ? 'bg-[#0D3B22] text-white' : 'border-stone-300'}`}>
+                      <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${isChecked ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on)]' : 'border-[var(--line)]'}`}>
                         {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                       </div>
                     </div>
@@ -241,8 +248,8 @@ export default function QuizPage() {
               </div>
 
               <div className="pt-4 flex items-center justify-between">
-                <button onClick={() => setStep(2)} className="text-xs font-semibold text-stone-600">Back</button>
-                <button onClick={() => setStep(4)} className="px-6 py-2.5 rounded-full bg-[#0D3B22] text-white text-xs font-semibold">
+                <button type="button" onClick={() => setStep(2)} className="text-xs font-semibold text-[var(--mut)] hover:text-[var(--ink)] cursor-pointer">Back</button>
+                <button type="button" onClick={() => setStep(4)} className="px-6 py-2.5 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-xs font-semibold cursor-pointer transition-colors">
                   Continue
                 </button>
               </div>
@@ -251,8 +258,8 @@ export default function QuizPage() {
 
           {step === 4 && (
             <form onSubmit={handleSubmitQuiz} className="space-y-4">
-              <h2 className="text-xl font-bold font-serif text-[#0D3B22]">
-                4. Your Details for the Personalized Plan:
+              <h2 className="text-2xl font-light text-[var(--ink)]">
+                4. Your Details for the <strong className="font-semibold">Personalized Plan:</strong>
               </h2>
               <div className="space-y-3">
                 <input
@@ -261,7 +268,7 @@ export default function QuizPage() {
                   placeholder="Full Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-2.5 text-xs rounded-xl border border-stone-300"
+                  className="w-full px-4 py-3 text-sm rounded-xl border border-[var(--line)] bg-[var(--sunk)] text-[var(--ink)] placeholder:text-[var(--mut)]/60 focus:outline-none focus:border-[var(--pri)]"
                 />
                 <input
                   type="email"
@@ -269,20 +276,20 @@ export default function QuizPage() {
                   placeholder="Email Address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 text-xs rounded-xl border border-stone-300"
+                  className="w-full px-4 py-3 text-sm rounded-xl border border-[var(--line)] bg-[var(--sunk)] text-[var(--ink)] placeholder:text-[var(--mut)]/60 focus:outline-none focus:border-[var(--pri)]"
                 />
                 <input
                   type="tel"
                   placeholder="WhatsApp / Phone (optional for reminders)"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-4 py-2.5 text-xs rounded-xl border border-stone-300"
+                  className="w-full px-4 py-3 text-sm rounded-xl border border-[var(--line)] bg-[var(--sunk)] text-[var(--ink)] placeholder:text-[var(--mut)]/60 focus:outline-none focus:border-[var(--pri)]"
                 />
               </div>
 
               <div className="pt-4 flex items-center justify-between">
-                <button type="button" onClick={() => setStep(3)} className="text-xs font-semibold text-stone-600">Back</button>
-                <button type="submit" className="px-8 py-2.5 rounded-full bg-[#0D3B22] text-white text-xs font-bold shadow-md">
+                <button type="button" onClick={() => setStep(3)} className="text-xs font-semibold text-[var(--mut)] hover:text-[var(--ink)] cursor-pointer">Back</button>
+                <button type="submit" className="px-8 py-3 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-xs font-semibold cursor-pointer transition-colors">
                   Submit &amp; View Plan
                 </button>
               </div>
@@ -291,30 +298,30 @@ export default function QuizPage() {
 
           {step === 5 && (
             <div className="py-12 flex flex-col items-center text-center space-y-3">
-              <Loader2 className="w-10 h-10 text-[#0D3B22] animate-spin" />
-              <h3 className="font-serif font-bold text-base text-[#0D3B22]">Analyzing Metabolic Markers...</h3>
+              <Loader2 className="w-10 h-10 text-[var(--pri)] animate-spin" />
+              <h3 className="font-medium text-base text-[var(--ink)]">Analyzing Metabolic Markers...</h3>
             </div>
           )}
 
           {step === 6 && result && (
             <div className="space-y-5 animate-fadeIn">
-              <div className="bg-[#0D3B22] text-white p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="bg-[var(--form)] border border-[var(--line)] text-[var(--ink)] p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] font-bold text-emerald-300 uppercase">Assessment Complete</span>
-                  <h3 className="text-lg font-serif font-bold mt-1">{result.recommendation.programName}</h3>
-                  <p className="text-xs text-emerald-100 mt-1">Recommended for {name} ({selectedDiet})</p>
+                  <span className="kick text-[10px]">Assessment Complete</span>
+                  <h3 className="text-xl font-medium mt-1">{result.recommendation.programName}</h3>
+                  <p className="text-xs text-[var(--mut)] mt-1">Recommended for {name} ({selectedDiet})</p>
                 </div>
-                <div className="bg-white/10 px-4 py-2 rounded-xl text-center">
-                  <span className="text-[10px] text-emerald-200 block">Metabolic Score</span>
-                  <span className="text-2xl font-bold font-serif">{result.recommendation.healthScore}/100</span>
+                <div className="bg-[var(--surf)] border border-[var(--line)] px-4 py-2 rounded-xl text-center">
+                  <span className="text-[10px] text-[var(--kick)] block">Metabolic Score</span>
+                  <span className="text-2xl font-semibold">{result.recommendation.healthScore}/100</span>
                 </div>
               </div>
 
-              <div className="bg-[#FAF5EE] p-4 rounded-xl border border-[#E5DAC8] text-xs space-y-2">
-                <span className="font-bold text-[#0D3B22]">Focus Nutrients:</span>
+              <div className="bg-[var(--sunk)] p-4 rounded-xl border border-[var(--line)] text-xs space-y-2">
+                <span className="font-semibold text-[var(--ink)]">Focus Nutrients:</span>
                 <div className="flex flex-wrap gap-1.5">
                   {result.recommendation.focusNutrients.map((n: string, i: number) => (
-                    <span key={i} className="px-2.5 py-1 bg-white rounded-md border text-[#0D3B22] font-medium">
+                    <span key={i} className="px-2.5 py-1 bg-[var(--surf)] rounded-md border border-[var(--line)] text-[var(--goldK)] font-medium">
                       ✦ {n}
                     </span>
                   ))}
@@ -323,14 +330,15 @@ export default function QuizPage() {
 
               <div className="flex flex-col sm:flex-row items-center gap-3">
                 <button
+                  type="button"
                   onClick={() => setBookingOpen(true)}
-                  className="w-full sm:flex-1 py-3 rounded-full bg-[#0D3B22] text-white font-bold text-xs shadow-md hover:bg-[#155432]"
+                  className="w-full sm:flex-1 py-3 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] font-semibold text-xs cursor-pointer transition-colors"
                 >
                   Book Consultation with Diagnostic Voucher ({result.recommendation.discountCode})
                 </button>
                 <Link
                   href="/"
-                  className="w-full sm:w-auto px-6 py-3 rounded-full bg-white border border-[#0D3B22] text-[#0D3B22] text-xs font-semibold text-center"
+                  className="w-full sm:w-auto px-6 py-3 rounded-full bg-[var(--sunk)] border border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)] text-xs font-semibold text-center transition-colors"
                 >
                   Back to Overview
                 </Link>

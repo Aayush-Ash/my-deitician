@@ -4,7 +4,7 @@ import { BrandMarkSvg } from '@/components/Navbar';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#163F43] text-[#F3EDE6]/75 text-[15px] pt-14 pb-28 sm:pb-10">
+    <footer className="bg-[var(--foot)] text-[#F3EDE6]/75 text-[15px] pt-14 pb-28 sm:pb-10">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 flex flex-wrap justify-between items-center gap-6">
         <Link
           href="/"
@@ -23,7 +23,13 @@ export const Footer: React.FC = () => {
             href="/programs"
             className="min-h-[44px] inline-flex items-center hover:text-[#F3EDE6] hover:underline"
           >
-            Care programs
+            Programs
+          </Link>
+          <Link
+            href="/stories"
+            className="min-h-[44px] inline-flex items-center hover:text-[#F3EDE6] hover:underline"
+          >
+            Client stories
           </Link>
           <Link
             href="/about"
@@ -42,6 +48,12 @@ export const Footer: React.FC = () => {
             className="min-h-[44px] inline-flex items-center hover:text-[#F3EDE6] hover:underline"
           >
             Learn
+          </Link>
+          <Link
+            href="/about#faq"
+            className="min-h-[44px] inline-flex items-center hover:text-[#F3EDE6] hover:underline"
+          >
+            FAQ
           </Link>
           <a
             href="mailto:lb@nutritionbylovneet.com"
@@ -64,6 +76,9 @@ export const Footer: React.FC = () => {
             </Link>
             <Link href="/disclaimer" className="hover:underline">
               Medical disclaimer
+            </Link>
+            <Link href="/about#faq" className="hover:underline">
+              FAQ
             </Link>
           </div>
         </div>

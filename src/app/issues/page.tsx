@@ -131,16 +131,16 @@ const CARE_TRACKS = [
 
 export default function IssuesPage() {
   return (
-    <div className="bg-[#F3EDE6] py-12 sm:py-16">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16">
+    <div className="relative isolate hero-glow py-12 sm:py-16">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16">
         {/* Header */}
         <header className="max-w-3xl space-y-4">
           <p className="kick">Why are you here?</p>
-          <h1 className="text-[clamp(38px,5vw,64px)] font-light tracking-[-0.025em] leading-[1.04] text-[#163F43]">
+          <h1 className="text-[clamp(38px,5vw,64px)] font-light tracking-[-0.025em] leading-[1.04] text-[var(--ink)]">
             The power of food —{' '}
             <strong className="font-semibold">I help people with it.</strong>
           </h1>
-          <p className="text-[19px] font-light text-[#53686A] leading-relaxed">
+          <p className="text-[19px] font-light text-[var(--mut)] leading-relaxed">
             Every body tells a clearer story once we look at food, stress, and
             reports together. Explore the five core health areas and five care
             formats Lovneet leads personally.
@@ -151,7 +151,7 @@ export default function IssuesPage() {
         <section aria-labelledby="problems-h" className="space-y-6">
           <h2
             id="problems-h"
-            className="text-[clamp(26px,3vw,36px)] font-normal tracking-[-0.02em] text-[#163F43]"
+            className="text-[clamp(26px,3vw,36px)] font-normal tracking-[-0.02em] text-[var(--ink)]"
           >
             Five core health problems we solve with real food
           </h2>
@@ -163,20 +163,20 @@ export default function IssuesPage() {
                 <article
                   key={prob.id}
                   id={prob.id}
-                  className="rounded-[26px] bg-[#FBF8F4] border border-[#E3D9CE] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-6 lg:gap-10 items-center"
+                  className="rounded-[26px] bg-[var(--surf)] border border-[var(--line)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-6 lg:gap-10 items-center"
                 >
                   <div className="space-y-3">
-                    <span className="w-12 h-12 rounded-2xl bg-[#E2F1EE] text-[#1E5358] flex items-center justify-center">
+                    <span className="w-12 h-12 rounded-2xl bg-[var(--careT)] border border-[var(--line)] text-[var(--pri)] flex items-center justify-center">
                       <Icon className="w-6 h-6" aria-hidden="true" />
                     </span>
-                    <h3 className="text-[26px] font-medium text-[#163F43]">
+                    <h3 className="text-[26px] font-medium text-[var(--ink)]">
                       {prob.title}
                     </h3>
-                    <p className="text-[16px] text-[#53686A] leading-relaxed m-0">
+                    <p className="text-[16px] text-[var(--mut)] leading-relaxed m-0">
                       {prob.tagline}
                     </p>
-                    <p className="rounded-2xl bg-[#F7E2DB] text-[#A24E3C] px-4 py-3 text-[14px] m-0">
-                      <strong className="block text-[11px] uppercase tracking-wider mb-0.5">
+                    <p className="rounded-2xl bg-[var(--sunk)] border border-[var(--gold)]/35 text-[var(--ink)] px-4 py-3 text-[14px] m-0">
+                      <strong className="block text-[11px] uppercase tracking-wider text-[var(--goldK)] mb-0.5">
                         Simple daily habit
                       </strong>
                       {prob.dailyHabit}
@@ -188,10 +188,10 @@ export default function IssuesPage() {
                       {prob.points.map((pt) => (
                         <li
                           key={pt}
-                          className="flex items-start gap-3 text-[16px] text-[#163F43]"
+                          className="flex items-start gap-3 text-[16px] text-[var(--ink)]"
                         >
                           <CheckCircle2
-                            className="w-5 h-5 text-[#23756E] shrink-0 mt-0.5"
+                            className="w-5 h-5 text-[var(--pri)] shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
                           <span>{pt}</span>
@@ -202,14 +202,14 @@ export default function IssuesPage() {
                     <div className="flex flex-wrap gap-3 pt-1">
                       <Link
                         href={`/?topic=${encodeURIComponent(prob.title)}#enquire`}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E5358] hover:bg-[#163F43] text-white text-[15px] font-medium transition-colors"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-[15px] font-medium transition-colors"
                       >
                         <span>Talk to Lovneet about {prob.title}</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                       <Link
                         href={prob.programHref}
-                        className="inline-flex items-center px-4 py-3 text-[15px] font-medium text-[#1E5358] underline underline-offset-4"
+                        className="inline-flex items-center px-4 py-3 text-[15px] font-medium text-[var(--pri)] underline underline-offset-4"
                       >
                         View program details
                       </Link>
@@ -227,7 +227,7 @@ export default function IssuesPage() {
             <p className="kick">Care formats</p>
             <h2
               id="tracks-h"
-              className="text-[clamp(26px,3vw,38px)] font-normal tracking-[-0.02em] text-[#163F43]"
+              className="text-[clamp(26px,3vw,38px)] font-normal tracking-[-0.02em] text-[var(--ink)]"
             >
               Who we work with
             </h2>
@@ -240,25 +240,25 @@ export default function IssuesPage() {
                 <Link
                   key={track.title}
                   href={`/?topic=${encodeURIComponent(track.topic)}#enquire`}
-                  className="group rounded-[24px] bg-[#FBF8F4] border border-[#E3D9CE] p-6 flex flex-col justify-between gap-4 no-underline hover:border-[#1E5358] hover:-translate-y-0.5 transition-all"
+                  className="group rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-6 flex flex-col justify-between gap-4 no-underline hover:border-[var(--pri)] hover:-translate-y-0.5 transition-all"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="w-10 h-10 rounded-xl bg-[#E2F1EE] text-[#1E5358] flex items-center justify-center">
+                      <span className="w-10 h-10 rounded-xl bg-[var(--careT)] border border-[var(--line)] text-[var(--pri)] flex items-center justify-center">
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </span>
-                      <span className="text-[13px] font-medium text-[#53686A]">
+                      <span className="text-[13px] font-medium text-[var(--goldM)]">
                         {track.num}
                       </span>
                     </div>
-                    <h3 className="text-[19px] font-semibold text-[#163F43] group-hover:text-[#1E5358]">
+                    <h3 className="text-[19px] font-semibold text-[var(--ink)] group-hover:text-[var(--pri)] transition-colors">
                       {track.title}
                     </h3>
-                    <p className="text-[14px] text-[#53686A] leading-relaxed m-0">
+                    <p className="text-[14px] text-[var(--mut)] leading-relaxed m-0">
                       {track.desc}
                     </p>
                   </div>
-                  <span className="text-[14px] font-medium text-[#1E5358] pt-2 border-t border-[#E3D9CE]">
+                  <span className="text-[14px] font-medium text-[var(--pri)] pt-2 border-t border-[var(--line)]">
                     Enquire →
                   </span>
                 </Link>
@@ -268,19 +268,19 @@ export default function IssuesPage() {
         </section>
 
         {/* Bottom Dark CTA */}
-        <section className="rounded-[32px] bg-[#1E5358] text-[#F3EDE6] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <section className="rounded-[32px] bg-[var(--form)] border border-[var(--line)] text-[var(--ink)] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <h2 className="text-[clamp(28px,3.4vw,42px)] font-light text-[#F3EDE6]">
-              Ready to feel like yourself again?
+            <h2 className="text-[clamp(28px,3.4vw,42px)] font-light text-[var(--ink)]">
+              Ready to feel like <strong className="font-semibold">yourself again?</strong>
             </h2>
-            <p className="text-[16px] text-[#F3EDE6]/80 font-light m-0">
+            <p className="text-[16px] text-[var(--mut)] font-light m-0">
               Share what you are navigating—no payment wall or rigid slot picker
               required upfront.
             </p>
           </div>
           <Link
             href="/#enquire"
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#F3EDE6] hover:bg-white text-[#163F43] text-[16px] font-medium shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-[16px] font-medium shrink-0 transition-colors"
           >
             <span>Request a consultation</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -209,24 +209,21 @@ export default function CareFinderPage() {
     : '/enquire';
 
   return (
-    <div className="min-h-[82vh] bg-[#FAF8F3] py-12 sm:py-16">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+    <div className="relative isolate hero-glow min-h-[82vh] py-12 sm:py-16">
+      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
         {/* Top Progress Header */}
         {step < 4 && (
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="eyebrow-hairline" />
-                <p className="eyebrow-tracked">Care Finder</p>
-              </div>
-              <span className="text-xs font-medium text-[#1C3358]/70 bg-[#E8EEF2] px-3 py-1 rounded-full">
+              <p className="kick m-0">Care Finder</p>
+              <span className="text-xs font-medium text-[var(--ink)] bg-[var(--surf)] border border-[var(--line)] px-3 py-1 rounded-full">
                 Step {step} of 3
               </span>
             </div>
 
-            <div className="w-full h-1.5 rounded-full bg-[#E8EEF2] overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-[var(--sunk)] overflow-hidden">
               <div
-                className="h-full bg-[#197A6B] transition-all duration-300"
+                className="h-full bg-[var(--pri)] transition-all duration-300"
                 style={{ width: `${(step / 3) * 100}%` }}
               />
             </div>
@@ -237,10 +234,11 @@ export default function CareFinderPage() {
         {step === 1 && (
           <div className="space-y-6 animate-fadeIn">
             <div className="space-y-2">
-              <h1 className="font-serif text-3xl sm:text-5xl font-light text-[#1C3358] leading-tight">
-                What would feeling better look like for you?
+              <h1 className="text-[clamp(32px,4.5vw,50px)] font-light tracking-[-0.025em] text-[var(--ink)] leading-tight">
+                What would feeling better look like{' '}
+                <strong className="font-semibold">for you?</strong>
               </h1>
-              <p className="text-base text-[#4B5E7B] font-light">
+              <p className="text-base text-[var(--mut)] font-light">
                 Pick the focus closest to what you&apos;re navigating right now.
               </p>
             </div>
@@ -254,12 +252,12 @@ export default function CareFinderPage() {
                     setSelectedGoal(opt);
                     setStep(2);
                   }}
-                  className="text-left rounded-[22px] bg-white border border-[#1C3358]/10 p-5 sm:p-6 hover:border-[#197A6B] hover:shadow-soft transition-all group"
+                  className="text-left rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-5 sm:p-6 hover:border-[var(--pri)] hover:-translate-y-0.5 transition-all group cursor-pointer"
                 >
-                  <p className="font-serif text-xl text-[#1C3358] group-hover:text-[#197A6B] transition-colors">
+                  <p className="text-lg font-medium text-[var(--ink)] group-hover:text-[var(--pri)] transition-colors">
                     {opt.label}
                   </p>
-                  <p className="text-sm text-[#4B5E7B] font-light mt-1">
+                  <p className="text-sm text-[var(--mut)] font-light mt-1">
                     {opt.subtitle}
                   </p>
                 </button>
@@ -274,17 +272,17 @@ export default function CareFinderPage() {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex items-center gap-1.5 text-sm text-[#4B5E7B] hover:text-[#1C3358]"
+              className="inline-flex items-center gap-1.5 text-sm text-[var(--mut)] hover:text-[var(--ink)] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back</span>
             </button>
 
             <div className="space-y-2">
-              <h1 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
-                Where are you starting from?
+              <h1 className="text-3xl sm:text-4xl font-light text-[var(--ink)]">
+                Where are you <strong className="font-semibold">starting from?</strong>
               </h1>
-              <p className="text-base text-[#4B5E7B] font-light">
+              <p className="text-base text-[var(--mut)] font-light">
                 This helps Lovneet&apos;s clinicians shape your first conversation.
               </p>
             </div>
@@ -298,10 +296,12 @@ export default function CareFinderPage() {
                     setStartingPoint(sp.label);
                     setStep(3);
                   }}
-                  className="w-full text-left rounded-[22px] bg-white border border-[#1C3358]/10 p-5 sm:p-6 hover:border-[#197A6B] hover:shadow-soft transition-all"
+                  className="w-full text-left rounded-[24px] bg-[var(--surf)] border border-[var(--line)] p-5 sm:p-6 hover:border-[var(--pri)] transition-all cursor-pointer group"
                 >
-                  <p className="font-serif text-xl text-[#1C3358]">{sp.label}</p>
-                  <p className="text-sm text-[#4B5E7B] font-light mt-1">
+                  <p className="text-lg font-medium text-[var(--ink)] group-hover:text-[var(--pri)] transition-colors">
+                    {sp.label}
+                  </p>
+                  <p className="text-sm text-[var(--mut)] font-light mt-1">
                     {sp.note}
                   </p>
                 </button>
@@ -316,17 +316,17 @@ export default function CareFinderPage() {
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="inline-flex items-center gap-1.5 text-sm text-[#4B5E7B] hover:text-[#1C3358]"
+              className="inline-flex items-center gap-1.5 text-sm text-[var(--mut)] hover:text-[var(--ink)] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back</span>
             </button>
 
             <div className="space-y-2">
-              <h1 className="font-serif text-3xl sm:text-4xl font-light text-[#1C3358]">
-                What would make this easy for you?
+              <h1 className="text-3xl sm:text-4xl font-light text-[var(--ink)]">
+                What would make this <strong className="font-semibold">easy for you?</strong>
               </h1>
-              <p className="text-base text-[#4B5E7B] font-light">
+              <p className="text-base text-[var(--mut)] font-light">
                 Choose any that matter to your daily routine (optional).
               </p>
             </div>
@@ -340,10 +340,10 @@ export default function CareFinderPage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleChip(chip)}
-                    className={`px-5 py-3 rounded-full text-sm transition-all inline-flex items-center gap-2 border ${
+                    className={`px-5 py-3 rounded-full text-sm transition-all inline-flex items-center gap-2 border cursor-pointer ${
                       active
-                        ? 'bg-[#0F3D35] text-white border-[#0F3D35]'
-                        : 'bg-white text-[#1C3358] border-[#1C3358]/15 hover:border-[#197A6B]'
+                        ? 'bg-[var(--pri)] text-[var(--on)] border-[var(--pri)] font-medium'
+                        : 'bg-[var(--surf)] text-[var(--ink)] border-[var(--line)] hover:border-[var(--pri)]'
                     }`}
                   >
                     {active && <Check className="w-4 h-4" aria-hidden="true" />}
@@ -357,7 +357,7 @@ export default function CareFinderPage() {
               <button
                 type="button"
                 onClick={finishFinder}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-sm font-medium transition-colors cursor-pointer"
               >
                 <span>See your starting point</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -369,27 +369,27 @@ export default function CareFinderPage() {
         {/* STEP 4: Result View */}
         {step === 4 && selectedGoal && (
           <div className="space-y-6 animate-fadeIn">
-            <div className="rounded-[22px] bg-white border border-[#1C3358]/10 p-7 sm:p-10 space-y-6 shadow-soft">
+            <div className="rounded-[28px] bg-[var(--surf)] border border-[var(--line)] p-7 sm:p-10 space-y-6">
               <div className="space-y-2">
-                <p className="eyebrow-tracked text-[#6D5A28]">
+                <p className="kick text-[var(--goldK)] m-0">
                   Your Starting Point
                 </p>
-                <h1 className="font-serif text-3xl sm:text-5xl font-light text-[#1C3358]">
+                <h1 className="text-3xl sm:text-5xl font-light text-[var(--ink)]">
                   {selectedGoal.programTitle}
                 </h1>
-                <p className="text-sm text-[#197A6B] font-medium">
+                <p className="text-sm text-[var(--pri)] font-medium">
                   Focused on: {selectedGoal.label}
                 </p>
               </div>
 
-              <ul className="space-y-3 border-t border-[#1C3358]/10 pt-5">
+              <ul className="space-y-3 border-t border-[var(--line)] pt-5">
                 {selectedGoal.bullets.map((b) => (
                   <li
                     key={b}
-                    className="flex items-start gap-3 text-base text-[#4B5E7B] font-light"
+                    className="flex items-start gap-3 text-base text-[var(--mut)] font-light"
                   >
                     <Check
-                      className="w-5 h-5 text-[#197A6B] shrink-0 mt-0.5"
+                      className="w-5 h-5 text-[var(--pri)] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{b}</span>
@@ -397,15 +397,15 @@ export default function CareFinderPage() {
                 ))}
               </ul>
 
-              {/* Warm Cream One Thing to Try Today Box */}
-              <div className="rounded-[22px] bg-[#EFE6C8] border border-[#C6A24A]/40 p-6 space-y-2">
-                <div className="flex items-center gap-2 text-[#6D5A28]">
+              {/* Gold Tip Box */}
+              <div className="rounded-[24px] bg-[var(--sunk)] border border-[var(--gold)]/45 p-6 space-y-2">
+                <div className="flex items-center gap-2 text-[var(--goldK)]">
                   <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  <p className="eyebrow-tracked text-[#6D5A28]">
+                  <p className="kick text-[var(--goldK)] m-0">
                     One thing to try today
                   </p>
                 </div>
-                <p className="text-base text-[#1C3358] font-normal leading-relaxed">
+                <p className="text-base text-[var(--ink)] font-normal leading-relaxed m-0">
                   {selectedGoal.todayTip}
                 </p>
               </div>
@@ -413,31 +413,31 @@ export default function CareFinderPage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                 <Link
                   href={enquireHref}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#197A6B] text-white text-sm font-medium hover:bg-[#136054] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[var(--pri)] hover:bg-[var(--priH)] text-[var(--on)] text-sm font-medium transition-colors"
                 >
                   <span>Start my conversation</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href={`/health-hubs/${selectedGoal.hubSlug}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-[#1C3358]/20 text-[#1C3358] text-sm hover:border-[#197A6B]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border border-[var(--line)] bg-[var(--sunk)] text-[var(--ink)] text-sm hover:border-[var(--pri)] transition-colors"
                 >
                   <span>Get more ideas like this</span>
                 </Link>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#4B5E7B] px-1">
+            <div className="flex items-center justify-between text-xs text-[var(--mut)] px-1">
               <Link
                 href={`/programs/${selectedGoal.programSlug}`}
-                className="underline hover:text-[#197A6B]"
+                className="underline hover:text-[var(--pri)]"
               >
                 Or read full details of {selectedGoal.programTitle}
               </Link>
               <button
                 type="button"
                 onClick={resetFinder}
-                className="inline-flex items-center gap-1.5 hover:text-[#1C3358]"
+                className="inline-flex items-center gap-1.5 hover:text-[var(--ink)] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Start over</span>

@@ -1,23 +1,25 @@
 import type { Metadata } from 'next';
+import React from 'react';
 
 export const metadata: Metadata = {
-  title: 'Recipes — Filterable Clinical Nutrition Library',
+  title: 'Healing Recipes from an Indian Kitchen',
   description:
-    'Browse PCOS-friendly, gut-healing, and metabolism-supporting Indian whole-food recipes and super drinks by Lovneet Batra.',
-  alternates: {
-    canonical: '/recipes',
-  },
+    'Explore clinician-crafted everyday Indian recipes, desi super drinks, hormone-friendly breakfasts, and gut-calming meals by Lovneet Batra.',
+  alternates: { canonical: '/recipes' },
   openGraph: {
-    title: 'Filterable Recipe Library | Nutrition by Lovneet',
-    description: 'Simple, delicious recipes balanced for hormones, gut health, and family meals.',
+    title: 'Healing Recipes · Nutrition by Lovneet',
+    description:
+      'Practical, home-cooked recipes designed around hormonal balance, gut health, and steady energy.',
     url: '/recipes',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Healing Recipes · Nutrition by Lovneet',
+    description:
+      'Simple Indian home recipes crafted by clinical nutritionist Lovneet Batra.',
   },
 };
 
-export default function RecipesLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}</>;
+export default function RecipesLayout({ children }: { children: React.ReactNode }) {
+  return children;
 }

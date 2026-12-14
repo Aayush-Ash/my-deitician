@@ -3,21 +3,34 @@
 @tailwind utilities;
 
 :root {
-  --bg: #F3EDE6;
-  --surf: #FBF8F4;
-  --sunk: #E7DFD5;
-  --ink: #163F43;
-  --mut: #53686A;
-  --pri: #1E5358;
-  --priH: #163F43;
-  --on: #FFFFFF;
-  --kick: #23756E;
-  --care: #2BB5A5;
-  --careT: #E2F1EE;
-  --line: #E3D9CE;
-  --band: #1B4247;
-  --form: #1E5358;
-  --foot: #163F43;
+  color-scheme: dark;
+  --bg: #0C2219;
+  --surf: #122C21;
+  --sunk: #163226;
+  --ink: #F3EDE6;
+  --mut: #A9BFB2;
+  --pri: #3FB97A;
+  --priH: #5CCB91;
+  --on: #041D12;
+  --kick: #6ED39C;
+  --care: #3BAA72;
+  --careT: #13392A;
+  --line: #234536;
+  --band: #081A12;
+  --form: #0F2A1F;
+  --foot: #06140E;
+  --gold: #A07C46;
+  --goldM: #D9B985;
+  --goldK: #F2DA94;
+  --helpBg: color-mix(in srgb, #E0A526 18%, #0C2219);
+  --voicesBg: #0F271D;
+  --revsBg: #1C2624;
+  --revCardBg: #26332F;
+  --revFeatBg: #133426;
+  --medBg: #1C2624;
+  --medLabelBg: #26332F;
+  --medLabelInk: #D9C3A0;
+  --todo: #F2AE9F;
 }
 
 @layer base {
@@ -83,6 +96,34 @@
   color: #F3EDE6;
 }
 
+/* Exact Copy (4) .hcopy container-query sizing & radial glows */
+.hcopy-cq {
+  container-type: inline-size;
+}
+
+.hname-cq {
+  font-size: clamp(40px, 10.6cqi, 76px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.htag-cq {
+  font-size: calc(0.5 * clamp(40px, 10.6cqi, 76px));
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 560px) {
+  .hname-cq {
+    font-size: clamp(44px, 13vw, 56px);
+  }
+  .htag-cq {
+    font-size: clamp(22px, 6.4vw, 28px);
+  }
+}
+
 .hero-glow::before {
   content: "";
   position: absolute;
@@ -92,7 +133,7 @@
   width: min(68vw, 900px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(43, 181, 165, 0.22), transparent 72%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--care) 22%, transparent), transparent 72%);
   pointer-events: none;
 }
 
@@ -105,7 +146,7 @@
   width: min(44vw, 560px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(217, 127, 108, 0.12), transparent 72%);
+  background: radial-gradient(closest-side, color-mix(in srgb, #D97F6C 12%, transparent), transparent 72%);
   pointer-events: none;
 }
 
@@ -122,20 +163,26 @@
   pointer-events: none;
 }
 
-.pic-tilt::before {
+/* Copy (4) rounded photo card v2 + tilted emerald backing card + top-right dot grid */
+.pic-card::before {
   content: "";
   position: absolute;
+  z-index: 0;
   top: 6px;
   right: 0;
   width: calc(100% - 26px);
   aspect-ratio: 4 / 5;
   border-radius: 36px;
-  background: linear-gradient(150deg, rgba(43, 181, 165, 0.52), rgba(43, 181, 165, 0.22));
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--care) 55%, var(--bg)),
+    color-mix(in srgb, var(--care) 22%, var(--bg))
+  );
   transform: rotate(3deg);
   transform-origin: 60% 60%;
 }
 
-.pic-tilt::after {
+.pic-card::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -144,39 +191,67 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(224, 165, 38, 0.35) 1.6px, transparent 2px) 0 0 / 14px 14px;
+  background: radial-gradient(
+      circle,
+      color-mix(in srgb, #E0A526 30%, transparent) 1.6px,
+      transparent 2px
+    )
+    0 0 / 14px 14px;
   opacity: 0.7;
   pointer-events: none;
 }
 
+@media (max-width: 820px) {
+  .pic-card::before {
+    width: calc(100% - 18px);
+    border-radius: 28px;
+  }
+}
+
 @keyframes pulseDot {
   50% {
-    box-shadow: 0 0 0 7px rgba(43, 181, 165, 0.08);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--care) 8%, transparent);
   }
 }
 
 .pulse-dot {
-  box-shadow: 0 0 0 4px rgba(43, 181, 165, 0.25);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--care) 25%, transparent);
   animation: pulseDot 2.6s ease-in-out infinite;
 }
 
-@keyframes marqueeIcons {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
+@keyframes mbscroll {
+  to {
     transform: translateX(-50%);
   }
 }
 
-.animate-icon-marquee {
+.mbmove {
   display: flex;
   width: max-content;
-  animation: marqueeIcons 60s linear infinite;
+  animation: mbscroll 32s linear infinite;
 }
 
-.marquee-wrap:hover .animate-icon-marquee {
+.memband:hover .mbmove,
+.memband:focus-within .mbmove {
   animation-play-state: paused;
+}
+
+.medmove {
+  display: flex;
+  width: max-content;
+  animation: mbscroll 38s linear reverse infinite;
+}
+
+.medband:hover .medmove,
+.medband:focus-within .medmove {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes rise {

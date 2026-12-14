@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/`, lastModified, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/issues`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/programs`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/stories`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/care-finder`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/health-hubs`, lastModified, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${baseUrl}/recipes`, lastModified, changeFrequency: 'weekly', priority: 0.85 },

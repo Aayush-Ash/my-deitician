@@ -1,122 +1,205 @@
+'use client';
+
 import React from 'react';
-import Link from 'next/link';
-import { ConcernIconSvg } from '@/components/ConcernIconSvg';
-import { PROGRAMS } from '@/data/programs';
+
+const STAGE_PROGRAMS = [
+  {
+    num: '01',
+    name: 'Wedding Ready',
+    forWho: 'Brides, grooms, newlyweds and the wedding family',
+    desc: 'Look and feel your best on the day, without crash diets.',
+  },
+  {
+    num: '02',
+    name: 'Mother to Be',
+    forWho: 'Planning a pregnancy, expecting or new mothers',
+    desc: 'We work with your gynaecologist, family and cook, using food and nutrition only, never medicine.',
+  },
+  {
+    num: '03',
+    name: 'Mother & Child Nutrition',
+    forWho: 'Parents of babies, children and teens',
+    desc: "Simple strategies to manage your child's nutrition, while you look after yourself first.",
+  },
+  {
+    num: '04',
+    name: 'Healthy Ageing',
+    forWho: 'Adults over 50, or a gift for your parents',
+    desc: 'Your health reports, turned into everyday meals that keep bones, muscles and energy strong.',
+  },
+  {
+    num: '05',
+    name: 'Couple Health',
+    forWho: 'Couples sharing one kitchen',
+    desc: 'Work towards one health goal together, and keep each other on track.',
+  },
+  {
+    num: '06',
+    name: 'Fresher in College',
+    forWho: 'Students just starting college',
+    desc: 'Canteen food and late nights add weight fast. Learn to eat smart, without missing out.',
+  },
+];
 
 export const ProgramsGridSection: React.FC = () => {
+  const pickProgram = (topic: string) => {
+    window.dispatchEvent(new CustomEvent('nbl:set-topics', { detail: [topic] }));
+  };
+
   return (
     <section
       id="programs"
-      aria-labelledby="pq"
-      className="py-16 lg:py-20 border-t border-[#E3D9CE] max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10"
+      aria-labelledby="lpq"
+      className="py-[clamp(48px,5.5vw,80px)] pb-[clamp(64px,8vw,112px)]"
     >
-      <div className="flex flex-wrap justify-between items-end gap-x-10 gap-y-4">
-        <div>
-          <p className="kick mb-3">Care programs</p>
-          <h2
-            id="pq"
-            className="text-[clamp(32px,3.8vw,48px)] font-normal tracking-[-0.025em] leading-[1.08] text-[#163F43]"
-          >
-            Care for every stage, and every condition.
-          </h2>
-        </div>
-        <Link
-          href="/programs"
-          className="inline-flex items-center gap-1.5 min-h-[44px] font-medium text-[#1E5358] underline decoration-[1.5px] underline-offset-[6px]"
-        >
-          See all programs and conditions →
-        </Link>
-      </div>
-
-      {/* 9-Program Bento Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-10">
-        {PROGRAMS.map((p, idx) => {
-          const isBig = idx === 0;
-          return (
-            <Link
-              key={p.id}
-              href={`/programs#${p.id}`}
-              className={`group rounded-[24px] no-underline transition-all duration-200 hover:-translate-y-0.5 ${
-                isBig
-                  ? 'sm:col-span-2 lg:row-span-2 bg-[#1E5358] text-white p-5 sm:p-9 flex flex-col gap-3.5 hover:shadow-[0_22px_44px_-30px_rgba(22,63,67,0.5)]'
-                  : 'bg-[#FBF8F4] text-[#163F43] border border-transparent hover:border-[#E3D9CE] hover:shadow-[0_22px_44px_-30px_rgba(22,63,67,0.5)] grid grid-cols-[52px_1fr_auto] sm:flex sm:flex-col items-center sm:items-start gap-x-4 gap-y-1 sm:gap-2.5 p-4 sm:p-[26px]'
-              }`}
+      <div className="max-w-[1200px] mx-auto px-[max(5vw,20px)] flex flex-col gap-5">
+        <header className="grid grid-cols-1 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4 md:gap-14 items-end mb-4">
+          <div>
+            <p className="kick mb-2.5">Programs</p>
+            <h2
+              id="lpq"
+              className="text-[clamp(32px,3.8vw,50px)] font-normal leading-[1.08] tracking-[-0.025em] text-[var(--ink)] m-0"
             >
-              <span
-                className={`flex items-center justify-center shrink-0 rounded-2xl ${
-                  isBig
-                    ? 'w-14 h-14 sm:w-16 sm:h-16 sm:rounded-[20px] bg-white/15 text-white'
-                    : 'row-span-2 sm:row-auto w-[52px] h-[52px] bg-[#E2F1EE] text-[#1E5358]'
-                }`}
-              >
-                <ConcernIconSvg
-                  type={p.icon}
-                  className={isBig ? 'w-7 h-7 sm:w-8 sm:h-8' : 'w-[26px] h-[26px]'}
-                />
-              </span>
+              Made for where you are in life.
+            </h2>
+          </div>
+          <p className="text-[clamp(18px,1.5vw,20px)] font-light text-[var(--mut)] max-w-[30em] m-0">
+            Each program has grown out of 15+ years of working with all kinds
+            of people, at every stage of life. Choose the one that fits you
+            today, and we&rsquo;ll shape it around you.
+          </p>
+        </header>
 
-              <h3
-                className={
-                  isBig
-                    ? 'text-[clamp(26px,2.8vw,40px)] font-normal tracking-[-0.02em] leading-[1.15] sm:mt-auto text-white'
-                    : 'text-[18px] sm:text-[20px] font-medium leading-[1.3] sm:mt-1.5 text-[#163F43]'
-                }
-              >
-                {p.name}
-              </h3>
-
-              <p
-                className={
-                  isBig
-                    ? 'text-[16px] sm:text-[18px] text-white/80 max-w-[24em] m-0'
-                    : 'col-start-2 text-[14px] sm:text-[15px] text-[#53686A] leading-[1.5] m-0 sm:line-clamp-2'
-                }
-              >
-                {p.line}
-              </p>
-
-              {isBig && (
-                <div className="hidden sm:flex flex-wrap gap-2 mt-1.5">
-                  {p.conds.map((c) => (
-                    <span
-                      key={c}
-                      className="text-[14px] px-3 py-1 rounded-full border border-white/30 text-white/95"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <span
-                aria-hidden="true"
-                className={
-                  isBig
-                    ? 'mt-auto pt-1.5 text-[15px] font-medium text-white'
-                    : 'col-start-3 row-start-1 row-end-3 sm:mt-auto sm:pt-1.5 text-[15px] font-medium text-[#1E5358]'
-                }
-              >
-                <span className="hidden sm:inline">View program →</span>
-                <span className="sm:hidden text-[20px]">→</span>
-              </span>
-            </Link>
-          );
-        })}
-      </div>
-
-      {/* Unsure dashed bar matching 16px grid gutter */}
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mt-4 py-5 px-6 rounded-[24px] border-[1.5px] border-dashed border-[#53686A]/40">
-        <p className="text-[#53686A] m-0">
-          <b className="text-[#163F43] font-medium">Not sure which one fits?</b>{' '}
-          Most people have more than one thing going on. Lovneet will tell you
-          where to start.
-        </p>
+        {/* Primary Program Feature */}
         <a
           href="#enquire"
-          className="min-h-[44px] inline-flex items-center font-medium text-[#1E5358] underline decoration-[1.5px] underline-offset-[6px]"
+          onClick={() => pickProgram('1-on-1 Diet Consultation')}
+          className="group flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7 p-[clamp(22px,2.6vw,32px)] rounded-[28px] bg-[var(--form)] border border-[var(--line)] text-[var(--ink)] no-underline hover:border-[var(--pri)] hover:-translate-y-[3px] hover:shadow-[0_18px_40px_-26px_rgba(0,0,0,0.65)] transition-all"
         >
-          Ask the care team →
+          <span className="flex-1 min-w-0">
+            <small className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-[var(--kick)]">
+              Primary program · For a health concern
+            </small>
+            <b className="block text-[clamp(22px,2.2vw,28px)] font-medium tracking-[-0.01em] text-[var(--ink)] mt-1 mb-1.5">
+              1-on-1 Diet Consultation
+            </b>
+            <span className="block text-[15px] leading-[1.5] text-[var(--mut)] max-w-[46em]">
+              Bring the issue that&rsquo;s bothering you. You get a plan made
+              only for you, with regular check-ins and changes as you go.
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="flex-none text-[15px] font-medium px-6 py-3 rounded-full bg-[var(--pri)] group-hover:bg-[var(--priH)] text-[var(--on)] text-center transition-colors"
+          >
+            Enquire →
+          </span>
         </a>
+
+        {/* Divider Heading */}
+        <h3
+          id="lpoq"
+          className="flex items-center gap-3.5 mt-8 mb-1 text-[13px] font-semibold tracking-[0.14em] uppercase text-[var(--kick)]"
+        >
+          <span>Other programs · For your stage of life</span>
+          <span aria-hidden="true" className="flex-1 h-px bg-[var(--line)]" />
+        </h3>
+
+        {/* 01..06 Numbered Formal Stage Cards */}
+        <ol
+          aria-labelledby="lpoq"
+          className="list-none m-0 p-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          {STAGE_PROGRAMS.map((sp) => (
+            <li key={sp.num} className="flex">
+              <a
+                href="#enquire"
+                onClick={() => pickProgram(sp.name)}
+                className="group w-full h-full flex flex-col p-[clamp(22px,2.2vw,30px)] rounded-[22px] bg-[var(--surf)] border border-[var(--line)] text-inherit no-underline hover:bg-[#1E4D3A] hover:border-[#1E4D3A] hover:-translate-y-[3px] hover:shadow-[0_22px_44px_-28px_rgba(22,60,45,0.6)] transition-all duration-300"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex items-center gap-3 text-[13px] font-semibold tracking-[0.16em] text-[var(--goldM)] mb-6"
+                >
+                  <span>{sp.num}</span>
+                  <span className="w-7 h-[1.5px] bg-[var(--goldM)]" />
+                </span>
+                <b className="block text-[clamp(20px,1.8vw,23px)] font-medium tracking-[-0.01em] text-[var(--ink)] group-hover:text-[#F3EDE6] mb-1.5">
+                  {sp.name}
+                </b>
+                <small className="block text-[11.5px] font-semibold tracking-[0.1em] uppercase text-[var(--kick)] group-hover:text-[#9FD9B5] leading-[1.5] mb-3.5">
+                  {sp.forWho}
+                </small>
+                <span className="block text-[15px] leading-[1.55] text-[var(--mut)] group-hover:text-[#F3EDE6]/80">
+                  {sp.desc}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-center gap-2 mt-auto pt-5 text-[14px] font-medium text-[var(--pri)] group-hover:text-[#F3EDE6]"
+                >
+                  <span>Enquire</span>
+                  <i className="not-italic transition-transform group-hover:translate-x-1">
+                    →
+                  </i>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        {/* Bottom 2-Col Split: Work With My Doctor + Corporate Wellness */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a
+            href="#enquire"
+            onClick={() => pickProgram('Work With My Doctor')}
+            className="flex flex-col items-start gap-5 p-[clamp(22px,2.6vw,30px)] rounded-[28px] bg-[var(--careT)] border border-[#3BAA72]/45 text-inherit no-underline hover:-translate-y-[3px] hover:shadow-[0_18px_40px_-26px_rgba(22,60,45,0.45)] transition-all"
+          >
+            <div>
+              <small className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-[var(--kick)]">
+                For conditions under treatment
+              </small>
+              <b className="block text-[clamp(19px,1.7vw,22px)] font-medium tracking-[-0.01em] text-[var(--ink)] mt-1 mb-1.5">
+                Work With My Doctor
+              </b>
+              <span className="block text-[15px] leading-[1.5] text-[var(--mut)]">
+                For critical conditions that need your doctor and nutritionist
+                working together. We plan your food in close collaboration with
+                your doctor.
+              </span>
+            </div>
+            <span
+              aria-hidden="true"
+              className="mt-auto text-[15px] font-medium px-5 py-3 rounded-full bg-[var(--pri)] text-[var(--on)] text-center w-full sm:w-auto"
+            >
+              Enquire →
+            </span>
+          </a>
+
+          <a
+            href="#enquire"
+            onClick={() => pickProgram('Corporate Wellness')}
+            className="flex flex-col items-start gap-5 p-[clamp(22px,2.6vw,30px)] rounded-[28px] bg-[var(--surf)] border border-dashed border-[var(--mut)]/45 text-inherit no-underline hover:-translate-y-[3px] hover:shadow-[0_18px_40px_-26px_rgba(22,60,45,0.45)] transition-all"
+          >
+            <div>
+              <small className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-[var(--mut)]">
+                For teams &amp; workplaces
+              </small>
+              <b className="block text-[clamp(19px,1.7vw,22px)] font-medium tracking-[-0.01em] text-[var(--ink)] mt-1 mb-1.5">
+                Corporate Wellness
+              </b>
+              <span className="block text-[15px] leading-[1.5] text-[var(--mut)]">
+                Bring real change to your organisation by improving your
+                employees&rsquo; health, through talks, workshops and team plans.
+              </span>
+            </div>
+            <span
+              aria-hidden="true"
+              className="mt-auto text-[15px] font-medium px-5 py-3 rounded-full border border-[var(--line)] text-[var(--pri)] text-center w-full sm:w-auto"
+            >
+              Talk to us →
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   );

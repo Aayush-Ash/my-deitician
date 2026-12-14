@@ -28,14 +28,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: 'Nutrition by Lovneet · Clinical nutrition, personally led',
-    template: '%s | Nutrition by Lovneet',
+    template: '%s · Nutrition by Lovneet',
   },
   description:
-    'Lovneet Batra: award-winning clinical nutritionist with 15+ years in practice. MS Dietetics, Michigan State. Former consultant, Fortis Hospitals. Online consultations across India and worldwide.',
+    'Clinical nutritionist Lovneet Batra offers personalised 1-on-1 diet consultations online, across India and worldwide. 15+ years of clinical practice.',
   keywords: [
     'Nutrition by Lovneet',
     'Lovneet Batra',
     'clinical nutritionist',
+    '1-on-1 diet consultation',
     'PCOS nutrition',
     'thyroid nutrition',
     'gut health dietitian',
@@ -79,7 +80,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F3EDE6',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F3EDE6' },
+    { media: '(prefers-color-scheme: dark)', color: '#0C2219' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
@@ -94,10 +98,10 @@ export default function RootLayout({
       lang="en"
       className={`scroll-smooth ${outfit.variable} ${ebGaramond.variable}`}
     >
-      <body className="antialiased min-h-screen flex flex-col bg-[#F3EDE6] text-[#163F43] font-sans selection:bg-[#1E5358] selection:text-[#F3EDE6]">
+      <body className="antialiased min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] font-sans selection:bg-[var(--pri)] selection:text-[var(--on)]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#1E5358] focus:text-white focus:text-xs focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[var(--pri)] focus:text-[var(--on)] focus:text-xs focus:font-medium"
         >
           Skip to main content
         </a>
